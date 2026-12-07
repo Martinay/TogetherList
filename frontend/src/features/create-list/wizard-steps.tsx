@@ -7,16 +7,20 @@ interface EnterNameStepProps {
     titleKey?: string
     placeholderKey?: string
     nextKey?: string
+    initialName?: string
+    onBack?: () => void
 }
 
 export function EnterNameStep({
     onNext,
     titleKey = 'createList.step1Title',
     placeholderKey = 'createList.step1Placeholder',
-    nextKey = 'createList.step1Next'
+    nextKey = 'createList.step1Next',
+    initialName = '',
+    onBack
 }: EnterNameStepProps) {
     const { t } = useTranslation()
-    const [name, setName] = useState('')
+    const [name, setName] = useState(initialName)
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
@@ -42,6 +46,7 @@ export function EnterNameStep({
                 type="text"
                 className="p-4 text-base font-[inherit] bg-bg-card border border-border-medium rounded-xl text-text-primary outline-none transition-all duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.05)] placeholder:text-stone-400 focus:border-accent-primary focus:shadow-[0_0_0_3px_var(--color-accent-glow)]"
                 placeholder={t(placeholderKey)}
+                aria-label={t(titleKey)}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 autoFocus
@@ -54,6 +59,7 @@ export function EnterNameStep({
             >
                 {t(nextKey)}
             </button>
+            {onBack && <button className="min-h-11 underline" type="button" onClick={onBack}>{t('compact.back')}</button>}
         </motion.form>
     )
 }

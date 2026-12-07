@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useLayoutEffect, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { assignItemParticipants, renameItemTitle, toggleItemCompleted, editItemDescription } from './api'
+import { FiChevronDown, FiEdit2 } from 'react-icons/fi'
+import ParticipantAvatar from './participant-avatar'
 import type { Item } from './types'
 
 interface ListItemProps {
@@ -45,10 +47,15 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
         const textarea = descriptionRef.current
         if (!isExpanded || !textarea) return
 
+        const fitContent = () => {
+            textarea.style.height = `${textarea.scrollHeight + textarea.offsetHeight - textarea.clientHeight}px`
+        }
         const resize = () => {
             // Reset first so deleting text or widening the editor can shrink it too.
             textarea.style.height = 'auto'
-            textarea.style.height = `${textarea.scrollHeight + textarea.offsetHeight - textarea.clientHeight}px`
+            fitContent()
+            // Growing the editor can introduce a page scrollbar and wrap the text again.
+            if (textarea.scrollHeight > textarea.clientHeight) fitContent()
         }
         resize()
         let width = textarea.clientWidth
@@ -194,28 +201,46 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
     const isCompleted = item.completed
 
     return (
-        <div className={`flex flex-col rounded-xl border shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden transition-all duration-200 ${isCompleted ? 'bg-bg-secondary border-border-light opacity-60' : 'bg-bg-card border-border-light hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)]'}`}>
-            <div className="flex items-center gap-3 p-4 w-full bg-transparent text-left transition-colors duration-150 hover:bg-[rgba(0,0,0,0.02)]">
+        <div className={`flex flex-col rounded-xl border shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden transition-all duration-200 ${isCompleted ? 'bg-bg-secondary border-border-light' : 'bg-bg-card border-border-light hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)]'}`}>
+            <div className="flex items-center gap-1">
                 <button
                     type="button"
-                    className={`flex-shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-200 cursor-pointer ${isCompleted ? 'bg-accent-primary border-accent-primary' : 'bg-transparent border-text-secondary hover:border-accent-primary'} ${isToggling ? 'opacity-50' : ''}`}
+                    className={`item-completion flex items-center self-stretch gap-3 px-3 py-2 text-start cursor-pointer ${isEditing ? 'flex-none' : 'min-w-0 flex-1'}`}
                     onClick={handleToggleCompleted}
-                    disabled={isToggling}
-                    aria-label={isCompleted ? t('list.completeItem.uncomplete') : t('list.completeItem.complete')}
-                    title={isCompleted ? t('list.completeItem.uncomplete') : t('list.completeItem.complete')}
+                    disabled={isEditing}
+                    aria-disabled={isToggling || undefined}
+                    aria-label={t(isCompleted ? 'list.completeItem.uncomplete' : 'list.completeItem.complete')}
+                    aria-description={assignedTo.length ? `${item.title}. ${t('list.itemDetails.assignedTo')}: ${assignedTo.join(', ')}` : item.title}
+                    title={t(isCompleted ? 'list.completeItem.uncomplete' : 'list.completeItem.complete')}
                 >
-                    {isCompleted && (
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                            <path d="M2 6L5 9L10 3" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    )}
+                    <span aria-hidden="true" className={`flex-none w-5 h-5 rounded-md border-2 grid place-items-center ${isCompleted ? 'bg-accent-primary border-accent-primary' : 'border-text-secondary'}`}>
+                        {isCompleted && <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M2 6L5 9L10 3" stroke="var(--color-bg-card)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>}
+                    </span>
+                    {!isEditing && <span className="min-w-0 flex-1">
+                        <span className={`block [overflow-wrap:anywhere] ${isCompleted ? 'line-through text-text-secondary' : 'text-text-primary'}`}>
+                            {item.title}
+                        </span>
+                        {!isExpanded && item.description && (
+                            <span data-testid="item-description-preview" className="text-xs text-text-secondary mt-1 line-clamp-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                                {item.description}
+                            </span>
+                        )}
+                        {!isExpanded && assignedTo.length > 0 && (
+                            <span className="item-avatars mt-1" aria-hidden="true">
+                                {assignedTo.map(name => <ParticipantAvatar key={name} name={name} decorative />)}
+                            </span>
+                        )}
+                    </span>}
                 </button>
 
                 {isEditing ? (
                     <input
                         ref={inputRef}
                         type="text"
-                        className="flex-1 px-4 py-2 text-base font-[inherit] bg-bg-card border border-accent-primary rounded-lg text-text-primary outline-none shadow-[0_0_0_3px_var(--color-accent-glow)]"
+                        aria-label={t('list.editItem.button')}
+                        className="min-w-0 min-h-11 flex-1 px-2 py-2 text-base bg-bg-card border border-accent-primary rounded-lg"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -226,52 +251,36 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                     <>
                         <button
                             type="button"
-                            className="min-w-0 flex-1 flex flex-col items-start gap-1 bg-transparent border-none cursor-pointer text-left font-[inherit] p-0 pr-8 relative"
-                            onClick={() => setIsExpanded(!isExpanded)}
+                            className="list-icon text-text-secondary"
+                            onClick={() => setIsExpanded(expanded => !expanded)}
                             aria-expanded={isExpanded}
+                            aria-label={t('compact.itemDetails', { title: item.title })}
+                            data-testid="item-details-toggle"
                         >
-                            <span className={`flex-1 text-base transition-all duration-200 ${isCompleted ? 'line-through text-text-secondary' : 'text-text-primary'}`}>
-                                {item.title}
-                            </span>
-
-                            {!isExpanded && item.description && (
-                                <span data-testid="item-description-preview" className={`w-full text-xs text-text-secondary mt-1 line-clamp-2 whitespace-pre-wrap [overflow-wrap:anywhere] ${isCompleted ? 'opacity-50' : ''}`}>
-                                    {item.description}
-                                </span>
-                            )}
-
-                            {!isExpanded && assignedTo.length > 0 && (
-                                <span className={`w-full text-xs text-text-secondary mt-1 truncate ${isCompleted ? 'opacity-50' : ''}`}>
-                                    {t('list.itemDetails.assignedTo')}: {assignedTo.join(', ')}
-                                </span>
-                            )}
-
-                            <span className={`absolute right-4 top-4 text-xs text-text-secondary transition-transform duration-250 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true">
-                                {isExpanded ? '▲' : '▼'}
-                            </span>
+                            <FiChevronDown className={isExpanded ? 'rotate-180' : undefined} aria-hidden="true" />
                         </button>
                         {!isCompleted && (
                             <button
                                 type="button"
-                                className="bg-transparent border-none cursor-pointer p-1 text-base opacity-60 transition-all duration-150 hover:opacity-100 hover:scale-110"
+                                className="list-icon text-text-secondary"
                                 onClick={startEditing}
                                 aria-label={t('list.editItem.button')}
                                 title={t('list.editItem.button')}
                             >
-                                ✏️
+                                <FiEdit2 aria-hidden="true" />
                             </button>
                         )}
                     </>
                 )}
             </div>
-            <div className={`overflow-hidden transition-all duration-250 bg-bg-secondary border-t flex flex-col ${isExpanded ? 'opacity-100 p-4 border-t-border-light' : 'max-h-0 opacity-0 px-4 py-0 border-t-transparent'}`}>
+            <div inert={!isExpanded} className={`overflow-hidden bg-bg-secondary border-t flex flex-col ${isExpanded ? 'p-3 border-t-border-light' : 'max-h-0 px-3 py-0 border-t-transparent'}`}>
                 <div className="mb-4">
                     <div className="mb-2 text-sm text-text-secondary">{t('list.itemDetails.assignedTo')}</div>
                     <div className="flex flex-wrap gap-2 mb-2">
                         {participants.map((participant) => {
                             const checked = assignedTo.includes(participant)
                             return (
-                                <label key={participant} className="inline-flex items-center gap-2 text-sm bg-bg-card border border-border-light rounded-md px-2 py-1 cursor-pointer">
+                                <label key={participant} className="inline-flex items-center gap-2 min-h-11 text-sm [overflow-wrap:anywhere] bg-bg-card border border-border-light rounded-md px-2 py-1 cursor-pointer">
                                     <input
                                         type="checkbox"
                                         checked={checked}
@@ -285,7 +294,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                     </div>
                     <button
                         type="button"
-                        className="text-xs px-2 py-1 rounded border border-border-light text-text-secondary hover:text-text-primary disabled:opacity-50"
+                        className="min-h-11 text-xs px-2 py-1 rounded border border-border-light text-text-secondary hover:text-text-primary disabled:opacity-50"
                         onClick={handleClearAssignment}
                         disabled={isAssigning || isCompleted || assignedTo.length === 0}
                     >
@@ -304,7 +313,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                         onChange={(e) => setEditDescription(e.target.value)}
                         onBlur={handleDescriptionBlur}
                         disabled={isCompleted || isSavingDesc}
-                        aria-label="Item description"
+                        aria-label={t('compact.itemDescription')}
                     />
 
                     {saveDescStatus !== 'idle' && (
@@ -322,7 +331,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                 </div>
 
                 <div className="flex flex-wrap gap-x-6 gap-y-2 mt-auto pt-2 border-t border-border-light border-opacity-50">
-                    <div className="flex gap-2 items-baseline text-sm">
+                    <div className="flex gap-2 items-baseline text-sm min-w-0 [overflow-wrap:anywhere]">
                         <span className="text-text-secondary">{t('list.itemDetails.createdBy')}</span>
                         <span className="text-text-primary font-medium">{item.created_by}</span>
                     </div>
@@ -331,7 +340,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                         <span className="text-text-primary font-medium">{formatTimestamp(item.created_at, locale)}</span>
                     </div>
                     {item.completed && item.completed_by && (
-                        <div className="flex gap-2 items-baseline text-sm">
+                        <div className="flex gap-2 items-baseline text-sm min-w-0 [overflow-wrap:anywhere]">
                             <span className="text-text-secondary">{t('list.itemDetails.completedBy', 'Completed by')}</span>
                             <span className="text-text-primary font-medium">{item.completed_by}</span>
                         </div>

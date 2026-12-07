@@ -61,6 +61,12 @@ func applyEvent(state *ListState, event Event) error {
 		}
 		state.Name = payload.Name
 		state.Participants = payload.Participants
+	case EventTypeParticipantAdded:
+		payload, err := parsePayload[ParticipantAddedPayload](event.Payload)
+		if err != nil {
+			return err
+		}
+		state.Participants = append(state.Participants, payload.Name)
 	case EventTypeListRenamed:
 		payload, err := parsePayload[ListRenamedPayload](event.Payload)
 		if err != nil {

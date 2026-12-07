@@ -78,7 +78,7 @@ it('rejects unsafe edits when durable local storage is unavailable', async () =>
     await join(browser, id)
     await browser.execute(() => { Storage.prototype.setItem = () => { throw new DOMException('Quota exceeded', 'QuotaExceededError') } })
     await browser.$('input[placeholder="What needs to be done?"]').setValue('Must not disappear')
-    await browser.$('button=Add').click()
+    await browser.$('button[aria-label="Add"]').click()
     await browser.$('[role="alert"]').waitForDisplayed()
     expect(await browser.$('[role="alert"]').getText()).toContain('Edits cannot be saved safely')
     expect(Object.keys((await state(id)).items)).toHaveLength(0)

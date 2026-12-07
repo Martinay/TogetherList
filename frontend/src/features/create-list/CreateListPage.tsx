@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { EnterNameStep, AddParticipantsStep } from './wizard-steps'
 import { apiPost } from '../../api/client'
@@ -13,11 +13,13 @@ interface CreateListResponse {
 
 function CreateListPage() {
     const navigate = useNavigate()
+    const { state } = useLocation()
+    const prefill = typeof state?.listName === 'string' ? state.listName : ''
     const { t } = useTranslation()
     const [error, setError] = useState('')
     const [creationId] = useState(() => crypto.randomUUID())
     const [step, setStep] = useState<WizardStep>('listName')
-    const [listName, setListName] = useState('')
+    const [listName, setListName] = useState(prefill)
     const [creatorName, setCreatorName] = useState('')
     const [isCreating, setIsCreating] = useState(false)
 
@@ -70,13 +72,14 @@ function CreateListPage() {
                         <EnterNameStep
                             key="listName"
                             onNext={handleListNameSubmit}
+                            initialName={listName}
                             titleKey="createList.step0Title"
                             placeholderKey="createList.step0Placeholder"
                             nextKey="createList.step0Next"
                         />
                     )}
                     {step === 'creatorName' && (
-                        <EnterNameStep key="creatorName" onNext={handleCreatorNameSubmit} />
+                        <EnterNameStep key="creatorName" onNext={handleCreatorNameSubmit} initialName={creatorName} onBack={prefill ? () => setStep('listName') : undefined} />
                     )}
                     {step === 'participants' && (
                         <AddParticipantsStep

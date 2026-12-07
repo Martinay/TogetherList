@@ -1,3 +1,4 @@
+import { API_V1 } from '../../api/client'
 // API client for view-list feature
 import { loadList, mutateList } from '../offline/store'
 import type { ListState } from './types'
@@ -49,4 +50,16 @@ export async function toggleItemCompleted(listId: string, itemId: string, isComp
  */
 export async function assignItemParticipants(listId: string, itemId: string, assignedTo: string[]) {
     return mutateList(`/list/${listId}/items/${itemId}/assigned-to`, 'PUT', { assignedTo }).then(() => ({}))
+}
+
+export async function addParticipant(listId: string, name: string, addedBy: string, key: string) {
+    const response = await fetch(`${API_V1}/list/${encodeURIComponent(listId)}/participants`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+        body: JSON.stringify({ name, addedBy }),
+        signal: AbortSignal.timeout(10000),
+    })
+    if (response.status === 409) return 'duplicate'
+    if (!response.ok) throw new Error(`Could not add participant: ${response.status}`)
+    return 'added'
 }

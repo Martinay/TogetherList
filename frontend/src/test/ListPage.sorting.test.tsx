@@ -18,10 +18,6 @@ vi.mock('../features/view-list/useUserIdentity', () => ({
     }),
 }))
 
-vi.mock('../features/view-list/Greeting', () => ({
-    default: () => <div>Greeting</div>,
-}))
-
 vi.mock('../features/view-list/ListHeader', () => ({
     default: () => <div>Header</div>,
 }))

@@ -62,4 +62,4 @@ Upfront participant definition:
 
 ## Notes
 
-Consider whether participants can be added after list creation (future enhancement).
+[Adding names after creation](0030_add-list-participants.md) extends the initial roster.

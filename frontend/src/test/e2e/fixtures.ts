@@ -23,7 +23,7 @@ export async function join(browser: Browser, id: string, name = 'Alex') {
 }
 export async function add(browser: Browser, title: string) {
     await browser.$('input[placeholder="What needs to be done?"]').setValue(title)
-    await browser.$('button=Add').click()
+    await browser.$('button[aria-label="Add"]').click()
     await browser.$(`span=${title}`).waitForDisplayed()
 }
 export async function settled(browser: Browser) {

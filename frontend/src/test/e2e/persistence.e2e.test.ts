@@ -45,6 +45,10 @@ it('reconstructs all list and item fields from JSONL after restarting the Go pro
         ] as const) {
             expect((await fetch(`${url}/api/v1/list/${listId}/${path}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).status).toBe(200)
         }
+        expect((await fetch(`${url}/api/v1/list/${listId}/participants`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: 'Robin', addedBy: 'Sam' }),
+        })).status).toBe(201)
         const before = await (await fetch(`${url}/api/v1/list/${listId}`)).json()
         await stop(); start(); await ready(`${url}/health`)
         expect(await (await fetch(`${url}/api/v1/list/${listId}`)).json()).toEqual(before)
@@ -52,11 +56,12 @@ it('reconstructs all list and item fields from JSONL after restarting the Go pro
         const fresh = await createBrowser()
         try {
             await fresh.url(`${url}/list/${listId}`)
-            await fresh.$('button=Sam').waitForClickable(); await fresh.$('button=Sam').click()
+            await fresh.$('button=Robin').waitForClickable(); await fresh.$('button=Robin').click()
             await fresh.$('span=Restored title').waitForDisplayed()
             expect(await fresh.$('[data-testid="list-title"]').getText()).toBe('Restarted list')
             expect(await fresh.$('body').getText()).toContain('Durable description')
-            expect(await fresh.$('body').getText()).toContain('Assigned to: Alex, Sam')
+            expect(await fresh.$('button[aria-label="Mark incomplete"]').getAttribute('aria-description')).toContain('Assigned to: Alex, Sam')
+            expect(await fresh.$('.item-avatars [title="Sam"]').isDisplayed()).toBe(true)
             expect(await fresh.$('button[aria-label="Mark incomplete"]').isDisplayed()).toBe(true)
         } finally { await closeBrowser(fresh) }
     } finally { await closeBrowser(browser); await stop() }
