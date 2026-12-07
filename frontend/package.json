@@ -36,7 +36,7 @@
     "webdriverio": "^9.30.0"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.2",
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.0",
     "framer-motion": "^14.14.0",
     "i18next": "^26.5.12",
