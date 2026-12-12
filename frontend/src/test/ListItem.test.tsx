@@ -137,7 +137,7 @@ describe('ListItem assignment', () => {
     it('assigns a participant from details panel', async () => {
         render(<ListItem item={baseItem} {...defaultProps} />)
 
-        fireEvent.click(screen.getByRole('button', { name: /buy groceries/i }))
+        fireEvent.click(screen.getByRole('button', { name: /details for buy groceries/i }))
         fireEvent.click(screen.getByLabelText('Alice'))
 
         await waitFor(() => {
@@ -149,7 +149,7 @@ describe('ListItem assignment', () => {
         const itemWithAssignees = { ...baseItem, assigned_to: ['Alice', 'Bob'] }
         render(<ListItem item={itemWithAssignees} {...defaultProps} />)
 
-        fireEvent.click(screen.getByRole('button', { name: /buy groceries/i }))
+        fireEvent.click(screen.getByRole('button', { name: /details for buy groceries/i }))
         fireEvent.click(screen.getByRole('button', { name: /clear assignment/i }))
 
         await waitFor(() => {
@@ -161,7 +161,7 @@ describe('ListItem assignment', () => {
         const completedWithAssignee = { ...completedItem, assigned_to: ['Alice'] }
         render(<ListItem item={completedWithAssignee} {...defaultProps} />)
 
-        fireEvent.click(screen.getByRole('button', { name: /buy groceries/i }))
+        fireEvent.click(screen.getByRole('button', { name: /details for buy groceries/i }))
 
         expect(screen.getByLabelText('Alice')).toBeDisabled()
         expect(screen.getByRole('button', { name: /clear assignment/i })).toBeDisabled()
@@ -182,6 +182,7 @@ describe('ListItem description', () => {
 
         render(<ListItem item={baseItem} {...defaultProps} />)
 
+        fireEvent.click(screen.getByRole('button', { name: /details for buy groceries/i }))
         const textarea = screen.getByRole('textbox', { name: "Item description" })
 
         // Change the value and blur to trigger auto-save
@@ -212,6 +213,7 @@ describe('ListItem description', () => {
 
         render(<ListItem item={baseItem} {...defaultProps} />)
 
+        fireEvent.click(screen.getByRole('button', { name: /details for buy groceries/i }))
         const textarea = screen.getByRole('textbox', { name: "Item description" })
 
         fireEvent.change(textarea, { target: { value: 'This will fail to save' } })

@@ -28,7 +28,7 @@ it('refreshes real shared state with a touch gesture without navigating or losin
     await gesture(110)
     await browser.waitUntil(async () => (await browser.$('[data-testid="list-title"]').getText()) === 'Updated by Sam')
     expect(await browser.getUrl()).toBe(url)
-    expect(await browser.$('[role="button"]').getText()).toContain('Alex')
+    expect(await browser.$('[data-testid="profile-trigger"]').getAttribute('aria-label')).toContain('Alex')
 })
 it('ignores short pulls and input gestures and shows failure then recovers on another pull', async () => {
     const id = await seed()
@@ -70,7 +70,7 @@ it('regroups checked items only on a successful pull and persists the refreshed 
     await browser.$('h2').waitForDisplayed()
     expect(await browser.$('h2').getText()).toContain('(1)')
     expect(await browser.getUrl()).toBe(url)
-    expect(await browser.$('[role="button"]').getText()).toContain('Alex')
+    expect(await browser.$('[data-testid="profile-trigger"]').getAttribute('aria-label')).toContain('Alex')
     expect(Object.values((await state(id)).items)[0]).toMatchObject({ title: 'Milk', completed: true })
     await browser.refresh()
     await browser.$('h2').waitForDisplayed()

@@ -42,7 +42,7 @@ describe('Uncompleted item sorting', () => {
     async function addItem(title: string): Promise<void> {
         const addInput = await browser.$('input[placeholder="What needs to be done?"]')
         await addInput.setValue(title)
-        await (await browser.$('button=Add')).click()
+        await (await browser.$('button[aria-label="Add"]')).click()
         await (await browser.$(`span=${title}`)).waitForDisplayed({ timeout: 5_000 })
     }
 

@@ -25,4 +25,4 @@ description: Git workflow standards regarding branch naming, commit messages, an
 
 ### 4. Safety Rules
 - **Never Force Push**: Do not force push to shared branches.
-- **No Automatic Commits**: You must NOT commit code automatically. Only suggest commits and provide commit messages for the user to execute.
+- **Automatic Commits Are Allowed**: Agents may commit task-related changes without separate approval, including when a commit is needed to open a requested PR. Review the staged diff and keep unrelated changes out of the commit.

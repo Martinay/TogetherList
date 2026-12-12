@@ -28,8 +28,8 @@ const LANGUAGES = [
     { code: "cs", label: "Čeština", flag: "🇨🇿" },
 ] as const;
 
-export function LanguageSwitcher({ className = "" }: { className?: string }) {
-    const { i18n } = useTranslation();
+export function LanguageSwitcher({ className = "", native = false }: { className?: string; native?: boolean }) {
+    const { t, i18n } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState("");
     const containerRef = useRef<HTMLDivElement>(null);
@@ -80,6 +80,13 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         setIsOpen(false);
         setSearch("");
     };
+
+    if (native) return <>
+        <label htmlFor="list-language">{t('compact.language')}</label>
+        <select id="list-language" value={currentLang} onChange={(e) => i18n.changeLanguage(e.target.value)}>
+            {LANGUAGES.map(lang => <option key={lang.code} value={lang.code}>{lang.label}</option>)}
+        </select>
+    </>;
 
     return (
         <div ref={containerRef} className={`relative ${className}`}>

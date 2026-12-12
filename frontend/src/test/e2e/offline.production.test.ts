@@ -25,7 +25,7 @@ it('reloads the production shell and durable edits offline, then automatically r
     await browser.waitUntil(async () => (await browser.$('[role="status"]').getText()).includes('Offline'))
     const input = await browser.$('input[placeholder="What needs to be done?"]')
     await input.setValue('Milk offline')
-    await browser.$('button=Add').click()
+    await browser.$('button[aria-label="Add"]').click()
     await browser.waitUntil(async () => (await browser.$('body').getText()).includes('Milk offline'))
     await browser.$('[data-testid="edit-list-name"]').click()
     await browser.$('[data-testid="edit-list-input"]').setValue('Offline shopping')
@@ -84,7 +84,7 @@ it('keeps cross-tab edits durable during a delayed acknowledgement and coalesces
         }
     })
     await browser.$('input[placeholder="What needs to be done?"]').setValue('First tab item')
-    await browser.$('button=Add').click()
+    await browser.$('button[aria-label="Add"]').click()
     await browser.waitUntil(async () => browser.execute(() => typeof (window as unknown as { releaseReplay?: unknown }).releaseReplay === 'function')).catch(async error => { console.log('Cross-tab debug', await browser.$('body').getText(), await browser.execute(() => ({ online: navigator.onLine, store: { ...localStorage } }))); throw error })
     await browser.newWindow(`${url}/list/${listId}`)
     const secondTab = await browser.getWindowHandle()
@@ -99,7 +99,7 @@ it('keeps cross-tab edits durable during a delayed acknowledgement and coalesces
         }
     })
     await browser.$('input[placeholder="What needs to be done?"]').setValue('Second tab item')
-    await browser.$('button=Add').click()
+    await browser.$('button[aria-label="Add"]').click()
     await browser.waitUntil(async () => (await browser.$('body').getText()).includes('Second tab item'), { timeout: 2000 })
     expect(await browser.execute((id: string) => JSON.parse(localStorage.getItem(`togetherlist:offline:v1:${id}`)!).queue.length, listId)).toBe(2)
     // Let both polling timers run while the first tab owns replay.

@@ -48,7 +48,7 @@ describe('Item Completion', () => {
     async function addItem(title: string): Promise<void> {
         const addInput = await browser.$('input[placeholder="What needs to be done?"]')
         await addInput.setValue(title)
-        const addButton = await browser.$('button=Add')
+        const addButton = await browser.$('button[aria-label="Add"]')
         await addButton.click()
 
         // Wait for the item to appear in the list

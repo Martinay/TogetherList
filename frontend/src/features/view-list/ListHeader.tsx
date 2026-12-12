@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiEdit2, FiCheck, FiX } from 'react-icons/fi'
 import { renameList } from './api'
-import ShareButton from './ShareButton'
+import Collaboration from './collaboration'
 
 interface ListHeaderProps {
     listId: string
@@ -18,9 +18,15 @@ export default function ListHeader({ listId, currentName, participants, currentU
     const [name, setName] = useState(currentName)
     const [isSaving, setIsSaving] = useState(false)
     const [error, setError] = useState('')
+    const pencil = useRef<HTMLButtonElement>(null)
+    const restoreFocus = useRef(false)
     const inputRef = useRef<HTMLInputElement>(null)
 
     useEffect(() => {
+        if (!isEditing && restoreFocus.current) {
+            pencil.current?.focus()
+            restoreFocus.current = false
+        }
         if (isEditing && inputRef.current) {
             inputRef.current.focus()
             // Select all text when editing starts
@@ -36,6 +42,7 @@ export default function ListHeader({ listId, currentName, participants, currentU
     }, [currentName, isEditing])
 
     const handleSave = async () => {
+        if (isSaving) return
         const trimmedName = name.trim()
         if (!trimmedName) {
             setError(t('list.name.required'))
@@ -79,70 +86,67 @@ export default function ListHeader({ listId, currentName, participants, currentU
     }
 
     return (
-        <header className="text-center mb-8 relative">
-            <div className="flex items-center justify-center gap-4 flex-wrap relative">
-                {isEditing ? (
-                    <div className="flex flex-col items-center flex-1 max-w-[400px]">
-                        <div className="flex w-full items-center gap-2">
-                            <input
-                                ref={inputRef}
-                                type="text"
-                                className={`flex-1 p-2 text-xl font-bold text-center bg-bg-card border rounded-lg outline-none transition-colors ${error ? 'border-error' : 'border-accent-primary'}`}
-                                value={name}
-                                onChange={(e) => {
-                                    setName(e.target.value)
-                                    if (error) setError('')
-                                }}
-                                onKeyDown={handleKeyDown}
-                                disabled={isSaving}
-                                data-testid="edit-list-input"
-                            />
-                            <button
-                                onClick={handleSave}
-                                disabled={isSaving || !name.trim()}
-                                className="p-2 text-accent-primary hover:bg-accent-primary hover:text-white border border-accent-primary rounded-lg transition-colors disabled:opacity-50"
-                                aria-label={t('list.name.save')}
-                                title={t('list.name.save')}
-                                data-testid="save-list-name"
-                            >
-                                <FiCheck size={20} />
-                            </button>
-                            <button
-                                onClick={handleCancel}
-                                disabled={isSaving}
-                                className="p-2 text-text-secondary hover:text-error hover:bg-error-light rounded-lg transition-colors disabled:opacity-50"
-                                aria-label={t('list.name.cancel')}
-                                title={t('list.name.cancel')}
-                                data-testid="cancel-list-name"
-                            >
-                                <FiX size={20} />
-                            </button>
-                        </div>
-                        {error && <span className="text-error text-sm mt-1">{error}</span>}
-                    </div>
-                ) : (
-                    <div className="flex items-center justify-center gap-2 flex-wrap">
-                        <h1 className="text-[clamp(1.5rem,4vw,2rem)] font-bold bg-gradient-to-br from-accent-primary to-accent-secondary bg-clip-text text-transparent mb-2" data-testid="list-title">
-                            {currentName || 'Shared List'}
-                        </h1>
+        <div className="compact-title">
+            {isEditing ? (
+                <div className="flex flex-col min-w-0 flex-1">
+                    <div className="flex w-full items-center gap-2">
+                        <input
+                            ref={inputRef}
+                            type="text"
+                            aria-label={t('compact.listName')}
+                            aria-describedby={error ? 'list-rename-error' : undefined}
+                            className={`min-w-0 min-h-11 flex-1 p-2 text-base font-bold bg-bg-card border rounded-lg outline-none transition-colors ${error ? 'border-error' : 'border-accent-primary'}`}
+                            value={name}
+                            onChange={(e) => {
+                                setName(e.target.value)
+                                if (error) setError('')
+                            }}
+                            onKeyDown={handleKeyDown}
+                            disabled={isSaving}
+                            data-testid="edit-list-input"
+                        />
                         <button
-                            onClick={() => setIsEditing(true)}
-                            className="p-2 text-text-secondary hover:text-accent-primary transition-colors hover:bg-bg-secondary rounded-full -mt-2"
-                            aria-label={t('list.name.edit')}
-                            title={t('list.name.edit')}
-                            data-testid="edit-list-name"
+                            onClick={handleSave}
+                            disabled={isSaving || !name.trim()}
+                            className="list-icon text-accent-primary hover:bg-accent-primary hover:text-white border border-accent-primary rounded-lg transition-colors disabled:opacity-50"
+                            aria-label={t('list.name.save')}
+                            title={t('list.name.save')}
+                            data-testid="save-list-name"
                         >
-                            <FiEdit2 size={16} />
+                            <FiCheck size={20} />
                         </button>
-                        <ShareButton listId={listId} />
+                        <button
+                            onClick={handleCancel}
+                            disabled={isSaving}
+                            className="list-icon text-text-secondary hover:text-error hover:bg-error-light rounded-lg transition-colors disabled:opacity-50"
+                            aria-label={t('list.name.cancel')}
+                            title={t('list.name.cancel')}
+                            data-testid="cancel-list-name"
+                        >
+                            <FiX size={20} />
+                        </button>
                     </div>
-                )}
-            </div>
-            {participants && participants.length > 0 && !isEditing && (
-                <p className="text-sm text-text-secondary mt-1">
-                    {participants.join(', ')}
-                </p>
+                    {error && <span id="list-rename-error" role="alert" className="text-error text-sm mt-1">{error}</span>}
+                </div>
+            ) : (
+                <div className="flex items-center min-w-0 gap-1">
+                    <h1 data-testid="list-title">
+                        {currentName}
+                    </h1>
+                    <button
+                        ref={pencil}
+                        onClick={() => { restoreFocus.current = true; setIsEditing(true) }}
+                        className="list-icon text-text-secondary"
+                        aria-label={t('list.name.edit')}
+                        title={t('list.name.edit')}
+                        data-testid="edit-list-name"
+                    >
+                        <FiEdit2 size={16} />
+                    </button>
+                </div>
             )}
-        </header>
+            {!isEditing && <Collaboration listId={listId} participants={participants} currentUser={currentUser}
+                onParticipantAdded={onNameUpdated} />}
+        </div>
     )
 }

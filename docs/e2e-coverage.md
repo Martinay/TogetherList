@@ -1,5 +1,22 @@
 # Feature-to-test coverage inventory
 
+## Compact list redesign
+
+| Scenario | Production coverage |
+| --- | --- |
+| Local list menu, identity isolation and editable wizard prefill | `compact-list.e2e.test.ts` “switches locally opened lists and creates only after confirming the editable prefill” checks the current link, excludes an unvisited list, restores the first list's identity and item while offline, and observes one creation request after the wizard's final submit. `user-journeys.e2e.test.ts` “persists and switches per-list identity and reopens saved lists from home” now uses the profile switch action. |
+| Roster, sharing, persistence and recovery | `compact-list.e2e.test.ts` “adds a participant through the shared roster, reports failures and opens the copied link in a fresh session” covers empty and duplicate names, offline refusal, a blocked request and retry, success in the open dialog, manual copy fallback, clipboard copy, the new identity creating an item from a separate browser, polling and reload. `persistence.e2e.test.ts` “reconstructs all list and item fields from JSONL after restarting the Go process” uses the new name to join after restart. |
+| Participant HTTP contract | `compact-list.e2e.test.ts` “validates participant writes and persists exactly one concurrent addition” covers invalid and missing list IDs, blank and oversized names, case-insensitive duplicates, unknown acting name, concurrent duplicates, idempotent retry and key reuse with a changed payload. |
+| Narrow layout, theme, language and item controls | `compact-list.e2e.test.ts` “keeps German settings and touch completion usable at 320 pixels with separate details controls” covers desktop Chrome touch emulation, retained German and dark settings after reload, Escape and focus return, independent details, matching assignee and roster initials, and keyboard and touch completion through to JSONL. Existing item, assignment, rename and offline replay scenarios continue to exercise the compact view. |
+
+Adding names requires connectivity. Existing item and title edits continue to use the durable offline queue. Theme changes apply to the list view. New control strings are translated in English and German, with the existing English fallback for other languages. Physical mobile devices, assistive-technology output and the native operating-system share sheet remain manual coverage gaps.
+
+### Compact redesign verification
+
+The participant API test initially returned HTTP 404. After the API was implemented, the three browser regressions still failed at the missing menu, collaboration and profile controls. The final targeted command `bun run test:e2e:run -- src/test/e2e/compact-list.e2e.test.ts src/test/e2e/item-description.e2e.test.ts` passed 7 tests across 2 files. The first complete run passed 80 of 82 tests and exposed a scrollbar-dependent description sizing bug and a browser test input-clearing issue. The corrected `bun run test:e2e:run` passed all 82 tests across 15 files twice, in 207.82s and 207.04s, with both JUnit policy checks reporting zero skips and failures.
+
+Frontend lint, type-check and production build passed. `bun run test:run -- --coverage` passed 136 tests across 14 files. The backend quality script passed all stages with zero gosec findings, and `go test -race -json ./...` recorded 147 passing tests and subtests. The Collector check and all five policy self-tests passed. `bun pm scan` returned a malformed-advisory error. The independent `bun audit --json` reported 98 advisories in the existing dependency tree, with no manifest or lockfile changes in this redesign.
+
 ## PR #123 test dependency compatibility
 
 This dependency-only fix aligns `vitest` with the retained `@vitest/coverage-istanbul` upgrade at exactly 5.0.3 and regenerates `frontend/bun.lock` with CI's Bun 1.4.2. No application code, test assertions, test selection or coverage configuration changes. Existing identity/sharing/collaboration, offline recovery and JSONL restart scenarios remain sufficient because application behavior is unchanged; the full existing suites validate the upgraded runner.
@@ -8,7 +25,7 @@ Before edits, CI's exact `bun run test:run -- --coverage` failed with `Assertion
 
 Both complete `bun run test:e2e:run` runs passed all 72 tests in 14 files, zero skips/failures, in 161.04s and 160.83s. Both JUnit reports pass the policy check. Evidence: `/tmp/pr123-coverage-before.log`, `/tmp/pr123-coverage-after.log`, `/tmp/pr123-lint.log`, `/tmp/pr123-build.log`, `/tmp/pr123-frozen-after.log`, `/tmp/pr123-e2e-1.log`, `/tmp/pr123-e2e-2.log`, first JUnit `/tmp/pr123-e2e-1-results.xml`, final JUnit `frontend/e2e-artifacts/results.xml`. No new feature coverage or acceptance is claimed.
 
-Scope: current source on `test/comprehensive-e2e`. This inventory maps implemented behavior rather than the older status kanban. Tests use the built React application served by a real Go process and isolated temporary JSONL event storage; there is no SQL database or account authentication in this product. Sharing a URL grants access and each device chooses a participant display name. Authentication/authorization tests are therefore not applicable. No login, logout, delete item/list, participant editing after creation, or unknown-route recovery UI exists.
+Scope: current source on `test/comprehensive-e2e`. This inventory maps implemented behavior rather than the older status kanban. Tests use the built React application served by a real Go process and isolated temporary JSONL event storage; there is no SQL database or account authentication in this product. Sharing a URL grants access and each device chooses a participant display name. Authentication/authorization tests are therefore not applicable. No login, logout, delete item/list, participant removal or rename, or unknown-route recovery UI exists.
 
 ## Browser features and initial gaps
 
@@ -47,6 +64,7 @@ Spec paths below are relative to `frontend/src/test/e2e/`. Every named scenario 
 | `POST /api/v1/list/create` | Browser wizard; malformed JSON, required fields, duplicates, GET UUID validation, idempotent retry/conflict |
 | `GET /api/v1/list/{id}` | Browser load/poll/reload; invalid UUID and absent-list empty projection (established API contract); browser missing-list error; restart reconstruction |
 | `PUT /api/v1/list/{id}/name` | Browser rename/cancel/blank validation; stale revision rejection; offline conflict/retry/discard |
+| `POST /api/v1/list/{id}/participants` | Roster addition, validation, duplicate races and idempotent retries in the compact spec; restart and joining with the persisted name in the persistence spec |
 | `POST /api/v1/list/{id}/items` | Browser add/blank validation; idempotent replay; invalid idempotency key |
 | `PUT /api/v1/list/{id}/items/{itemId}/title` | Browser edit/cancel/blank; real API blank rejection and offline replay |
 | `PUT /api/v1/list/{id}/items/{itemId}/description` | Browser description save/edit/preview; offline replay; restart |

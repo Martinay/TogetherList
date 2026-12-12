@@ -15,6 +15,7 @@ import (
 	"github.com/rs/cors"
 
 	"backend/internal/features/additem"
+	"backend/internal/features/addparticipant"
 	"backend/internal/features/assignitem"
 	"backend/internal/features/completeitem"
 	"backend/internal/features/createlist"
@@ -40,6 +41,7 @@ func setupRoutesWithTelemetry(telemetry *observability.Telemetry) http.Handler {
 	handleFunc("POST /api/v1/list/create", createlist.Handler)
 	handleFunc("GET /api/v1/list/{id}", viewlist.Handler)
 	handleFunc("PUT /api/v1/list/{id}/name", renamelist.Handler)
+	handleFunc("POST /api/v1/list/{id}/participants", addparticipant.Handler)
 	handleFunc("POST /api/v1/list/{id}/items", additem.Handler)
 	handleFunc("PUT /api/v1/list/{id}/items/{itemId}/title", renameitemtitle.Handler)
 	handleFunc("PUT /api/v1/list/{id}/items/{itemId}/description", edititemdescription.Handler)

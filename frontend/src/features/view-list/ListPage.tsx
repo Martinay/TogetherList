@@ -5,17 +5,37 @@ import { cachedList, offlineEvent, replay } from '../offline/store'
 import { PullToRefresh } from './pull-to-refresh'
 import AddItemForm from './AddItemForm'
 import IdentityPicker from './IdentityPicker'
-import Greeting from './Greeting'
 import ListHeader from './ListHeader'
-import { LanguageSwitcher } from '../../components/LanguageSwitcher'
+import ListToolbar from './list-toolbar'
+import './compact-list.css'
 import { ListItem } from './ListItem'
 import { useUserIdentity } from './useUserIdentity'
 import { fetchListState } from './api'
 import { DEFAULT_SORT_MODE, getStoredSortMode, persistSortMode, sortActiveItems, type SortMode } from './sorting'
 import type { ListState, Item } from './types'
 
+type Theme = 'light' | 'dark'
+const themeKey = 'togetherlist:theme'
+
+function useListTheme() {
+    const [theme, setTheme] = useState<Theme>(() => {
+        try { return localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light' } catch { return 'light' }
+    })
+
+    useEffect(() => {
+        try { localStorage.setItem(themeKey, theme) } catch { /* The preference still applies for this visit. */ }
+    }, [theme])
+
+    return { theme, setTheme }
+}
+
 function ListPage() {
-    const { id } = useParams<{ id: string }>()
+    const { id = '' } = useParams<{ id: string }>()
+    return <ListContent key={id} id={id} />
+}
+
+function ListContent({ id }: { id: string }) {
+    const theme = useListTheme()
     const { t, i18n } = useTranslation()
     const currentId = useRef(id)
     currentId.current = id
@@ -108,37 +128,6 @@ function ListPage() {
         setSessionToggledIds(prev => new Set(prev).add(itemId))
     }
 
-    if (loading) {
-        return (
-            <div className="flex-1 flex flex-col items-center justify-content p-8 max-w-[600px] mx-auto w-full">
-                <div className="flex flex-col items-center justify-center py-12 text-text-secondary">
-                    <div className="w-8 h-8 border-3 border-bg-secondary border-t-accent-primary rounded-full animate-spin mb-4" />
-                    <span>{t('list.loading')}</span>
-                </div>
-            </div>
-        )
-    }
-
-    if (error && !listState) {
-        return (
-            <div className="flex-1 flex flex-col items-center justify-center p-8 max-w-[600px] mx-auto w-full">
-                <div className="text-center p-8 text-error bg-error-light rounded-xl">
-                    {t('list.error')}
-                </div>
-            </div>
-        )
-    }
-
-    // Show identity picker if no name is set and participants are available
-    if (!selectedName && listState?.participants && listState.participants.length > 0) {
-        return (
-            <IdentityPicker
-                participants={listState.participants}
-                onSelect={handleIdentitySelect}
-            />
-        )
-    }
-
     const allItems = listState?.items ? Object.values(listState.items) : []
 
     // Split items: active items + session-toggled completed items stay in place
@@ -165,94 +154,91 @@ function ListPage() {
 
     return (
         <PullToRefresh key={id} onRefresh={handleManualRefresh}>
-        <div className="flex-1 flex flex-col max-w-[600px] mx-auto w-full p-8 relative">
-            <div className="absolute top-4 right-4 z-50">
-                <LanguageSwitcher />
-            </div>
-            
-            {error && <div role="alert" className="text-error">{t('list.error')}</div>}
-            <Greeting name={selectedName!} onClick={clearName} />
+            <main className="compact-list" data-theme={theme.theme}>
+                <ListToolbar id={id} name={listState?.name} selectedName={selectedName} clearName={clearName} {...theme} />
+                {loading && <p role="status" className="py-12 text-center text-text-secondary">{t('list.loading')}</p>}
+                {error && <div role="alert" className="text-error py-2">{t('list.error')}</div>}
+                {listState && !selectedName && <IdentityPicker participants={listState.participants} onSelect={handleIdentitySelect} />}
+                {listState && selectedName && <>
+                    <ListHeader
+                        listId={id}
+                        currentName={listState.name}
+                        participants={listState.participants}
+                        currentUser={selectedName}
+                        onNameUpdated={refreshAfterEdit}
+                    />
 
-            <ListHeader
-                listId={id!}
-                currentName={listState?.name || 'Shared List'}
-                participants={listState?.participants || []}
-                currentUser={selectedName!}
-                onNameUpdated={refreshAfterEdit}
-            />
+                    <AddItemForm listId={id} createdBy={selectedName} onItemAdded={refreshAfterEdit} />
 
-            {selectedName && (
-                <AddItemForm listId={id!} createdBy={selectedName} onItemAdded={refreshAfterEdit} />
-            )}
+                    {activeItems.length > 0 && (
+                        <div className="mb-3 flex flex-wrap items-center justify-end gap-2">
+                            <label htmlFor="active-sort" className="text-sm text-text-secondary">
+                                {t('list.sort.label')}
+                            </label>
+                            <select
+                                id="active-sort"
+                                value={sortMode}
+                                onChange={(e) => handleSortModeChange(e.target.value as SortMode)}
+                                className="text-sm rounded-md border border-border-light bg-bg-card text-text-primary px-2 py-1"
+                                aria-label={t('list.sort.label')}
+                            >
+                                <option value="created_desc">{t('list.sort.options.newestFirst')}</option>
+                                <option value="created_asc">{t('list.sort.options.oldestFirst')}</option>
+                                <option value="title_asc">{t('list.sort.options.aToZ')}</option>
+                                <option value="title_desc">{t('list.sort.options.zToA')}</option>
+                            </select>
+                        </div>
+                    )}
 
-            {activeItems.length > 0 && (
-                <div className="mb-3 flex items-center justify-end gap-2">
-                    <label htmlFor="active-sort" className="text-sm text-text-secondary">
-                        {t('list.sort.label')}
-                    </label>
-                    <select
-                        id="active-sort"
-                        value={sortMode}
-                        onChange={(e) => handleSortModeChange(e.target.value as SortMode)}
-                        className="text-sm rounded-md border border-border-light bg-bg-card text-text-primary px-2 py-1"
-                        aria-label={t('list.sort.label')}
-                    >
-                        <option value="created_desc">{t('list.sort.options.newestFirst')}</option>
-                        <option value="created_asc">{t('list.sort.options.oldestFirst')}</option>
-                        <option value="title_asc">{t('list.sort.options.aToZ')}</option>
-                        <option value="title_desc">{t('list.sort.options.zToA')}</option>
-                    </select>
-                </div>
-            )}
-
-            {activeItems.length === 0 && completedSectionItems.length === 0 ? (
-                <div className="text-center py-12 text-text-secondary text-base">
-                    {t('list.emptyList')}
-                </div>
-            ) : (
-                <>
-                    <div className="flex flex-col gap-2">
-                        {sortedActiveItems.map((item) => (
-                            <ListItem
-                                key={item.id}
-                                item={item}
-                                listId={id!}
-                                locale={i18n.language}
-                                currentUser={selectedName!}
-                                onItemUpdated={refreshAfterEdit}
-                                onItemToggled={handleItemToggled}
-                                participants={listState?.participants || []}
-                            />
-                        ))}
-                    </div>
-
-                    {completedSectionItems.length > 0 && (
-                        <div className="mt-8">
-                            <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wider mb-3 flex items-center gap-2">
-                                {t('list.completed.section')}
-                                <span className="text-xs font-normal">
-                                    {t('list.completed.count', { count: completedSectionItems.length })}
-                                </span>
-                            </h2>
+                    {activeItems.length === 0 && completedSectionItems.length === 0 ? (
+                        <div className="text-center py-12 text-text-secondary text-base">
+                            {t('list.emptyList')}
+                        </div>
+                    ) : (
+                        <>
                             <div className="flex flex-col gap-2">
-                                {completedSectionItems.map((item) => (
+                                {sortedActiveItems.map((item) => (
                                     <ListItem
                                         key={item.id}
                                         item={item}
-                                        listId={id!}
+                                        listId={id}
                                         locale={i18n.language}
-                                        currentUser={selectedName!}
+                                        currentUser={selectedName}
                                         onItemUpdated={refreshAfterEdit}
                                         onItemToggled={handleItemToggled}
-                                        participants={listState?.participants || []}
+                                        participants={listState.participants}
                                     />
                                 ))}
                             </div>
-                        </div>
+
+                            {completedSectionItems.length > 0 && (
+                                <div className="mt-8">
+                                    <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wider mb-3 flex items-center gap-2">
+                                        {t('list.completed.section')}
+                                        <span className="text-xs font-normal">
+                                            {t('list.completed.count', { count: completedSectionItems.length })}
+                                        </span>
+                                    </h2>
+                                    <div className="flex flex-col gap-2">
+                                        {completedSectionItems.map((item) => (
+                                            <ListItem
+                                                key={item.id}
+                                                item={item}
+                                                listId={id}
+                                                locale={i18n.language}
+                                                currentUser={selectedName}
+                                                onItemUpdated={refreshAfterEdit}
+                                                onItemToggled={handleItemToggled}
+                                                participants={listState.participants}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </>
                     )}
-                </>
-            )}
-        </div>
+                </>}
+            </main>
         </PullToRefresh>
     )
 }

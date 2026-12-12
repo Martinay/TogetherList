@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface ShareButtonProps {
     listId: string
@@ -9,7 +9,21 @@ function ShareButton({ listId }: ShareButtonProps) {
     const { t } = useTranslation()
     const [copied, setCopied] = useState(false)
 
-    const shareUrl = `${window.location.origin}/list/${listId}`
+    const [manualCopy, setManualCopy] = useState(false)
+    const linkInput = useRef<HTMLInputElement>(null)
+    useEffect(() => {
+        if (manualCopy) {
+            linkInput.current?.focus()
+            linkInput.current?.select()
+        }
+    }, [manualCopy])
+    useEffect(() => {
+        if (!copied) return
+        const timeout = setTimeout(() => setCopied(false), 2000)
+        return () => clearTimeout(timeout)
+    }, [copied])
+
+    const shareUrl = `${window.location.origin}/list/${encodeURIComponent(listId)}`
 
     const handleShare = async () => {
         // Check if the native Share API is available
@@ -33,19 +47,23 @@ function ShareButton({ listId }: ShareButtonProps) {
         try {
             await navigator.clipboard.writeText(shareUrl)
             setCopied(true)
-            setTimeout(() => setCopied(false), 2000)
-        } catch (err) {
-            console.error('Failed to copy to clipboard:', err)
+            setManualCopy(false)
+        } catch {
+            setManualCopy(true)
+            linkInput.current?.focus()
+            linkInput.current?.select()
         }
     }
 
     return (
-        <button
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-accent-primary bg-transparent border border-accent-primary rounded-full cursor-pointer transition-all duration-150 hover:bg-accent-primary hover:text-white hover:-translate-y-0.5 active:translate-y-0"
+        <>
+        <button type="button"
+            className="list-control inline-flex items-center gap-2 font-semibold"
             onClick={handleShare}
             aria-label={t('share.button')}
         >
             <svg
+                aria-hidden="true"
                 className="w-4 h-4"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -60,10 +78,15 @@ function ShareButton({ listId }: ShareButtonProps) {
                 <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
                 <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
             </svg>
-            <span className="whitespace-nowrap">
+            <span aria-live="polite">
                 {copied ? t('share.copied') : t('share.button')}
             </span>
         </button>
+        {manualCopy && <div className="compact-fields mt-2">
+            <label htmlFor="manual-share-link">{t('compact.manualCopy')}</label>
+            <input ref={linkInput} id="manual-share-link" readOnly value={shareUrl} />
+        </div>}
+        </>
     )
 }
 

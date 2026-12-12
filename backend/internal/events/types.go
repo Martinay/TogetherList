@@ -10,6 +10,7 @@ const (
 	EventTypeItemCompleted         = "ItemCompleted"
 	EventTypeItemAssigned          = "ItemAssigned"
 	EventTypeListRenamed           = "ListRenamed"
+	EventTypeParticipantAdded      = "ParticipantAdded"
 )
 
 // ListCreatedPayload represents the data for a list creation event.
@@ -54,4 +55,9 @@ type ItemAssignedPayload struct {
 type ListRenamedPayload struct {
 	Name      string `json:"name"`
 	RenamedBy string `json:"renamed_by"`
+}
+
+type ParticipantAddedPayload struct {
+	Name    string `json:"name"`
+	AddedBy string `json:"added_by"`
 }
