@@ -179,8 +179,11 @@ it('keeps German settings and touch completion usable at 320 pixels with separat
     })
     await cdp(browser, 'Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
     await cdp(browser, 'Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    // The sync queue can still be empty while the tap's completion write is being enqueued.
+    await expect.poll(async () => Object.values((await state(id)).items)[0]?.completed, {
+        timeout: 15_000,
+    }).toBe(true)
     await settled(browser)
-    expect(Object.values((await state(id)).items)[0]?.completed).toBe(true)
     expect(await browser.execute(() => document.activeElement?.classList.contains('item-completion'))).toBe(true)
     await browser.keys('\uE00D')
     await settled(browser)
