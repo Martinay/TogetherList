@@ -44,7 +44,7 @@ param storageMountName string
 @secure()
 param applicationInsightsConnectionString string
 
-var collectorImage = 'docker.io/otel/opentelemetry-collector-contrib:0.147.0'
+var collectorImage = 'docker.io/otel/opentelemetry-collector-contrib:0.167.0'
 
 // Two-phase deployment: hostnames must be registered before certificates can be created
 resource managedCertificates 'Microsoft.App/managedEnvironments/managedCertificates@2024-03-01' = [for domain in customDomains: if (enableCertificateBinding) {

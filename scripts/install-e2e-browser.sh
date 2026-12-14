@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version=149.0.7827.155
+version=159.0.8154.59
 destination="${1:-$PWD/.cache/e2e-browser}"
 mkdir -p "$destination"
 for product in chrome chromedriver; do
@@ -9,8 +9,8 @@ for product in chrome chromedriver; do
     "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/$product-linux64.zip" -o "$archive"
 done
 (cd "$destination" && sha256sum --check <<'CHECKSUMS'
-a2f5d96421757d864145bcf3e699c0a70df891ff35ac3f3f67e7d0e1d5eca01a  chrome.zip
-55d58aa22dcc4eea90897fc58dd12fcb50788f0cefa1295d79117c48b2bf0707  chromedriver.zip
+90a50ae501264dcba9ebacf3986475a8ca4fc42c455d06e431da85bea4cca423  chrome.zip
+2c0b1f0fb3d0cbbdbb53616616c28826126e50edf83ef6f52f2688278f8c5c17  chromedriver.zip
 CHECKSUMS
 )
 unzip -q -o "$destination/chrome.zip" -d "$destination"

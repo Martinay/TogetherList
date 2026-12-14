@@ -1,4 +1,4 @@
-# Pinned contrib 0.147.0; receives backend telemetry only, never host/file logs.
+# Pinned contrib 0.167.0; receives backend telemetry only, never host/file logs.
 receivers:
   otlp:
     protocols:

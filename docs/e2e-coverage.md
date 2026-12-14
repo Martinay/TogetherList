@@ -1,5 +1,22 @@
 # Feature-to-test coverage inventory
 
+## Dependency and toolchain refresh
+
+The refresh updates the runtime, browser, test dependencies, and deployment tooling. WebdriverIO 10's browser session configuration preserves the existing first-match selector behavior. Product routes, actions, test selection, and assertions are unchanged. Existing end-to-end scenarios exercise the integration points most affected by these upgrades.
+
+| Integration | Existing production scenario |
+| --- | --- |
+| React, animations, routing, and validation | `user-journeys.e2e.test.ts` “validates wizard fields, duplicate participants, removal and back navigation before creating” and “persists and switches per-list identity and reopens saved lists from home” |
+| Translation and persistent language choice | `language-support.e2e.test.ts` covers all 21 browser locales, unsupported-language fallback, stored selection after reload, and Arabic RTL/LTR switching. |
+| Sharing and collaboration | `user-journeys.e2e.test.ts` “copies the real shared URL and synchronizes independent participant sessions both ways” |
+| Go HTTP and JSONL durability | `persistence.e2e.test.ts` “reconstructs all list and item fields from JSONL after restarting the Go process” |
+| Offline replay and unhappy paths | `offline.production.test.ts` “reloads the production shell and durable edits offline, then automatically replays exactly once” and `offline-recovery.e2e.test.ts` “localizes a rejected offline edit from a saved queue without exposing the API text” |
+| MCP and telemetry | `mcp.e2e.test.ts` “uses every MCP tool over HTTP with the same persisted state visible in the browser” and exercises legacy SSE. `go test -race ./...` covers backend telemetry, and `bash scripts/check-observability.sh` exercises the Collector against a local ingestion endpoint. |
+
+Reviewers should assess this coverage against the refreshed integration points. The existing browser and device limitations below apply. Azure deployment and hosted ingestion are outside local E2E coverage.
+
+Both full `bun run test:e2e:run` runs passed 84 tests across 15 files with zero failures or skips in 193.99s and 193.88s. The JUnit policy check passed for both runs. Local reports are in `frontend/e2e-artifacts-first/results.xml` and `frontend/e2e-artifacts/results.xml`.
+
 ## Dependabot React and TypeScript consolidation
 
 PRs #148 and #154 each changed one React runtime package. Both CI runs failed while loading React DOM because the two runtime versions differed. The consolidated update pins both to 19.3.1 and applies both typing bumps. For #143, TypeScript 7.0.2 provides `tsc`. Microsoft's published `@typescript/typescript6` compatibility package re-exports the TypeScript 6.0.3 API used by the existing ESLint configuration.
@@ -100,7 +117,7 @@ Spec paths below are relative to `frontend/src/test/e2e/`. Every named scenario 
 
 ## Running and diagnosing
 
-Prerequisites: Go 1.27.1, Bun 1.4.2, Linux Chrome and matching ChromeDriver, browser system libraries, fonts and a C compiler for backend race tests. `bash scripts/install-e2e-browser.sh "$PWD/.cache/e2e-browser"` installs checksummed Chrome/Driver 149.0.7827.155. Export `CHROME_BINARY` and `CHROMEDRIVER_BINARY` to those binaries (or put matching binaries on PATH). CI installs Linux prerequisites explicitly. Ports 5173, 19517 and 18089 must be free; harness refuses to reuse unknown services.
+Prerequisites: Go 1.27.5, Bun 1.4.5, Linux Chrome and matching ChromeDriver, browser system libraries, fonts and a C compiler for backend race tests. `bash scripts/install-e2e-browser.sh "$PWD/.cache/e2e-browser"` installs checksummed Chrome/Driver 159.0.8154.59. Export `CHROME_BINARY` and `CHROMEDRIVER_BINARY` to those binaries (or put matching binaries on PATH). CI installs Linux prerequisites explicitly. Ports 5173, 19517 and 18089 must be free; harness refuses to reuse unknown services.
 
 From `frontend/`: `bun install --frozen-lockfile`, `bun run test:e2e:run`. This builds production then runs only E2E files, including the offline production suite. Repeat the same command for flake detection. `bun run test:offline:run` filters that one production spec through the same harness. A bounded diagnostic example is `bun run test:e2e:run -- src/test/e2e/user-journeys.e2e.test.ts -t 'cancels list rename'`; filtered runs are not full verification and must not be submitted as a zero-skip CI result.
 

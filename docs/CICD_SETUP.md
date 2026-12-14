@@ -7,7 +7,7 @@ This document describes how to set up the CI/CD pipeline for TogetherList.
 The pipeline uses **GitHub Actions** to build, test, and deploy to **Azure Container Apps**.  
 Container images are stored in **GitHub Container Registry** (ghcr.io).
 
-Backend CI uses Go **1.27.1**, matching `backend/go.mod`, the Docker build image (`golang:1.27.1-alpine`), and the local development toolchain.
+Backend CI uses Go **1.27.5**, matching `backend/go.mod`, the Docker build image (`golang:1.27.5-alpine`), and the local development toolchain.
 
 ```mermaid
 graph LR
@@ -178,6 +178,6 @@ curl http://localhost:8080/health
 
 ## Production E2E gate
 
-The `Production E2E` job runs on all pull requests and pushes to main without path filters. It installs Go 1.27.1, Bun 1.4.2 and checksummed Chrome/ChromeDriver 149.0.7827.155, Linux browser libraries and fonts. The test harness owns the Go service and synthetic JSONL data; no deployed environment or cloud credentials are needed. The full production suite runs twice and JUnit must contain executed tests with no skips or failures. Logs, screenshots, DOM, console, JSONL stores and both reports are uploaded for 14 days, including on failure. Container publishing depends on E2E passing. Branch protection remains an administrator decision and is not modified here.
+The `Production E2E` job runs on all pull requests and pushes to main without path filters. It installs Go 1.27.5, Bun 1.4.5 and checksummed Chrome/ChromeDriver 159.0.8154.59, Linux browser libraries and fonts. The test harness owns the Go service and synthetic JSONL data; no deployed environment or cloud credentials are needed. The full production suite runs twice and JUnit must contain executed tests with no skips or failures. Logs, screenshots, DOM, console, JSONL stores and both reports are uploaded for 14 days, including on failure. Container publishing depends on E2E passing. Branch protection remains an administrator decision and is not modified here.
 
 The PR guard requires updated coverage inventory when production files change, detects focused/skipped test declarations and checks route/spec inventory. It is a structural check, not proof of behavioral completeness; use the PR checklist and [inventory](e2e-coverage.md) during review. Run `python3 scripts/test_e2e_policy.py` to test the report guard.
