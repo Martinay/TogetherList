@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Közös listák regisztráció nélkül",
+    "pageDescription": "Hozz létre ingyen közös listát, oszd meg a linket, és dolgozzatok együtt a böngészőben. Csatlakoztass kompatibilis MCP-ügynököt, hogy a csoportoddal együtt tervezhess és frissíthesd ugyanazt a listát.",
     "headline": "Közös Listák Készítése Azonnal — Regisztráció Nélkül",
+    "subtitle": "Közös bevásárlólisták, feladatok és tervek fiók nélkül. Hozz létre egy listát, oszd meg a linkjét, és dolgozzatok együtt a böngészőben.",
     "createButton": "Új Lista Készítése",
     "createButtonSub": "Ingyenes — nincs szükség fiókra",
     "tagline": "A TogetherList egy ingyenes közös lista alkalmazás.",
     "howItWorks": {
       "title": "Hogyan Működik",
       "step1Title": "Készíts Listát",
+      "step1Desc": "Nevezd el a listát, és add hozzá a résztvevőket a megjelenített nevükkel.",
       "step2Title": "Oszd Meg a Linket",
       "step2Desc": "Másold be az URL-t és küldd el a csoportnak.",
-      "step3Title": "Közös Munka Valós Időben"
+      "step3Title": "Közös Munka Valós Időben",
+      "step3Desc": "Válaszd ki a neved, adj hozzá tételeket, ossz ki feladatokat, és pipáld ki az elvégzetteket. Az online módosítások nagyjából három másodpercenként frissülnek."
     },
     "features": {
       "title": "Funkciók",
       "noAuth": "Nincs Regisztráció",
       "noAuthDesc": "Csak add meg a neved és kezdd el.",
       "realtime": "Valós Idejű Szinkronizáció",
+      "realtimeDesc": "Az online módosítások nagyjából három másodpercenként frissülnek, így a csoport követheti az előrehaladást.",
       "share": "Megosztás Linkkel",
       "shareDesc": "Minden listának egyedi URL-je van.",
       "assign": "Elemek Hozzárendelése",
       "assignDesc": "Rendelj hozzá feladatokat a résztvevőkhöz.",
       "mobile": "Mobilbarát",
       "mobileDesc": "Minden eszközön működik böngészőből.",
-      "free": "100% Ingyenes"
+      "free": "100% Ingyenes",
+      "freeDesc": "Hozz létre és ossz meg listákat ingyen. Nem kell fiók vagy letölthető alkalmazás."
     },
     "useCases": {
       "title": "Tökéletes Erre",
@@ -41,11 +48,44 @@
       "teamDesc": "Egyszerű feladatkiosztás."
     },
     "faq": {
-      "title": "Gyakori Kérdések"
+      "title": "Gyakori Kérdések",
+      "q1": "Hogyan hozhatok létre közös listát?",
+      "a1": "Válaszd az új lista létrehozását, nevezd el, és adj hozzá résztvevőket. Oszd meg a kapott linket, hogy mások megnyithassák a listát és kiválaszthassák a megjelenített nevüket.",
+      "q2": "Ki férhet hozzá a listámhoz?",
+      "a2": "Aki ismeri a lista linkjét vagy azonosítóját, olvashatja és módosíthatja a listát. A megjelenített név nem hitelesíti a felhasználót. Csak megbízható emberekkel és ügynökökkel oszd meg a hozzáférést, és kerüld a bizalmas adatokat.",
+      "q3": "Hozzárendelhetek tételeket emberekhez?",
+      "a3": "Igen. Add hozzá a résztvevőket név szerint, majd rendelj egy tételt egy vagy több emberhez. Aki hozzáfér a listához, megváltoztathatja a hozzárendeléseket.",
+      "q4": "Működik mobilon?",
+      "a4": "Igen. Használj korszerű böngészőt telefonon, táblagépen vagy számítógépen. Nem kell alkalmazást letöltened.",
+      "q5": "Ingyenes a TogetherList?",
+      "a5": "Igen. Fiók nélkül, ingyen hozhatsz létre és oszthatsz meg listákat.",
+      "q6": "Szerkesztheti egy MI-ügynök ugyanazt a listát, mint az emberek?",
+      "a6": "Igen. Csatlakoztass egy kompatibilis MCP-klienst a régi HTTP/SSE protokollal. Az ügynök létrehozhat és olvashat listákat, átnevezhet listákat és tételeket, hozzáadhat, leírhat és hozzárendelhet tételeket, valamint késznek jelölheti őket vagy visszavonhatja a jelölést.",
+      "q7": "Melyik MCP-átvitelt használjam?",
+      "a7": "Válaszd a régi HTTP/SSE átvitelt, és használd a következő címet: https://togetherlist.eu/api/v1/mcp/sse. Hagyd nyitva az SSE-kapcsolatot, és POST metódussal küldd az üzeneteket a hirdetett munkamenet-végpontra. API-kulcs nem szükséges. Egyedi integrációhoz küldj JSON-RPC 2.0 üzeneteket POST metódussal a https://togetherlist.eu/api/v1/mcp címre, Content-Type: application/json fejléccel. Ez a közvetlen POST-végpont nem támogatja a Streamable HTTP átvitelt. A csak Streamable HTTP-t támogató kliensek ezzel az átvitellel nem csatlakozhatnak.",
+      "q8": "Felfedezheti az ügynök az összes listát?",
+      "a8": "Nem. Nincs globális listajegyzék. Meglévő lista olvasásához vagy módosításához add meg az azonosítóját. A list://{listId} erőforrás is ismert listaazonosítót igényel."
     },
     "footer": {
       "description": "A TogetherList egy ingyenes közös lista alkalmazás.",
       "cta": "Készíts Listát Most Ingyen"
+    },
+    "mcp": {
+      "title": "Az ügynök megtervezi, a csoport folytatja.",
+      "intro": "A TogetherList támogatja a Model Context Protocolt (MCP). Egy kompatibilis MI-kliens ugyanazon a közös listán dolgozhat, mint a csoportod.",
+      "workflowTitle": "Az étkezési tervtől a közös bevásárlólistáig",
+      "step1": "Kérd meg a csatlakoztatott ügynököt, hogy hozzon létre bevásárlólistát Alex és Sam részvételével, majd írja a hozzávalókat és mennyiségeket a tételek leírásába.",
+      "step2": "Nyisd meg a kapott listaazonosítót a /list/{listId} címen, és oszd meg a linket a csoporttal. A résztvevők ellenőrizhetik a tervet és módosíthatják a hozzárendeléseket a böngészőben.",
+      "step3": "Miközben a résztvevők vásárolnak és kipipálják a tételeket, kérd meg az ügynököt, hogy változtatás javaslása előtt olvassa be újra a listát. Az ügynök írási műveletei közvetlenül módosítják a közös listát.",
+      "capabilities": "Elérhető eszközök: create_list, get_list, rename_list, add_item, complete_item (befejezés vagy újbóli megnyitás), assign_item, update_item_title, update_item_description. Ismert listát a list://{listId} erőforrással olvashatsz. Nincs globális listajegyzék.",
+      "setupTitle": "Kompatibilis MCP-kliens csatlakoztatása",
+      "setup": "Válaszd a régi HTTP/SSE átvitelt, és használd a következő címet: https://togetherlist.eu/api/v1/mcp/sse. Hagyd nyitva az SSE-kapcsolatot, és POST metódussal küldd az üzeneteket a hirdetett munkamenet-végpontra. API-kulcs nem szükséges.",
+      "transport": "Egyedi integrációhoz küldj JSON-RPC 2.0 üzeneteket POST metódussal a https://togetherlist.eu/api/v1/mcp címre, Content-Type: application/json fejléccel. Ez a közvetlen POST-végpont nem támogatja a Streamable HTTP átvitelt. A csak Streamable HTTP-t támogató kliensek ezzel az átvitellel nem csatlakozhatnak.",
+      "privacy": "Aki ismeri a lista linkjét vagy azonosítóját, olvashatja és módosíthatja a listát. A megjelenített név nem hitelesíti a felhasználót. Csak megbízható emberekkel és ügynökökkel oszd meg a hozzáférést, és kerüld a bizalmas adatokat.",
+      "docs": "MCP beállítása és lehetőségei",
+      "privacyLink": "Adatvédelmi részletek",
+      "label": "MCP · MI és emberek",
+      "jump": "MI-ügynököt használsz? Csatlakoztasd MCP-vel"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Létrehozás…",
     "back": "Vissza",
     "you": "Te",
-    "duplicateError": "Ez a név már hozzá van adva"
+    "duplicateError": "Ez a név már hozzá van adva",
+    "removeParticipant": "{{name}} eltávolítása"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Mentés",
       "cancel": "Mégse",
       "required": "A név kötelező",
-      "saving": "Mentés…"
+      "saving": "Mentés…",
+      "failed": "Nem sikerült átnevezni a listát. Próbáld újra."
     },
     "placeholder": "Hamarosan…",
     "loading": "Betöltés…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Leírás hozzáadása…",
       "saving": "Mentés…",
       "saved": "Mentve",
-      "saveError": "Mentés sikertelen"
+      "saveError": "Mentés sikertelen",
+      "completedBy": "Elvégezte",
+      "assignmentDescription": "{{title}}. Hozzárendelve: {{names}}"
     },
     "editItem": {
       "button": "Szerkesztés"
@@ -143,6 +187,7 @@
     "serverValue": "Megosztott érték",
     "unsupported": "A listaszerkesztéshez Web Locks (friss Chrome, Edge, Firefox vagy Safari) és HTTPS szükséges. Az olvasás továbbra is elérhető.",
     "rejected": "Elutasítva (HTTP {{status}})",
+    "itemTitleRequired": "A cím megadása kötelező",
     "fieldConflict": "A megosztott érték megváltozott.",
     "recovery": "Vesse el ezt a módosítást, majd szerkessze újra a listát a javításhoz.",
     "discard": "Módosítás és függő szerkesztések elvetése",
@@ -162,5 +207,43 @@
     "declined": "Elemzés: elutasítva.",
     "storageError": "A választás nem menthető. Sikertelen elfogadás után az elemzés kikapcsolva marad. Ellenőrizze a tárhelyet.",
     "close": "Bezárás és elemzés elutasítása"
+  },
+  "compact": {
+    "openLists": "Listák megnyitása",
+    "newList": "Új lista",
+    "localLists": "Az eszközön megnyitott listák",
+    "listName": "Lista neve",
+    "back": "Vissza",
+    "profile": "Profil és beállítások",
+    "profileWithName": "{{name}} profilja és beállításai",
+    "currentIdentity": "A következő nevet használod: {{name}}",
+    "switchIdentity": "Név váltása",
+    "language": "Nyelv",
+    "theme": "Téma",
+    "light": "Világos",
+    "dark": "Sötét",
+    "close": "Bezárás",
+    "collaboration": "Résztvevők és megosztás",
+    "roster": "Résztvevők",
+    "participantName": "Résztvevő neve",
+    "addParticipant": "Résztvevő hozzáadása",
+    "addingParticipant": "Résztvevő hozzáadása folyamatban…",
+    "nameRequired": "Add meg a résztvevő nevét.",
+    "duplicateName": "Ez a név már szerepel a listán.",
+    "participantError": "Nem sikerült hozzáadni a résztvevőt. Próbáld újra.",
+    "participantOffline": "Csatlakozz újra a résztvevő hozzáadásához.",
+    "participantAdded": "{{name}} felkerült a listára. Most megoszthatod a lista linkjét.",
+    "shareAccess": "A link birtokában bárki megnyithatja a listát. Név hozzáadásakor nem küldünk értesítést.",
+    "manualCopy": "Másold ki kézzel a lista linkjét",
+    "itemDetails": "Részletek: {{title}}",
+    "itemDescription": "Tétel leírása"
+  },
+  "language": {
+    "select": "Nyelv kiválasztása",
+    "change": "Nyelv megváltoztatása",
+    "list": "Nyelvek listája",
+    "searchPlaceholder": "Keresés…",
+    "searchLabel": "Nyelvek keresése",
+    "noResults": "Nincs találat"
   }
 }

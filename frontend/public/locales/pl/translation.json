@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Współdzielone listy bez rejestracji",
+    "pageDescription": "Utwórz bezpłatną listę współdzieloną, udostępnij link i współpracuj w przeglądarce. Połącz zgodnego agenta MCP, aby planować i aktualizować tę samą listę z grupą.",
     "headline": "Twórz i udostępniaj listy błyskawicznie — bez logowania",
+    "subtitle": "Dziel się listami zakupów, zadaniami i planami bez konta. Utwórz listę, udostępnij link i współpracuj w przeglądarce.",
     "createButton": "Utwórz nową listę",
     "createButtonSub": "Za darmo — bez konta",
     "tagline": "TogetherList to darmowa aplikacja do list w czasie rzeczywistym.",
     "howItWorks": {
       "title": "Jak to działa",
       "step1Title": "Utwórz listę",
+      "step1Desc": "Nadaj liście nazwę i dodaj uczestników według ich nazw wyświetlanych.",
       "step2Title": "Udostępnij link",
       "step2Desc": "Skopiuj URL i wyślij do swojej grupy.",
-      "step3Title": "Współpraca w czasie rzeczywistym"
+      "step3Title": "Współpraca w czasie rzeczywistym",
+      "step3Desc": "Wybierz swoją nazwę, dodaj pozycje, przypisz zadania i odznacz wykonane. Zmiany online są odświeżane mniej więcej co trzy sekundy."
     },
     "features": {
       "title": "Funkcje",
       "noAuth": "Bez logowania",
       "noAuthDesc": "Po prostu wpisz swoje imię i zacznij.",
       "realtime": "Synchronizacja w czasie rzeczywistym",
+      "realtimeDesc": "Zmiany online są odświeżane mniej więcej co trzy sekundy, dzięki czemu grupa widzi postępy.",
       "share": "Udostępnij przez link",
       "shareDesc": "Każda lista ma unikalny URL.",
       "assign": "Przypisz elementy",
       "assignDesc": "Przypisuj konkretne elementy uczestnikom.",
       "mobile": "Przyjazne dla urządzeń mobilnych",
       "mobileDesc": "Działa na każdym urządzeniu.",
-      "free": "100% za darmo"
+      "free": "100% za darmo",
+      "freeDesc": "Twórz i udostępniaj listy za darmo. Nie trzeba zakładać konta ani pobierać aplikacji."
     },
     "useCases": {
       "title": "Idealne do",
@@ -41,11 +48,44 @@
       "teamDesc": "Prosty przydział zadań."
     },
     "faq": {
-      "title": "Często zadawane pytania"
+      "title": "Często zadawane pytania",
+      "q1": "Jak utworzyć listę współdzieloną?",
+      "a1": "Wybierz opcję utworzenia nowej listy, nadaj jej nazwę i dodaj uczestników. Udostępnij link, aby inni mogli otworzyć listę i wybrać swoją nazwę wyświetlaną.",
+      "q2": "Kto może uzyskać dostęp do mojej listy?",
+      "a2": "Każdy, kto ma link lub identyfikator listy, może ją odczytywać i zmieniać. Nazwy wyświetlane nie służą do uwierzytelniania. Udostępniaj dostęp wyłącznie zaufanym osobom i agentom oraz unikaj poufnych informacji.",
+      "q3": "Czy mogę przypisywać pozycje innym osobom?",
+      "a3": "Tak. Dodaj uczestników według nazwy i przypisz pozycję jednej lub kilku osobom. Każdy z dostępem może zmienić przypisania.",
+      "q4": "Czy działa na telefonie?",
+      "a4": "Tak. Użyj nowoczesnej przeglądarki na telefonie, tablecie lub komputerze. Nie trzeba pobierać aplikacji.",
+      "q5": "Czy TogetherList jest bezpłatny?",
+      "a5": "Tak. Możesz tworzyć i udostępniać listy za darmo bez konta.",
+      "q6": "Czy agent AI może edytować tę samą listę co ludzie?",
+      "a6": "Tak. Połącz zgodnego klienta MCP przez starszy HTTP/SSE. Agent może tworzyć i odczytywać listy, zmieniać nazwy list i pozycji, dodawać, opisywać i przypisywać pozycje oraz oznaczać je jako ukończone lub nieukończone.",
+      "q7": "Jakiego transportu MCP użyć?",
+      "a7": "Wybierz starszy transport HTTP/SSE i użyj https://togetherlist.eu/api/v1/mcp/sse. Zachowaj otwarte połączenie SSE i wysyłaj wiadomości metodą POST do ogłoszonego punktu końcowego sesji. Klucz API nie jest potrzebny. W przypadku własnych integracji wysyłaj JSON-RPC 2.0 metodą POST do https://togetherlist.eu/api/v1/mcp z Content-Type: application/json. Ten bezpośredni punkt końcowy POST nie obsługuje Streamable HTTP. Klienci obsługujący tylko Streamable HTTP nie mogą połączyć się za pomocą tego transportu.",
+      "q8": "Czy agent może odkryć wszystkie listy?",
+      "a8": "Nie. Nie ma globalnego wykazu. Aby odczytać lub zmienić istniejącą listę, podaj jej identyfikator. Zasób list://{listId} również wymaga znanego identyfikatora listy."
     },
     "footer": {
       "description": "TogetherList to darmowa aplikacja do wspólnych list.",
       "cta": "Utwórz darmową listę teraz"
+    },
+    "mcp": {
+      "title": "Agent planuje, a grupa przejmuje zadanie.",
+      "intro": "TogetherList obsługuje Model Context Protocol (MCP). Zgodny klient AI może pracować na tej samej współdzielonej liście co Twoja grupa.",
+      "workflowTitle": "Od jadłospisu do wspólnej listy zakupów",
+      "step1": "Poproś połączonego agenta o utworzenie listy zakupów z uczestnikami Alex i Sam oraz wpisanie składników i ilości w opisach pozycji.",
+      "step2": "Otwórz zwrócony identyfikator listy pod adresem /list/{listId} i udostępnij link grupie. Uczestnicy mogą sprawdzić plan i zmienić przypisania w przeglądarce.",
+      "step3": "Gdy uczestnicy robią zakupy i odznaczają pozycje, poproś agenta o ponowne odczytanie listy przed zaproponowaniem zmian. Zapis agenta bezpośrednio zmienia listę współdzieloną.",
+      "capabilities": "Dostępne narzędzia: create_list, get_list, rename_list, add_item, complete_item (ukończyć lub wznowić), assign_item, update_item_title, update_item_description. Odczytaj znaną listę jako zasób list://{listId}. Nie ma globalnego wykazu list.",
+      "setupTitle": "Połącz zgodnego klienta MCP",
+      "setup": "Wybierz starszy transport HTTP/SSE i użyj https://togetherlist.eu/api/v1/mcp/sse. Zachowaj otwarte połączenie SSE i wysyłaj wiadomości metodą POST do ogłoszonego punktu końcowego sesji. Klucz API nie jest potrzebny.",
+      "transport": "W przypadku własnych integracji wysyłaj JSON-RPC 2.0 metodą POST do https://togetherlist.eu/api/v1/mcp z Content-Type: application/json. Ten bezpośredni punkt końcowy POST nie obsługuje Streamable HTTP. Klienci obsługujący tylko Streamable HTTP nie mogą połączyć się za pomocą tego transportu.",
+      "privacy": "Każdy, kto ma link lub identyfikator listy, może ją odczytywać i zmieniać. Nazwy wyświetlane nie służą do uwierzytelniania. Udostępniaj dostęp wyłącznie zaufanym osobom i agentom oraz unikaj poufnych informacji.",
+      "docs": "Konfiguracja i funkcje MCP",
+      "privacyLink": "Informacje o prywatności",
+      "label": "MCP · AI i ludzie",
+      "jump": "Używasz agenta AI? Połącz go przez MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Tworzenie…",
     "back": "Wstecz",
     "you": "Ty",
-    "duplicateError": "To imię już zostało dodane"
+    "duplicateError": "To imię już zostało dodane",
+    "removeParticipant": "Usuń: {{name}}"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Zapisz",
       "cancel": "Anuluj",
       "required": "Nazwa jest wymagana",
-      "saving": "Zapisywanie…"
+      "saving": "Zapisywanie…",
+      "failed": "Nie udało się zmienić nazwy listy. Spróbuj ponownie."
     },
     "placeholder": "Wkrótce…",
     "loading": "Ładowanie…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Dodaj opis…",
       "saving": "Zapisywanie…",
       "saved": "Zapisane",
-      "saveError": "Błąd zapisu"
+      "saveError": "Błąd zapisu",
+      "completedBy": "Ukończone przez",
+      "assignmentDescription": "{{title}}. Przypisano do: {{names}}"
     },
     "editItem": {
       "button": "Edytuj"
@@ -143,6 +187,7 @@
     "serverValue": "Wspólna wartość",
     "unsupported": "Edycja list wymaga Web Locks (aktualny Chrome, Edge, Firefox lub Safari) i HTTPS. Odczyt pozostaje dostępny.",
     "rejected": "Odrzucono (HTTP {{status}})",
+    "itemTitleRequired": "Tytuł jest wymagany",
     "fieldConflict": "Wspólna wartość się zmieniła.",
     "recovery": "Odrzuć tę zmianę i edytuj listę ponownie, aby ją poprawić.",
     "discard": "Odrzuć zmianę i zależne edycje",
@@ -162,5 +207,43 @@
     "declined": "Analityka: odrzucona.",
     "storageError": "Nie można zapisać wyboru. Nieudana akceptacja pozostawia analitykę wyłączoną. Sprawdź pamięć przeglądarki.",
     "close": "Zamknij i odrzuć analitykę"
+  },
+  "compact": {
+    "openLists": "Otwórz listy",
+    "newList": "Nowa lista",
+    "localLists": "Listy otwarte na tym urządzeniu",
+    "listName": "Nazwa listy",
+    "back": "Wstecz",
+    "profile": "Profil i ustawienia",
+    "profileWithName": "Profil i ustawienia użytkownika {{name}}",
+    "currentIdentity": "Używasz nazwy {{name}}",
+    "switchIdentity": "Zmień tożsamość",
+    "language": "Język",
+    "theme": "Motyw",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "close": "Zamknij",
+    "collaboration": "Uczestnicy i udostępnianie",
+    "roster": "Uczestnicy",
+    "participantName": "Nazwa uczestnika",
+    "addParticipant": "Dodaj uczestnika",
+    "addingParticipant": "Dodawanie uczestnika…",
+    "nameRequired": "Wpisz nazwę uczestnika.",
+    "duplicateName": "Ta nazwa jest już na liście.",
+    "participantError": "Nie udało się dodać uczestnika. Spróbuj ponownie.",
+    "participantOffline": "Połącz się ponownie, aby dodać uczestnika.",
+    "participantAdded": "Dodano {{name}}. Możesz teraz udostępnić link do listy.",
+    "shareAccess": "Każdy, kto ma link, może otworzyć tę listę. Dodanie nazwy nie wysyła powiadomienia.",
+    "manualCopy": "Skopiuj ręcznie link do tej listy",
+    "itemDetails": "Szczegóły: {{title}}",
+    "itemDescription": "Opis pozycji"
+  },
+  "language": {
+    "select": "Wybierz język",
+    "change": "Zmień język",
+    "list": "Lista języków",
+    "searchPlaceholder": "Szukaj…",
+    "searchLabel": "Szukaj języków",
+    "noResults": "Nie znaleziono języków"
   }
 }

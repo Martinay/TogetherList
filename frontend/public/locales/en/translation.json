@@ -1,6 +1,8 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Shared lists without sign-up",
+    "pageDescription": "Create a free shared list, share its link and collaborate in your browser. Connect a compatible MCP agent to plan and update the same list with your group.",
     "headline": "Create & Share Lists Instantly — No Sign-Up Required",
     "subtitle": "Shared shopping lists, tasks and plans without accounts. Create a list, share its link, and work together in your browser.",
     "createButton": "Create New List",
@@ -100,7 +102,8 @@
     "creating": "Creating...",
     "back": "Back",
     "you": "You",
-    "duplicateError": "This name has already been added"
+    "duplicateError": "This name has already been added",
+    "removeParticipant": "Remove {{name}}"
   },
   "list": {
     "name": {
@@ -108,7 +111,8 @@
       "save": "Save",
       "cancel": "Cancel",
       "required": "List name is required",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "failed": "Could not rename the list. Try again."
     },
     "placeholder": "List page coming soon...",
     "loading": "Loading list...",
@@ -128,7 +132,9 @@
       "descriptionPlaceholder": "Add description...",
       "saving": "Saving...",
       "saved": "Saved",
-      "saveError": "Failed to save"
+      "saveError": "Failed to save",
+      "completedBy": "Completed by",
+      "assignmentDescription": "{{title}}. Assigned to: {{names}}"
     },
     "editItem": {
       "button": "Edit"
@@ -181,6 +187,7 @@
     "serverValue": "Shared value",
     "unsupported": "List edits require a browser with Web Locks (current Chrome, Edge, Firefox or Safari) and HTTPS. Reading remains available.",
     "rejected": "Rejected (HTTP {{status}})",
+    "itemTitleRequired": "Title is required",
     "fieldConflict": "The shared value changed.",
     "recovery": "Discard this edit, then edit the list again to save a corrected change.",
     "discard": "Discard edit and dependent item edits",
@@ -230,5 +237,13 @@
     "manualCopy": "Copy this list link manually",
     "itemDetails": "Details for {{title}}",
     "itemDescription": "Item description"
+  },
+  "language": {
+    "select": "Select Language",
+    "change": "Change language",
+    "list": "Language list",
+    "searchPlaceholder": "Search…",
+    "searchLabel": "Search languages",
+    "noResults": "No languages found"
   }
 }

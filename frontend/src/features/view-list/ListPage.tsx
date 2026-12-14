@@ -43,7 +43,7 @@ function ListContent({ id }: { id: string }) {
     const inFlight = useRef<{ id: string, promise: Promise<void> } | null>(null)
     const [listState, setListState] = useState<ListState | null>(() => id ? cachedList(id) : null)
     const [loading, setLoading] = useState(() => !id || !cachedList(id))
-    const [error, setError] = useState<string | null>(null)
+    const [error, setError] = useState(false)
     const [sessionToggledIds, setSessionToggledIds] = useState<Set<string>>(new Set())
     const [sortMode, setSortMode] = useState<SortMode>(DEFAULT_SORT_MODE)
 
@@ -58,9 +58,9 @@ function ListContent({ id }: { id: string }) {
                 const data = await fetchListState(id)
                 if (currentId.current !== id) return
                 setListState(data)
-                setError(null)
+                setError(false)
             } catch (err) {
-                if (currentId.current === id) setError('Failed to load list')
+                if (currentId.current === id) setError(true)
                 throw err
             } finally {
                 if (currentId.current === id) setLoading(false)
@@ -94,10 +94,10 @@ function ListContent({ id }: { id: string }) {
         const saved = id ? cachedList(id) : null
         setListState(saved)
         setLoading(!saved)
-        setError(null)
+        setError(false)
         setSessionToggledIds(new Set())
         void refreshList().catch(() => {})
-        const update = () => { if (id) { const data = cachedList(id); if (data) { setListState(data); setError(null); setLoading(false) } } }
+        const update = () => { if (id) { const data = cachedList(id); if (data) { setListState(data); setError(false); setLoading(false) } } }
         const poll = setInterval(() => { if (!document.hidden) { void syncList().catch(() => {}) } }, 3000)
         window.addEventListener(offlineEvent, update)
         window.addEventListener('storage', update)

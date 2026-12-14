@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Delade listor utan registrering",
+    "pageDescription": "Skapa en gratis delad lista, dela länken och samarbeta i webbläsaren. Anslut en kompatibel MCP-agent för att planera och uppdatera samma lista med gruppen.",
     "headline": "Skapa och dela listor direkt — utan konto",
+    "subtitle": "Dela inköpslistor, uppgifter och planer utan konto. Skapa en lista, dela länken och samarbeta i webbläsaren.",
     "createButton": "Skapa ny lista",
     "createButtonSub": "Det är gratis — inget konto behövs",
     "tagline": "TogetherList är en gratis app för delade listor.",
     "howItWorks": {
       "title": "Hur det fungerar",
       "step1Title": "Skapa en lista",
+      "step1Desc": "Ge listan ett namn och lägg till deltagare med deras visningsnamn.",
       "step2Title": "Dela länken",
       "step2Desc": "Kopiera URL:en och skicka till gruppen.",
-      "step3Title": "Samarbeta i realtid"
+      "step3Title": "Samarbeta i realtid",
+      "step3Desc": "Välj ditt namn, lägg till poster, tilldela uppgifter och bocka av det som är klart. Ändringar online uppdateras ungefär var tredje sekund."
     },
     "features": {
       "title": "Funktioner",
       "noAuth": "Inget konto krävs",
       "noAuthDesc": "Ange bara ditt namn och börja.",
       "realtime": "Synkning i realtid",
+      "realtimeDesc": "Ändringar online uppdateras ungefär var tredje sekund så att gruppen kan följa arbetet.",
       "share": "Dela via länk",
       "shareDesc": "Varje lista har en unik URL.",
       "assign": "Dela ut uppgifter",
       "assignDesc": "Tilldela uppgifter till deltagare.",
       "mobile": "Mobilvänlig",
       "mobileDesc": "Fungerar på alla enheter.",
-      "free": "100 % gratis"
+      "free": "100 % gratis",
+      "freeDesc": "Skapa och dela listor gratis. Inget konto och ingen nedladdning krävs."
     },
     "useCases": {
       "title": "Perfekt för",
@@ -41,11 +48,44 @@
       "teamDesc": "Enkel fördelning av uppgifter."
     },
     "faq": {
-      "title": "Vanliga frågor"
+      "title": "Vanliga frågor",
+      "q1": "Hur skapar jag en delad lista?",
+      "a1": "Välj ”Skapa en ny lista”, ge den ett namn och lägg till deltagare. Dela länken så att andra kan öppna listan och välja sitt visningsnamn.",
+      "q2": "Vem kan komma åt min lista?",
+      "a2": "Alla som har länken eller listans ID kan läsa och ändra listan. Visningsnamn autentiserar ingen. Dela åtkomst bara med personer och agenter du litar på och undvik känslig information.",
+      "q3": "Kan jag tilldela poster till personer?",
+      "a3": "Ja. Lägg till deltagare med namn och tilldela en post till en eller flera personer. Alla med åtkomst kan ändra tilldelningen.",
+      "q4": "Fungerar det på mobilen?",
+      "a4": "Ja. Använd en modern webbläsare på en telefon, surfplatta eller dator. Du behöver inte ladda ner en app.",
+      "q5": "Är TogetherList gratis?",
+      "a5": "Ja. Du kan skapa och dela listor gratis utan konto.",
+      "q6": "Kan en AI-agent redigera samma lista som människor?",
+      "a6": "Ja. Anslut en kompatibel MCP-klient via äldre HTTP/SSE. Agenten kan skapa och läsa listor, byta namn på listor och poster, lägga till, beskriva och tilldela poster och markera dem som klara eller ej klara.",
+      "q7": "Vilken MCP-transport ska jag använda?",
+      "a7": "Välj äldre HTTP/SSE-transport och använd https://togetherlist.eu/api/v1/mcp/sse. Håll SSE-anslutningen öppen och skicka meddelanden med POST till den angivna sessionsändpunkten. Ingen API-nyckel krävs. För egna integrationer skickar du JSON-RPC 2.0 med POST till https://togetherlist.eu/api/v1/mcp med Content-Type: application/json. Den direkta POST-ändpunkten stöder inte Streamable HTTP. Klienter som bara stöder Streamable HTTP kan inte ansluta med den transporten.",
+      "q8": "Kan en agent hitta alla listor?",
+      "a8": "Nej. Det finns ingen global förteckning. Ange listans ID för att läsa eller ändra den. Resursen list://{listId} kräver också ett känt list-ID."
     },
     "footer": {
       "description": "TogetherList är en gratis app för listor.",
       "cta": "Skapa en lista nu"
+    },
+    "mcp": {
+      "title": "Agenten planerar och gruppen tar vid.",
+      "intro": "TogetherList stöder Model Context Protocol (MCP). En kompatibel AI-klient kan arbeta med samma delade lista som din grupp.",
+      "workflowTitle": "Från matsedel till delad inköpslista",
+      "step1": "Be din anslutna agent att skapa en inköpslista med Alex och Sam och ange ingredienser och mängder i posternas beskrivningar.",
+      "step2": "Öppna det returnerade list-ID:t via /list/{listId} och dela länken med gruppen. Deltagarna kan granska planen och ändra tilldelningar i webbläsaren.",
+      "step3": "Be agenten att läsa listan på nytt innan den föreslår ändringar, medan deltagarna handlar och bockar av poster. Agentens skrivningar ändrar den delade listan direkt.",
+      "capabilities": "Tillgängliga verktyg: create_list, get_list, rename_list, add_item, complete_item (slutföra eller öppna igen), assign_item, update_item_title, update_item_description. Läs en känd lista med resursen list://{listId}. Det finns ingen global förteckning.",
+      "setupTitle": "Anslut en kompatibel MCP-klient",
+      "setup": "Välj äldre HTTP/SSE-transport och använd https://togetherlist.eu/api/v1/mcp/sse. Håll SSE-anslutningen öppen och skicka meddelanden med POST till den angivna sessionsändpunkten. Ingen API-nyckel krävs.",
+      "transport": "För egna integrationer skickar du JSON-RPC 2.0 med POST till https://togetherlist.eu/api/v1/mcp med Content-Type: application/json. Den direkta POST-ändpunkten stöder inte Streamable HTTP. Klienter som bara stöder Streamable HTTP kan inte ansluta med den transporten.",
+      "privacy": "Alla som har länken eller listans ID kan läsa och ändra listan. Visningsnamn autentiserar ingen. Dela åtkomst bara med personer och agenter du litar på och undvik känslig information.",
+      "docs": "MCP-inställningar och funktioner",
+      "privacyLink": "Information om integritet",
+      "label": "MCP · AI och människor",
+      "jump": "Använder du en AI-agent? Anslut med MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Skapar…",
     "back": "Tillbaka",
     "you": "Du",
-    "duplicateError": "Namnet finns redan"
+    "duplicateError": "Namnet finns redan",
+    "removeParticipant": "Ta bort {{name}}"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Spara",
       "cancel": "Avbryt",
       "required": "Namn krävs",
-      "saving": "Sparar…"
+      "saving": "Sparar…",
+      "failed": "Det gick inte att byta namn på listan. Försök igen."
     },
     "placeholder": "Kommer snart…",
     "loading": "Laddar…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Lägg till beskrivning…",
       "saving": "Sparar…",
       "saved": "Sparad",
-      "saveError": "Kunde inte spara"
+      "saveError": "Kunde inte spara",
+      "completedBy": "Slutförd av",
+      "assignmentDescription": "{{title}}. Tilldelad: {{names}}"
     },
     "editItem": {
       "button": "Ändra"
@@ -143,6 +187,7 @@
     "serverValue": "Delat värde",
     "unsupported": "Liständringar kräver Web Locks (aktuell Chrome, Edge, Firefox eller Safari) och HTTPS. Det går fortfarande att läsa.",
     "rejected": "Avvisad (HTTP {{status}})",
+    "itemTitleRequired": "Titel krävs",
     "fieldConflict": "Det delade värdet har ändrats.",
     "recovery": "Ta bort denna ändring och redigera listan igen för att rätta den.",
     "discard": "Ta bort ändringen och beroende redigeringar",
@@ -162,5 +207,43 @@
     "declined": "Analys: avböjd.",
     "storageError": "Valet kunde inte sparas. Misslyckat samtycke lämnar analys avstängd. Kontrollera lagringen.",
     "close": "Stäng och avvisa analys"
+  },
+  "compact": {
+    "openLists": "Öppna listor",
+    "newList": "Ny lista",
+    "localLists": "Listor som öppnats på den här enheten",
+    "listName": "Listnamn",
+    "back": "Tillbaka",
+    "profile": "Profil och inställningar",
+    "profileWithName": "Profil och inställningar för {{name}}",
+    "currentIdentity": "Du använder namnet {{name}}",
+    "switchIdentity": "Byt identitet",
+    "language": "Språk",
+    "theme": "Tema",
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "close": "Stäng",
+    "collaboration": "Deltagare och delning",
+    "roster": "Deltagare",
+    "participantName": "Deltagarens namn",
+    "addParticipant": "Lägg till deltagare",
+    "addingParticipant": "Lägger till deltagare…",
+    "nameRequired": "Ange ett deltagarnamn.",
+    "duplicateName": "Det namnet finns redan i listan.",
+    "participantError": "Det gick inte att lägga till deltagaren. Försök igen.",
+    "participantOffline": "Anslut igen för att lägga till en deltagare.",
+    "participantAdded": "{{name}} har lagts till. Nu kan du dela länken till listan.",
+    "shareAccess": "Alla som har länken kan öppna den här listan. Ingen avisering skickas när ett namn läggs till.",
+    "manualCopy": "Kopiera länken till listan manuellt",
+    "itemDetails": "Detaljer för {{title}}",
+    "itemDescription": "Beskrivning av posten"
+  },
+  "language": {
+    "select": "Välj språk",
+    "change": "Byt språk",
+    "list": "Språklista",
+    "searchPlaceholder": "Sök…",
+    "searchLabel": "Sök språk",
+    "noResults": "Inga språk hittades"
   }
 }

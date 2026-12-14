@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — 登録不要の共有リスト",
+    "pageDescription": "無料で共有リストを作り、リンクを共有してブラウザーで共同作業。対応するMCPエージェントを接続すれば、グループと同じリストで計画や更新ができます。",
     "headline": "登録不要でリストを即座に作成＆共有",
+    "subtitle": "アカウントなしで買い物リストやタスク、予定を共有できます。リストを作り、リンクを共有して、ブラウザーで一緒に作業しましょう。",
     "createButton": "新しいリストを作成",
     "createButtonSub": "完全無料 — アカウント不要",
     "tagline": "TogetherListは無料のリアルタイム共有リストアプリです。",
     "howItWorks": {
       "title": "使い方",
       "step1Title": "リストを作成",
+      "step1Desc": "リストに名前を付け、参加者を表示名で追加します。",
       "step2Title": "リンクを共有",
       "step2Desc": "URLをコピーしてグループに送信します。",
-      "step3Title": "リアルタイムで共同編集"
+      "step3Title": "リアルタイムで共同編集",
+      "step3Desc": "自分の名前を選び、項目の追加や担当の割り当て、完了のチェックを行います。オンラインでの変更は約3秒ごとに反映されます。"
     },
     "features": {
       "title": "特徴",
       "noAuth": "登録不要",
       "noAuthDesc": "名前を入力するだけで始められます。",
       "realtime": "リアルタイム同期",
+      "realtimeDesc": "オンラインでの変更は約3秒ごとに反映されるので、グループで進捗を確認できます。",
       "share": "リンクで共有",
       "shareDesc": "誰でもリンクを知っていれば参加できます。",
       "assign": "アイテムの割り当て",
       "assignDesc": "参加者にアイテムを割り当てられます。",
       "mobile": "モバイル対応",
       "mobileDesc": "アプリなしでどのデバイスでも使えます。",
-      "free": "100%無料"
+      "free": "100%無料",
+      "freeDesc": "リストの作成と共有は無料です。アカウントの登録やアプリのダウンロードは不要です。"
     },
     "useCases": {
       "title": "おすすめの用途",
@@ -41,11 +48,44 @@
       "teamDesc": "プロジェクトのタスク管理に。"
     },
     "faq": {
-      "title": "よくある質問"
+      "title": "よくある質問",
+      "q1": "共有リストはどうやって作りますか？",
+      "a1": "新しいリストの作成を選び、名前を付けて参加者を追加します。作成されたリンクを共有すると、他の人がリストを開いて表示名を選べます。",
+      "q2": "誰がリストにアクセスできますか？",
+      "a2": "リストのリンクまたはIDを知っている人は誰でもリストを閲覧、編集できます。表示名には認証の効果がありません。アクセスは信頼できる人やエージェントとのみ共有し、機密情報の入力は避けてください。",
+      "q3": "項目の担当者を指定できますか？",
+      "a3": "はい。名前で参加者を追加して、項目を一人または複数の参加者に割り当てられます。アクセスできる人なら誰でも担当を変更できます。",
+      "q4": "スマートフォンで使えますか？",
+      "a4": "はい。スマートフォン、タブレット、パソコンの最新のブラウザーで使えます。アプリのダウンロードは不要です。",
+      "q5": "TogetherListは無料ですか？",
+      "a5": "はい。アカウントを作らずに無料でリストを作成、共有できます。",
+      "q6": "AIエージェントは人と同じリストを編集できますか？",
+      "a6": "はい。対応するMCPクライアントを従来のHTTP/SSEで接続してください。エージェントはリストの作成や閲覧、リストや項目の名前変更、項目の追加や説明、担当者の割り当て、完了と未完了の切り替えができます。",
+      "q7": "どのMCPトランスポートを使えばよいですか？",
+      "a7": "従来のHTTP/SSEトランスポートを選び、https://togetherlist.eu/api/v1/mcp/sse を使用します。SSE接続を開いたまま、通知されたセッションエンドポイントにPOSTでメッセージを送信します。APIキーは不要です。 独自の連携では、Content-Type: application/json を指定して https://togetherlist.eu/api/v1/mcp にJSON-RPC 2.0をPOSTします。この直接POST用エンドポイントはStreamable HTTPに対応していません。Streamable HTTPのみに対応するクライアントは、その方式で接続できません。",
+      "q8": "エージェントはすべてのリストを見つけられますか？",
+      "a8": "いいえ。すべてのリストを列挙する機能はありません。既存のリストを閲覧または編集するには、そのIDを指定してください。リソース list://{listId} の利用にも既知のリストIDが必要です。"
     },
     "footer": {
       "description": "TogetherListは無料の共有リストアプリです。",
       "cta": "今すぐ無料リストを作成"
+    },
+    "mcp": {
+      "title": "エージェントが計画し、グループが引き継ぎます。",
+      "intro": "TogetherListはModel Context Protocol（MCP）に対応しているため、互換性のあるAIクライアントがグループと同じ共有リストで作業できます。",
+      "workflowTitle": "献立から共有の買い物リストへ",
+      "step1": "接続したエージェントに、AlexとSamを参加者にした買い物リストを作り、項目の説明に食材と分量を書くよう依頼します。",
+      "step2": "返されたリストIDを /list/{listId} で開き、リンクをグループに共有します。参加者はブラウザーで計画を確認し、担当を変更できます。",
+      "step3": "参加者が買い物をして項目にチェックを入れる間は、変更を提案する前にリストを読み直すようエージェントに依頼します。エージェントによる書き込みは共有リストを直接変更します。",
+      "capabilities": "利用できるツールは create_list, get_list, rename_list, add_item, complete_item (完了または再開), assign_item, update_item_title, update_item_description です。既知のリストはリソース list://{listId} で読み取れます。すべてのリストを列挙する機能はありません。",
+      "setupTitle": "対応するMCPクライアントを接続する",
+      "setup": "従来のHTTP/SSEトランスポートを選び、https://togetherlist.eu/api/v1/mcp/sse を使用します。SSE接続を開いたまま、通知されたセッションエンドポイントにPOSTでメッセージを送信します。APIキーは不要です。",
+      "transport": "独自の連携では、Content-Type: application/json を指定して https://togetherlist.eu/api/v1/mcp にJSON-RPC 2.0をPOSTします。この直接POST用エンドポイントはStreamable HTTPに対応していません。Streamable HTTPのみに対応するクライアントは、その方式で接続できません。",
+      "privacy": "リストのリンクまたはIDを知っている人は誰でもリストを閲覧、編集できます。表示名には認証の効果がありません。アクセスは信頼できる人やエージェントとのみ共有し、機密情報の入力は避けてください。",
+      "docs": "MCPの設定と機能",
+      "privacyLink": "プライバシーの詳細",
+      "label": "MCP · AIと人",
+      "jump": "AIエージェントをお使いですか？ MCPで接続できます"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "作成中…",
     "back": "戻る",
     "you": "あなた",
-    "duplicateError": "この名前はすでに追加されています"
+    "duplicateError": "この名前はすでに追加されています",
+    "removeParticipant": "{{name}}を削除"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "保存",
       "cancel": "キャンセル",
       "required": "名前は必須です",
-      "saving": "保存中…"
+      "saving": "保存中…",
+      "failed": "リスト名を変更できませんでした。もう一度お試しください。"
     },
     "placeholder": "近日公開…",
     "loading": "読み込み中…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "説明を追加…",
       "saving": "保存中…",
       "saved": "保存しました",
-      "saveError": "保存に失敗"
+      "saveError": "保存に失敗",
+      "completedBy": "完了した人",
+      "assignmentDescription": "{{title}}。担当：{{names}}"
     },
     "editItem": {
       "button": "編集"
@@ -143,6 +187,7 @@
     "serverValue": "共有値",
     "unsupported": "リストの編集には Web Locks 対応ブラウザー（最新の Chrome、Edge、Firefox、Safari）と HTTPS が必要です。閲覧は引き続き可能です。",
     "rejected": "拒否されました（HTTP {{status}}）",
+    "itemTitleRequired": "タイトルを入力してください",
     "fieldConflict": "共有の値が変更されました。",
     "recovery": "この変更を破棄し、リストを再編集して修正してください。",
     "discard": "変更と依存する編集を破棄",
@@ -162,5 +207,43 @@
     "declined": "分析：拒否。",
     "storageError": "選択を保存できませんでした。同意の保存に失敗すると分析は無効のままです。ストレージ設定を確認してください。",
     "close": "閉じて分析を拒否"
+  },
+  "compact": {
+    "openLists": "リストを開く",
+    "newList": "新しいリスト",
+    "localLists": "この端末で開いたリスト",
+    "listName": "リスト名",
+    "back": "戻る",
+    "profile": "プロフィールと設定",
+    "profileWithName": "{{name}}のプロフィールと設定",
+    "currentIdentity": "{{name}}として利用中",
+    "switchIdentity": "利用する名前を切り替える",
+    "language": "言語",
+    "theme": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "close": "閉じる",
+    "collaboration": "参加者と共有",
+    "roster": "参加者",
+    "participantName": "参加者の名前",
+    "addParticipant": "参加者を追加",
+    "addingParticipant": "参加者を追加中…",
+    "nameRequired": "参加者の名前を入力してください。",
+    "duplicateName": "その名前はすでにリストにあります。",
+    "participantError": "参加者を追加できませんでした。もう一度お試しください。",
+    "participantOffline": "参加者を追加するには再接続してください。",
+    "participantAdded": "{{name}}を追加しました。リストのリンクを共有できます。",
+    "shareAccess": "リンクを知っている人は誰でもこのリストを開けます。名前を追加しても通知は送信されません。",
+    "manualCopy": "このリストのリンクを手動でコピー",
+    "itemDetails": "{{title}}の詳細",
+    "itemDescription": "項目の説明"
+  },
+  "language": {
+    "select": "言語を選択",
+    "change": "言語を変更",
+    "list": "言語の一覧",
+    "searchPlaceholder": "検索…",
+    "searchLabel": "言語を検索",
+    "noResults": "言語が見つかりませんでした"
   }
 }

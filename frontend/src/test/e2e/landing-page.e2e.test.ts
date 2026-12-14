@@ -179,7 +179,7 @@ it('serves matching human and crawler answers, schema, metadata and local assets
     } finally { await closeBrowser(browser) }
 })
 
-it('keeps the English MCP fallback readable without overflow in mobile RTL', async () => {
+it('renders Arabic MCP and FAQ without overflow in a narrow RTL viewport', async () => {
     const browser = await createBrowser()
     try {
         await browser.setWindowSize(360, 800)
@@ -189,11 +189,12 @@ it('keeps the English MCP fallback readable without overflow in mobile RTL', asy
         await browser.waitUntil(async () => (await browser.$('html').getAttribute('dir')) === 'rtl')
         const section = browser.$('#mcp')
         await section.scrollIntoView()
-        expect(await section.$('h2').getText()).toBe('Let an agent plan. Let people take it from there.')
-        expect(await section.getCSSProperty('direction')).toMatchObject({ value: 'ltr' })
-        expect(await browser.$('#hero h1 + p').getCSSProperty('direction')).toMatchObject({ value: 'ltr' })
-        expect(await browser.$('#features .grid > div:nth-child(2) p').getCSSProperty('direction')).toMatchObject({ value: 'ltr' })
-        expect(await browser.$('#faq details').getCSSProperty('direction')).toMatchObject({ value: 'ltr' })
+        expect(await section.$('h2').getText()).toBe('دع الوكيل يخطط وتولَّ أنت ومجموعتك الباقي.')
+        expect(await section.getText()).toContain('https://togetherlist.eu/api/v1/mcp/sse')
+        expect(await section.getCSSProperty('direction')).toMatchObject({ value: 'rtl' })
+        expect(await browser.$('#hero h1 + p').getCSSProperty('direction')).toMatchObject({ value: 'rtl' })
+        expect(await browser.$('#features .grid > div:nth-child(2) p').getCSSProperty('direction')).toMatchObject({ value: 'rtl' })
+        expect(await browser.$('#faq details').getCSSProperty('direction')).toMatchObject({ value: 'rtl' })
         expect(await browser.execute(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
         expect(await section.getText()).not.toContain('landing.mcp.')
     } finally { await closeBrowser(browser) }
