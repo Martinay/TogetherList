@@ -1,5 +1,13 @@
 # Feature-to-test coverage inventory
 
+## Dependabot React and TypeScript consolidation
+
+PRs #148 and #154 each changed one React runtime package. Both CI runs failed while loading React DOM because the two runtime versions differed. The consolidated update pins both to 19.3.1 and applies both typing bumps. For #143, TypeScript 7.0.2 provides `tsc`. Microsoft's published `@typescript/typescript6` compatibility package re-exports the TypeScript 6.0.3 API used by the existing ESLint configuration.
+
+This dependency-only update adds no application routes or actions. The existing production suite exercises React rendering and interactions from the landing page and list creation through shared lists. In particular, `user-journeys.e2e.test.ts` covers “persists and switches per-list identity and reopens saved lists from home” and “copies the real shared URL and synchronizes independent participant sessions both ways.” The JSONL reconstruction scenario in `persistence.e2e.test.ts` and offline replay in `offline.production.test.ts` exercise persistence and queued writes with the updated runtime. The existing suite covers the affected integration points, and the platform gaps listed below still apply.
+
+`bun run test:e2e:run` passed 82 tests in 15 files twice, in 189.38s and 164.57s. Both JUnit policy checks reported zero skips and failures. Both builds used the same React runtime and TypeScript compiler and emitted matching asset names. The second run used the final lockfile with the TypeScript 6 compatibility package resolved. The clean frozen install, lint, type check and production build passed, as did all 136 unit tests in 14 files.
+
 ## Compact list redesign
 
 | Scenario | Production coverage |
