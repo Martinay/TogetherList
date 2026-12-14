@@ -1,7 +1,7 @@
 # ==============================================================================
 # Stage 1: Build Frontend
 # ==============================================================================
-FROM oven/bun:latest AS frontend-build
+FROM oven/bun:1.4.5 AS frontend-build
 
 WORKDIR /app/frontend
 
@@ -20,7 +20,7 @@ RUN bun run build
 # ==============================================================================
 # Stage 2: Build Backend
 # ==============================================================================
-FROM golang:1.27.4-alpine AS backend-build
+FROM golang:1.27.5-alpine AS backend-build
 
 WORKDIR /app/backend
 
@@ -41,7 +41,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /server ./cmd/server
 # ==============================================================================
 # Stage 3: Runtime
 # ==============================================================================
-FROM alpine:3.25
+FROM alpine:3.25.0
 
 # Create non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup

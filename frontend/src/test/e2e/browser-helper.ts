@@ -15,6 +15,8 @@ export async function createBrowser(options?: Partial<Capabilities.WebdriverIOCo
     const chrome = capabilities?.['goog:chromeOptions'] || {}
     const browser = await remote({
         ...options, hostname: 'localhost', port: 19517, logLevel: 'error',
+        // Preserve WebdriverIO 9 first-match semantics for the existing selectors.
+        strictSelectors: false,
         capabilities: {
             ...capabilities, browserName: 'chrome', 'wdio:enforceWebDriverClassic': true, 'goog:loggingPrefs': { browser: 'ALL' },
             'goog:chromeOptions': {
