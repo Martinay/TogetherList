@@ -110,3 +110,32 @@ it('opens saved lists and refuses new-list creation while the production shell i
     expect(await browser.execute(() => navigator.onLine)).toBe(false)
     expect(await browser.$('[role="alert"]').getText()).toBe('Connect to the internet to create a new list.')
 })
+
+it('localizes a rejected offline edit from a saved queue without exposing the API text', async () => {
+    const id = await seed()
+    await join(browser, id)
+    await browser.$('[data-testid="profile-trigger"]').click()
+    await browser.$('#list-language').selectByAttribute('value', 'es')
+    await browser.$('dialog[open] button[aria-label="Cerrar"]').waitForClickable()
+    await browser.$('dialog[open] button[aria-label="Cerrar"]').click()
+
+    await network(true)
+    await browser.execute(listId => {
+        const key = `togetherlist:offline:v1:${listId}`
+        const snapshot = JSON.parse(localStorage.getItem(key)!)
+        // An older queued edit can survive a reload even if today's form rejects its title.
+        snapshot.queue.push({
+            id: crypto.randomUUID(), endpoint: `/list/${listId}/items`, method: 'POST',
+            body: { title: '', createdBy: 'Alex' }, at: new Date().toISOString(),
+        })
+        localStorage.setItem(key, JSON.stringify(snapshot))
+    }, id)
+    await network(false)
+    const review = browser.$('summary=Revisar cambios pendientes')
+    await review.waitForDisplayed({ timeout: 15000 })
+    await review.click()
+    const status = await browser.$('[role="status"]').getText()
+    expect(status).toContain('Rechazado (HTTP 400): El título es obligatorio')
+    expect(status).not.toContain('Title is required')
+    expect((await state(id)).items).toEqual({})
+})

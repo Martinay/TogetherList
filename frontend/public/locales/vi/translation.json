@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Danh sách dùng chung không cần đăng ký",
+    "pageDescription": "Tạo danh sách dùng chung miễn phí, chia sẻ liên kết và cùng làm việc trong trình duyệt. Kết nối tác nhân MCP tương thích để lập kế hoạch và cập nhật cùng danh sách với nhóm của bạn.",
     "headline": "Tạo & Chia sẻ Danh sách Ngay lập tức — Không Cần Đăng ký",
+    "subtitle": "Chia sẻ danh sách mua sắm, công việc và kế hoạch mà không cần tài khoản. Tạo danh sách, chia sẻ liên kết và cùng làm việc trong trình duyệt.",
     "createButton": "Tạo Danh sách Mới",
     "createButtonSub": "Miễn phí — không cần tài khoản",
     "tagline": "TogetherList là ứng dụng danh sách cộng tác miễn phí.",
     "howItWorks": {
       "title": "Cách thức hoạt động",
       "step1Title": "Tạo Danh sách",
+      "step1Desc": "Đặt tên danh sách và thêm người tham gia bằng tên hiển thị.",
       "step2Title": "Chia sẻ Liên kết",
       "step2Desc": "Sao chép URL và gửi cho nhóm của bạn.",
-      "step3Title": "Cộng tác Thời gian Thực"
+      "step3Title": "Cộng tác Thời gian Thực",
+      "step3Desc": "Chọn tên của bạn, thêm mục, giao việc và đánh dấu mục đã xong. Các thay đổi trực tuyến được cập nhật khoảng ba giây một lần."
     },
     "features": {
       "title": "Tính năng",
       "noAuth": "Không Cần Đăng ký",
       "noAuthDesc": "Chỉ cần nhập tên của bạn và bắt đầu.",
       "realtime": "Đồng bộ Thời gian Thực",
+      "realtimeDesc": "Thay đổi trực tuyến được cập nhật khoảng ba giây một lần để cả nhóm theo dõi tiến độ.",
       "share": "Chia sẻ qua Liên kết",
       "shareDesc": "Mỗi danh sách có một URL duy nhất.",
       "assign": "Giao Mục",
       "assignDesc": "Giao các mục cụ thể cho người tham gia.",
       "mobile": "Thân thiện với Di động",
       "mobileDesc": "Hoạt động trên mọi thiết bị.",
-      "free": "Miễn phí 100%"
+      "free": "Miễn phí 100%",
+      "freeDesc": "Tạo và chia sẻ danh sách miễn phí. Không cần tài khoản hay tải ứng dụng."
     },
     "useCases": {
       "title": "Hoàn hảo cho",
@@ -41,11 +48,44 @@
       "teamDesc": "Phân công nhiệm vụ đơn giản."
     },
     "faq": {
-      "title": "Câu hỏi Thường gặp"
+      "title": "Câu hỏi Thường gặp",
+      "q1": "Làm sao để tạo danh sách dùng chung?",
+      "a1": "Chọn tạo danh sách mới, đặt tên và thêm người tham gia. Chia sẻ liên kết vừa tạo để người khác mở danh sách và chọn tên hiển thị của họ.",
+      "q2": "Ai có thể truy cập danh sách của tôi?",
+      "a2": "Ai có liên kết hoặc mã danh sách đều có thể đọc và sửa danh sách. Tên hiển thị không có tác dụng xác thực. Chỉ chia sẻ quyền truy cập với người và tác nhân bạn tin tưởng, đồng thời tránh đưa vào thông tin nhạy cảm.",
+      "q3": "Tôi có thể giao các mục cho người khác không?",
+      "a3": "Có. Thêm người tham gia theo tên và giao một mục cho một hoặc nhiều người. Ai có quyền truy cập cũng có thể thay đổi người được giao.",
+      "q4": "Có dùng được trên điện thoại không?",
+      "a4": "Có. Hãy dùng trình duyệt hiện đại trên điện thoại, máy tính bảng hoặc máy tính. Không cần tải ứng dụng.",
+      "q5": "TogetherList có miễn phí không?",
+      "a5": "Có. Bạn có thể tạo và chia sẻ danh sách miễn phí mà không cần tài khoản.",
+      "q6": "Tác nhân AI có thể chỉnh sửa cùng danh sách với mọi người không?",
+      "a6": "Có. Kết nối ứng dụng khách MCP tương thích bằng HTTP/SSE kiểu cũ. Tác nhân có thể tạo và đọc danh sách, đổi tên danh sách và mục, thêm, mô tả và giao mục, rồi đánh dấu mục đã hoặc chưa hoàn thành.",
+      "q7": "Tôi nên dùng phương thức truyền tải MCP nào?",
+      "a7": "Chọn phương thức truyền tải HTTP/SSE kiểu cũ và dùng https://togetherlist.eu/api/v1/mcp/sse. Giữ kết nối SSE mở và gửi thông điệp bằng POST tới điểm cuối phiên được thông báo. Không cần khóa API. Với tích hợp tùy chỉnh, gửi JSON-RPC 2.0 bằng POST tới https://togetherlist.eu/api/v1/mcp với Content-Type: application/json. Điểm cuối POST trực tiếp này không hỗ trợ Streamable HTTP. Ứng dụng khách chỉ hỗ trợ Streamable HTTP không thể kết nối bằng phương thức đó.",
+      "q8": "Một tác nhân có thể tìm thấy tất cả danh sách không?",
+      "a8": "Không. Không có danh mục chung cho tất cả danh sách. Để đọc hoặc sửa danh sách hiện có, hãy cung cấp ID của danh sách. Tài nguyên list://{listId} cũng yêu cầu ID danh sách đã biết."
     },
     "footer": {
       "description": "TogetherList là ứng dụng danh sách cộng tác miễn phí.",
       "cta": "Tạo Danh sách Chung Ngay"
+    },
+    "mcp": {
+      "title": "Để tác nhân lên kế hoạch rồi cả nhóm thực hiện.",
+      "intro": "TogetherList hỗ trợ Model Context Protocol (MCP), nên ứng dụng khách AI tương thích có thể làm việc trên cùng danh sách với nhóm của bạn.",
+      "workflowTitle": "Từ thực đơn đến danh sách đi chợ chung",
+      "step1": "Yêu cầu tác nhân đã kết nối tạo danh sách đi chợ với Alex và Sam, rồi ghi nguyên liệu và số lượng vào phần mô tả từng mục.",
+      "step2": "Mở mã danh sách được trả về tại /list/{listId} rồi chia sẻ liên kết với nhóm. Mọi người có thể xem kế hoạch và đổi người được giao ngay trong trình duyệt.",
+      "step3": "Khi mọi người đi mua và đánh dấu các mục, hãy yêu cầu tác nhân đọc lại danh sách trước khi đề xuất thay đổi. Thao tác ghi của tác nhân thay đổi trực tiếp danh sách dùng chung.",
+      "capabilities": "Các công cụ hiện có: create_list, get_list, rename_list, add_item, complete_item (hoàn thành hoặc mở lại), assign_item, update_item_title, update_item_description. Đọc danh sách đã biết bằng tài nguyên list://{listId}. Không có danh mục chung cho tất cả danh sách.",
+      "setupTitle": "Kết nối ứng dụng khách MCP tương thích",
+      "setup": "Chọn phương thức truyền tải HTTP/SSE kiểu cũ và dùng https://togetherlist.eu/api/v1/mcp/sse. Giữ kết nối SSE mở và gửi thông điệp bằng POST tới điểm cuối phiên được thông báo. Không cần khóa API.",
+      "transport": "Với tích hợp tùy chỉnh, gửi JSON-RPC 2.0 bằng POST tới https://togetherlist.eu/api/v1/mcp với Content-Type: application/json. Điểm cuối POST trực tiếp này không hỗ trợ Streamable HTTP. Ứng dụng khách chỉ hỗ trợ Streamable HTTP không thể kết nối bằng phương thức đó.",
+      "privacy": "Ai có liên kết hoặc mã danh sách đều có thể đọc và sửa danh sách. Tên hiển thị không có tác dụng xác thực. Chỉ chia sẻ quyền truy cập với người và tác nhân bạn tin tưởng, đồng thời tránh đưa vào thông tin nhạy cảm.",
+      "docs": "Thiết lập và tính năng MCP",
+      "privacyLink": "Chi tiết quyền riêng tư",
+      "label": "MCP · AI và con người",
+      "jump": "Đang dùng tác nhân AI? Hãy kết nối bằng MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Đang tạo…",
     "back": "Quay lại",
     "you": "Bạn",
-    "duplicateError": "Tên này đã được thêm"
+    "duplicateError": "Tên này đã được thêm",
+    "removeParticipant": "Xóa {{name}}"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Lưu",
       "cancel": "Hủy",
       "required": "Tên là bắt buộc",
-      "saving": "Đang lưu…"
+      "saving": "Đang lưu…",
+      "failed": "Không thể đổi tên danh sách. Hãy thử lại."
     },
     "placeholder": "Sắp ra mắt…",
     "loading": "Đang tải…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Thêm mô tả…",
       "saving": "Đang lưu…",
       "saved": "Đã lưu",
-      "saveError": "Lỗi khi lưu"
+      "saveError": "Lỗi khi lưu",
+      "completedBy": "Hoàn thành bởi",
+      "assignmentDescription": "{{title}}. Được giao cho: {{names}}"
     },
     "editItem": {
       "button": "Sửa"
@@ -143,6 +187,7 @@
     "serverValue": "Giá trị chia sẻ",
     "unsupported": "Chỉnh sửa danh sách cần Web Locks (Chrome, Edge, Firefox hoặc Safari mới nhất) và HTTPS. Vẫn có thể đọc danh sách.",
     "rejected": "Bị từ chối (HTTP {{status}})",
+    "itemTitleRequired": "Cần nhập tiêu đề",
     "fieldConflict": "Giá trị dùng chung đã thay đổi.",
     "recovery": "Bỏ thay đổi này, rồi sửa lại danh sách để lưu thay đổi đúng.",
     "discard": "Bỏ thay đổi và các chỉnh sửa phụ thuộc",
@@ -162,5 +207,43 @@
     "declined": "Phân tích: đã từ chối.",
     "storageError": "Không lưu được lựa chọn. Chấp nhận thất bại giữ phân tích tắt. Hãy kiểm tra bộ nhớ.",
     "close": "Đóng và từ chối phân tích"
+  },
+  "compact": {
+    "openLists": "Mở danh sách",
+    "newList": "Danh sách mới",
+    "localLists": "Danh sách đã mở trên thiết bị này",
+    "listName": "Tên danh sách",
+    "back": "Quay lại",
+    "profile": "Hồ sơ và cài đặt",
+    "profileWithName": "Hồ sơ và cài đặt của {{name}}",
+    "currentIdentity": "Bạn đang dùng tên {{name}}",
+    "switchIdentity": "Đổi người dùng",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "close": "Đóng",
+    "collaboration": "Người tham gia và chia sẻ",
+    "roster": "Người tham gia",
+    "participantName": "Tên người tham gia",
+    "addParticipant": "Thêm người tham gia",
+    "addingParticipant": "Đang thêm người tham gia…",
+    "nameRequired": "Nhập tên người tham gia.",
+    "duplicateName": "Tên này đã có trong danh sách.",
+    "participantError": "Không thể thêm người tham gia. Hãy thử lại.",
+    "participantOffline": "Kết nối lại để thêm người tham gia.",
+    "participantAdded": "Đã thêm {{name}}. Giờ bạn có thể chia sẻ liên kết danh sách.",
+    "shareAccess": "Ai có liên kết đều có thể mở danh sách này. Việc thêm tên không gửi thông báo.",
+    "manualCopy": "Sao chép liên kết danh sách này theo cách thủ công",
+    "itemDetails": "Chi tiết của {{title}}",
+    "itemDescription": "Mô tả mục"
+  },
+  "language": {
+    "select": "Chọn ngôn ngữ",
+    "change": "Đổi ngôn ngữ",
+    "list": "Danh sách ngôn ngữ",
+    "searchPlaceholder": "Tìm kiếm…",
+    "searchLabel": "Tìm ngôn ngữ",
+    "noResults": "Không tìm thấy ngôn ngữ nào"
   }
 }

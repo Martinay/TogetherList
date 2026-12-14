@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Listes partagées sans inscription",
+    "pageDescription": "Créez gratuitement une liste partagée, partagez son lien et collaborez dans votre navigateur. Connectez un agent MCP compatible pour planifier et mettre à jour la même liste avec votre groupe.",
     "headline": "Créez et partagez des listes instantanément — sans inscription",
+    "subtitle": "Partagez des listes de courses, des tâches et des projets sans compte. Créez une liste, partagez son lien et collaborez dans votre navigateur.",
     "createButton": "Créer une nouvelle liste",
     "createButtonSub": "C'est gratuit — aucun compte requis",
     "tagline": "TogetherList est une application gratuite de listes collaboratives en temps réel. Sans inscription, sans téléchargement.",
     "howItWorks": {
       "title": "Comment ça marche",
       "step1Title": "Créez une liste",
+      "step1Desc": "Nommez votre liste et ajoutez les participants par leur nom d’affichage.",
       "step2Title": "Partagez le lien",
       "step2Desc": "Copiez l'URL unique et envoyez-la par SMS, e-mail, WhatsApp ou toute application de messagerie.",
-      "step3Title": "Collaborez en temps réel"
+      "step3Title": "Collaborez en temps réel",
+      "step3Desc": "Choisissez votre nom, ajoutez des éléments, attribuez des tâches et cochez ce qui est terminé. Les modifications en ligne sont actualisées environ toutes les trois secondes."
     },
     "features": {
       "title": "Fonctionnalités",
       "noAuth": "Sans inscription",
       "noAuthDesc": "Pas d'e-mail, pas de mot de passe, pas de compte. Entrez simplement votre nom et commencez à collaborer.",
       "realtime": "Synchronisation en temps réel",
+      "realtimeDesc": "Les modifications en ligne sont actualisées environ toutes les trois secondes pour que le groupe puisse suivre l’avancement.",
       "share": "Partage par lien",
       "shareDesc": "Chaque liste a une URL unique. Partagez-la par SMS, e-mail ou WhatsApp. Toute personne ayant le lien peut rejoindre.",
       "assign": "Assigner des éléments",
       "assignDesc": "Ajoutez des participants et assignez-leur des éléments. Voyez d'un coup d'œil qui est responsable de quoi.",
       "mobile": "Adapté aux mobiles",
       "mobileDesc": "Fonctionne sur tout téléphone, tablette ou ordinateur. Aucun téléchargement requis.",
-      "free": "100 % gratuit"
+      "free": "100 % gratuit",
+      "freeDesc": "Créez et partagez des listes gratuitement, sans compte ni application à télécharger."
     },
     "useCases": {
       "title": "Parfait pour",
@@ -41,11 +48,44 @@
       "teamDesc": "Attribution simple de tâches pour les projets de groupe."
     },
     "faq": {
-      "title": "Questions fréquentes"
+      "title": "Questions fréquentes",
+      "q1": "Comment créer une liste partagée ?",
+      "a1": "Choisissez « Créer une nouvelle liste », nommez-la et ajoutez des participants. Partagez le lien obtenu pour qu’ils puissent ouvrir la liste et choisir leur nom d’affichage.",
+      "q2": "Qui peut accéder à ma liste ?",
+      "a2": "Toute personne disposant du lien ou de l’identifiant d’une liste peut la consulter et la modifier. Les noms d’affichage ne servent pas à authentifier les participants. Partagez l’accès uniquement avec des personnes et des agents de confiance et évitez les informations sensibles.",
+      "q3": "Puis-je attribuer des éléments à des personnes ?",
+      "a3": "Oui. Ajoutez les participants par leur nom et attribuez un élément à une ou plusieurs personnes. Toute personne ayant accès à la liste peut modifier les attributions.",
+      "q4": "Cela fonctionne-t-il sur mobile ?",
+      "a4": "Oui. Utilisez un navigateur récent sur votre téléphone, tablette ou ordinateur. Aucune application à télécharger.",
+      "q5": "TogetherList est-il gratuit ?",
+      "a5": "Oui. Vous pouvez créer et partager gratuitement des listes sans compte.",
+      "q6": "Un agent IA peut-il modifier la même liste que des personnes ?",
+      "a6": "Oui. Connectez un client MCP compatible via HTTP/SSE classique. Un agent peut créer et lire des listes, renommer les listes et les éléments, ajouter, décrire et attribuer des éléments, puis les marquer comme terminés ou non.",
+      "q7": "Quel transport MCP dois-je utiliser ?",
+      "a7": "Choisissez le transport HTTP/SSE classique et utilisez https://togetherlist.eu/api/v1/mcp/sse. Gardez la connexion SSE ouverte et envoyez les messages par POST au point de terminaison de session annoncé. Aucune clé API n’est nécessaire. Pour une intégration personnalisée, envoyez du JSON-RPC 2.0 par POST à https://togetherlist.eu/api/v1/mcp avec Content-Type: application/json. Ce point de terminaison POST direct ne prend pas en charge Streamable HTTP. Un client limité à Streamable HTTP ne peut pas se connecter avec ce transport.",
+      "q8": "Un agent peut-il découvrir toutes les listes ?",
+      "a8": "Non. Il n’existe pas d’énumération globale. Pour lire ou modifier une liste existante, indiquez son identifiant. La ressource list://{listId} nécessite elle aussi un identifiant connu."
     },
     "footer": {
       "description": "TogetherList est une application gratuite de listes collaboratives en temps réel. Créez des listes de courses, tâches et plus — sans inscription.",
       "cta": "Créer une liste partagée gratuite"
+    },
+    "mcp": {
+      "title": "L’agent prépare le plan et le groupe prend le relais.",
+      "intro": "TogetherList prend en charge le Model Context Protocol (MCP). Un client IA compatible peut donc travailler sur la même liste partagée que votre groupe.",
+      "workflowTitle": "Du menu à la liste de courses partagée",
+      "step1": "Demandez à votre agent connecté de créer une liste de courses avec Alex et Sam, puis d’indiquer les ingrédients et les quantités dans la description des éléments.",
+      "step2": "Ouvrez l’identifiant de liste renvoyé à l’adresse /list/{listId} et partagez le lien. Les participants peuvent vérifier le plan et modifier les attributions dans le navigateur.",
+      "step3": "Pendant que les participants font les courses et cochent les éléments, demandez à l’agent de relire la liste avant de proposer des changements. Ses écritures modifient directement la liste partagée.",
+      "capabilities": "Outils disponibles : create_list, get_list, rename_list, add_item, complete_item (terminer ou rouvrir), assign_item, update_item_title, update_item_description. Lisez une liste connue via la ressource list://{listId}. Il n’existe pas d’énumération globale.",
+      "setupTitle": "Connecter un client MCP compatible",
+      "setup": "Choisissez le transport HTTP/SSE classique et utilisez https://togetherlist.eu/api/v1/mcp/sse. Gardez la connexion SSE ouverte et envoyez les messages par POST au point de terminaison de session annoncé. Aucune clé API n’est nécessaire.",
+      "transport": "Pour une intégration personnalisée, envoyez du JSON-RPC 2.0 par POST à https://togetherlist.eu/api/v1/mcp avec Content-Type: application/json. Ce point de terminaison POST direct ne prend pas en charge Streamable HTTP. Un client limité à Streamable HTTP ne peut pas se connecter avec ce transport.",
+      "privacy": "Toute personne disposant du lien ou de l’identifiant d’une liste peut la consulter et la modifier. Les noms d’affichage ne servent pas à authentifier les participants. Partagez l’accès uniquement avec des personnes et des agents de confiance et évitez les informations sensibles.",
+      "docs": "Configuration et fonctions MCP",
+      "privacyLink": "Détails sur la confidentialité",
+      "label": "MCP · IA et personnes",
+      "jump": "Vous utilisez un agent IA ? Connectez-le avec MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Création…",
     "back": "Retour",
     "you": "Vous",
-    "duplicateError": "Ce nom a déjà été ajouté"
+    "duplicateError": "Ce nom a déjà été ajouté",
+    "removeParticipant": "Retirer {{name}}"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Enregistrer",
       "cancel": "Annuler",
       "required": "Le nom de la liste est requis",
-      "saving": "Enregistrement…"
+      "saving": "Enregistrement…",
+      "failed": "Impossible de renommer la liste. Réessayez."
     },
     "placeholder": "Page de liste bientôt disponible…",
     "loading": "Chargement de la liste…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Ajouter une description…",
       "saving": "Enregistrement…",
       "saved": "Enregistré",
-      "saveError": "Échec de l'enregistrement"
+      "saveError": "Échec de l'enregistrement",
+      "completedBy": "Terminé par",
+      "assignmentDescription": "{{title}}. Attribué à : {{names}}"
     },
     "editItem": {
       "button": "Modifier"
@@ -143,6 +187,7 @@
     "serverValue": "Valeur partagée",
     "unsupported": "Les modifications nécessitent un navigateur avec Web Locks (Chrome, Edge, Firefox ou Safari à jour) et HTTPS. La lecture reste disponible.",
     "rejected": "Refusé (HTTP {{status}})",
+    "itemTitleRequired": "Le titre est obligatoire",
     "fieldConflict": "La valeur partagée a changé.",
     "recovery": "Abandonnez cette modification, puis modifiez à nouveau la liste pour la corriger.",
     "discard": "Abandonner la modification et les changements dépendants",
@@ -162,5 +207,43 @@
     "declined": "Analyses : refusées.",
     "storageError": "Impossible d’enregistrer le choix. Un accord non enregistré laisse les analyses désactivées. Vérifiez le stockage.",
     "close": "Fermer et refuser les analyses"
+  },
+  "compact": {
+    "openLists": "Ouvrir les listes",
+    "newList": "Nouvelle liste",
+    "localLists": "Listes ouvertes sur cet appareil",
+    "listName": "Nom de la liste",
+    "back": "Retour",
+    "profile": "Profil et paramètres",
+    "profileWithName": "Profil et paramètres de {{name}}",
+    "currentIdentity": "Vous utilisez le nom {{name}}",
+    "switchIdentity": "Changer d’identité",
+    "language": "Langue",
+    "theme": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "close": "Fermer",
+    "collaboration": "Participants et partage",
+    "roster": "Participants",
+    "participantName": "Nom du participant",
+    "addParticipant": "Ajouter un participant",
+    "addingParticipant": "Ajout du participant…",
+    "nameRequired": "Saisissez le nom du participant.",
+    "duplicateName": "Ce nom figure déjà dans la liste.",
+    "participantError": "Impossible d’ajouter le participant. Réessayez.",
+    "participantOffline": "Reconnectez-vous pour ajouter un participant.",
+    "participantAdded": "{{name}} a été ajouté à la liste. Vous pouvez maintenant partager le lien.",
+    "shareAccess": "Toute personne disposant du lien peut ouvrir cette liste. Ajouter un nom n’envoie aucune notification.",
+    "manualCopy": "Copiez le lien de cette liste manuellement",
+    "itemDetails": "Détails de {{title}}",
+    "itemDescription": "Description de l’élément"
+  },
+  "language": {
+    "select": "Sélectionner la langue",
+    "change": "Changer de langue",
+    "list": "Liste des langues",
+    "searchPlaceholder": "Rechercher…",
+    "searchLabel": "Rechercher des langues",
+    "noResults": "Aucune langue trouvée"
   }
 }

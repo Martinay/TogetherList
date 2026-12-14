@@ -17,7 +17,7 @@ export default function ListHeader({ listId, currentName, participants, currentU
     const [isEditing, setIsEditing] = useState(false)
     const [name, setName] = useState(currentName)
     const [isSaving, setIsSaving] = useState(false)
-    const [error, setError] = useState('')
+    const [error, setError] = useState<'' | 'list.name.required' | 'list.name.failed'>('')
     const pencil = useRef<HTMLButtonElement>(null)
     const restoreFocus = useRef(false)
     const inputRef = useRef<HTMLInputElement>(null)
@@ -45,7 +45,7 @@ export default function ListHeader({ listId, currentName, participants, currentU
         if (isSaving) return
         const trimmedName = name.trim()
         if (!trimmedName) {
-            setError(t('list.name.required'))
+            setError('list.name.required')
             return
         }
 
@@ -63,7 +63,7 @@ export default function ListHeader({ listId, currentName, participants, currentU
             onNameUpdated()
         } catch (err) {
             console.error('Failed to rename list:', err)
-            setError(t('list.error')) // Using a generic error message
+            setError('list.name.failed')
         } finally {
             setIsSaving(false)
         }
@@ -126,7 +126,7 @@ export default function ListHeader({ listId, currentName, participants, currentU
                             <FiX size={20} />
                         </button>
                     </div>
-                    {error && <span id="list-rename-error" role="alert" className="text-error text-sm mt-1">{error}</span>}
+                    {error && <span id="list-rename-error" role="alert" className="text-error text-sm mt-1">{t(error)}</span>}
                 </div>
             ) : (
                 <div className="flex items-center min-w-0 gap-1">

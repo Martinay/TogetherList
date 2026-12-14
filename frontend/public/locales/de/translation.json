@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Gemeinsame Listen ohne Anmeldung",
+    "pageDescription": "Erstelle kostenlos eine gemeinsame Liste, teile den Link und arbeite im Browser mit anderen zusammen. Verbinde einen kompatiblen MCP-Agenten, um mit deiner Gruppe zu planen und dieselbe Liste zu aktualisieren.",
     "headline": "Listen erstellen & teilen — ohne Registrierung",
+    "subtitle": "Gemeinsame Einkaufslisten, Aufgaben und Pläne ohne Konto. Erstelle eine Liste, teile den Link und arbeite im Browser mit anderen zusammen.",
     "createButton": "Neue Liste erstellen",
     "createButtonSub": "Kostenlos — kein Konto nötig",
     "tagline": "TogetherList ist eine kostenlose Echtzeit-Listen-App. Keine Registrierung, kein Download, kein Konto nötig.",
     "howItWorks": {
       "title": "So funktioniert's",
       "step1Title": "Liste erstellen",
+      "step1Desc": "Gib deiner Liste einen Namen und füge Personen mit ihrem Anzeigenamen hinzu.",
       "step2Title": "Link teilen",
       "step2Desc": "Kopiere die URL und sende sie per SMS, E-Mail, WhatsApp oder einer anderen Messenger-App.",
-      "step3Title": "Gemeinsam in Echtzeit arbeiten"
+      "step3Title": "Gemeinsam in Echtzeit arbeiten",
+      "step3Desc": "Wähle deinen Namen, füge Einträge hinzu, weise Aufgaben zu und hake Erledigtes ab. Online werden Änderungen etwa alle drei Sekunden aktualisiert."
     },
     "features": {
       "title": "Funktionen",
       "noAuth": "Keine Registrierung nötig",
       "noAuthDesc": "Keine E-Mail, kein Passwort, kein Konto. Einfach einen Anzeigenamen eingeben und loslegen. Perfekt für gemeinsame Listen.",
       "realtime": "Echtzeit-Synchronisierung",
+      "realtimeDesc": "Online werden Änderungen etwa alle drei Sekunden aktualisiert, damit alle den Fortschritt sehen.",
       "share": "Per Link teilen",
       "shareDesc": "Jede Liste hat eine eigene URL. Teile sie per SMS, E-Mail, WhatsApp oder einer anderen App. Jeder mit dem Link kann mitmachen.",
       "assign": "Einträge zuweisen",
       "assignDesc": "Füge Teilnehmer hinzu und weise ihnen bestimmte Einträge zu. So sieht jeder auf einen Blick, wer wofür zuständig ist.",
       "mobile": "Mobilfreundlich",
       "mobileDesc": "Funktioniert auf jedem Handy, Tablet oder Computer. Kein App-Download nötig — läuft komplett im Browser.",
-      "free": "100 % kostenlos"
+      "free": "100 % kostenlos",
+      "freeDesc": "Listen kannst du kostenlos erstellen und teilen. Du brauchst weder ein Konto noch einen App-Download."
     },
     "useCases": {
       "title": "Perfekt für",
@@ -41,11 +48,44 @@
       "teamDesc": "Einfache Aufgabenverteilung für kleine Gruppenprojekte."
     },
     "faq": {
-      "title": "Häufig gestellte Fragen"
+      "title": "Häufig gestellte Fragen",
+      "q1": "Wie erstelle ich eine gemeinsame Liste?",
+      "a1": "Wähle „Neue Liste erstellen“, benenne sie und füge Personen hinzu. Teile den erzeugten Link, damit andere die Liste öffnen und ihren Anzeigenamen auswählen können.",
+      "q2": "Wer kann auf meine Liste zugreifen?",
+      "a2": "Alle mit dem Link oder der ID einer Liste können sie lesen und bearbeiten. Anzeigenamen sind keine Authentifizierung. Teile den Zugriff nur mit Personen und Agenten, denen du vertraust, und vermeide sensible Informationen.",
+      "q3": "Kann ich Einträge Personen zuweisen?",
+      "a3": "Ja. Füge Personen mit ihrem Namen hinzu und weise einen Eintrag einer oder mehreren Personen zu. Alle mit Zugriff können die Zuweisung ändern.",
+      "q4": "Funktioniert das auch auf Mobilgeräten?",
+      "a4": "Ja. Verwende einen aktuellen Browser auf dem Handy, Tablet oder Computer. Du musst keine App herunterladen.",
+      "q5": "Ist TogetherList kostenlos?",
+      "a5": "Ja. Du kannst Listen ohne Konto kostenlos erstellen und teilen.",
+      "q6": "Kann ein KI-Agent dieselbe Liste wie andere Personen bearbeiten?",
+      "a6": "Ja. Verbinde einen kompatiblen MCP-Client über klassisches HTTP/SSE. Ein Agent kann Listen erstellen und lesen, Listen und Einträge umbenennen, Einträge hinzufügen, beschreiben und zuweisen sowie als erledigt oder unerledigt markieren.",
+      "q7": "Welchen MCP-Transport soll ich verwenden?",
+      "a7": "Wähle klassisches HTTP/SSE und verwende https://togetherlist.eu/api/v1/mcp/sse. Halte die SSE-Verbindung offen und sende Nachrichten per POST an den bekannt gegebenen Sitzungsendpunkt. Ein API-Schlüssel ist nicht erforderlich. Sende bei eigenen Integrationen JSON-RPC 2.0 per POST an https://togetherlist.eu/api/v1/mcp mit Content-Type: application/json. Dieser direkte POST-Endpunkt unterstützt kein Streamable HTTP. Clients, die ausschließlich Streamable HTTP unterstützen, können darüber keine Verbindung herstellen.",
+      "q8": "Kann ein Agent alle Listen finden?",
+      "a8": "Nein. Es gibt keine globale Auflistung. Um eine vorhandene Liste zu lesen oder zu ändern, gib ihre ID an. Auch die Ressource list://{listId} erfordert eine bekannte Listen-ID."
     },
     "footer": {
       "description": "TogetherList ist eine kostenlose Echtzeit-Listen-App. Erstelle gemeinsame Einkaufslisten, Aufgabenlisten, Checklisten und mehr — ohne Registrierung. Einfach einen Link teilen und sofort zusammenarbeiten.",
       "cta": "Jetzt kostenlose Liste erstellen"
+    },
+    "mcp": {
+      "title": "Der Agent plant, die Gruppe übernimmt.",
+      "intro": "TogetherList unterstützt das Model Context Protocol (MCP). Ein kompatibler KI-Client kann dieselbe gemeinsame Liste bearbeiten wie deine Gruppe.",
+      "workflowTitle": "Vom Speiseplan zur gemeinsamen Einkaufsliste",
+      "step1": "Bitte deinen verbundenen Agenten, eine Einkaufsliste mit Alex und Sam zu erstellen und Zutaten samt Mengen in den Beschreibungen der Einträge zu erfassen.",
+      "step2": "Öffne die zurückgegebene Listen-ID unter /list/{listId} und teile den Link mit deiner Gruppe. Im Browser können alle den Plan prüfen und Zuweisungen ändern.",
+      "step3": "Während die Gruppe einkauft und Einträge abhakt, bitte den Agenten, die Liste vor neuen Vorschlägen erneut zu lesen. Schreibvorgänge ändern die gemeinsame Liste direkt.",
+      "capabilities": "Verfügbare Werkzeuge: create_list, get_list, rename_list, add_item, complete_item (erledigen oder wieder öffnen), assign_item, update_item_title, update_item_description. Lies eine bekannte Liste über die Ressource list://{listId}. Es gibt keine globale Auflistung.",
+      "setupTitle": "Kompatiblen MCP-Client verbinden",
+      "setup": "Wähle klassisches HTTP/SSE und verwende https://togetherlist.eu/api/v1/mcp/sse. Halte die SSE-Verbindung offen und sende Nachrichten per POST an den bekannt gegebenen Sitzungsendpunkt. Ein API-Schlüssel ist nicht erforderlich.",
+      "transport": "Sende bei eigenen Integrationen JSON-RPC 2.0 per POST an https://togetherlist.eu/api/v1/mcp mit Content-Type: application/json. Dieser direkte POST-Endpunkt unterstützt kein Streamable HTTP. Clients, die ausschließlich Streamable HTTP unterstützen, können darüber keine Verbindung herstellen.",
+      "privacy": "Alle mit dem Link oder der ID einer Liste können sie lesen und bearbeiten. Anzeigenamen sind keine Authentifizierung. Teile den Zugriff nur mit Personen und Agenten, denen du vertraust, und vermeide sensible Informationen.",
+      "docs": "MCP-Einrichtung und Funktionen",
+      "privacyLink": "Datenschutzdetails",
+      "label": "MCP · KI und Menschen",
+      "jump": "Nutzt du einen KI-Agenten? Verbinde ihn über MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Wird erstellt…",
     "back": "Zurück",
     "you": "Du",
-    "duplicateError": "Dieser Name wurde bereits hinzugefügt"
+    "duplicateError": "Dieser Name wurde bereits hinzugefügt",
+    "removeParticipant": "{{name}} entfernen"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Speichern",
       "cancel": "Abbrechen",
       "required": "Ein Listenname ist erforderlich",
-      "saving": "Wird gespeichert…"
+      "saving": "Wird gespeichert…",
+      "failed": "Die Liste konnte nicht umbenannt werden. Versuche es erneut."
     },
     "placeholder": "Listenseite kommt bald…",
     "loading": "Liste wird geladen…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Beschreibung hinzufügen…",
       "saving": "Wird gespeichert…",
       "saved": "Gespeichert",
-      "saveError": "Speichern fehlgeschlagen"
+      "saveError": "Speichern fehlgeschlagen",
+      "completedBy": "Erledigt von",
+      "assignmentDescription": "{{title}}. Zugewiesen an: {{names}}"
     },
     "editItem": {
       "button": "Bearbeiten"
@@ -143,6 +187,7 @@
     "serverValue": "Gemeinsamer Wert",
     "unsupported": "Listenänderungen erfordern einen Browser mit Web Locks (aktuelles Chrome, Edge, Firefox oder Safari) und HTTPS. Lesen bleibt möglich.",
     "rejected": "Abgelehnt (HTTP {{status}})",
+    "itemTitleRequired": "Ein Titel ist erforderlich",
     "fieldConflict": "Der gemeinsame Wert wurde geändert.",
     "recovery": "Verwirf diese Änderung und bearbeite die Liste erneut, um sie zu korrigieren.",
     "discard": "Änderung und abhängige Eintragsänderungen verwerfen",
@@ -192,5 +237,13 @@
     "manualCopy": "Diesen Listenlink manuell kopieren",
     "itemDetails": "Details zu {{title}}",
     "itemDescription": "Beschreibung des Eintrags"
+  },
+  "language": {
+    "select": "Sprache auswählen",
+    "change": "Sprache ändern",
+    "list": "Sprachliste",
+    "searchPlaceholder": "Suchen…",
+    "searchLabel": "Sprachen suchen",
+    "noResults": "Keine Sprachen gefunden"
   }
 }

@@ -7,3 +7,5 @@ Write a failing automated reproduction before fixing a production bug, then make
 The structural guard checks route/spec inventory, changed-production inventory review, and executed JUnit results with zero skips. It cannot prove arbitrary feature completeness: reviewers must inspect the scenarios and assertions. A refactor with no behavioral impact still updates the inventory with a reasoned explanation of existing coverage. New behavior needs new or updated E2E assertions; a documentation edit alone does not satisfy the policy.
 
 See the inventory for local prerequisites, commands, artifact locations and platform limitations. Do not commit generated coverage, browser downloads, event logs or screenshots.
+
+UI copy can originate in any supported language. Follow the [localization workflow](docs/localization.md) for reviewing drafts and run `bun run check:localization` from `frontend/`. Frontend CI fails on localization violations.

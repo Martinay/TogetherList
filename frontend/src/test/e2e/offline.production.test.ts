@@ -37,6 +37,8 @@ it('reloads the production shell and durable edits offline, then automatically r
     await browser.keys('Oat milk offline')
     await browser.keys('Enter')
     await browser.waitUntil(async () => !(await browser.$('input[type="text"]:not([placeholder])').isExisting()))
+    expect(await browser.execute(id => JSON.parse(localStorage.getItem(`togetherlist:offline:v1:${id}`)!).queue
+        .filter((edit: { endpoint: string }) => edit.endpoint.endsWith('/title')).length, listId)).toBe(1)
     await browser.$('button[aria-expanded]:not([aria-haspopup])').click()
     await browser.$('textarea').waitForDisplayed()
     await browser.$('textarea').setValue('Two cartons')

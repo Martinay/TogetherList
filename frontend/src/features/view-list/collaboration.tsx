@@ -35,7 +35,8 @@ function CollaborationDialog({ listId, participants, currentUser, onParticipantA
     const { t } = useTranslation()
     const [name, setName] = useState('')
     const [confirmed, setConfirmed] = useState<string[]>([])
-    const [error, setError] = useState('')
+    const [error, setError] = useState<'' | 'compact.nameRequired' | 'compact.duplicateName' |
+        'compact.participantOffline' | 'compact.participantError'>('')
     const [saving, setSaving] = useState(false)
     const retryKey = useRef<{ name: string; key: string } | null>(null)
     const input = useRef<HTMLInputElement>(null)
