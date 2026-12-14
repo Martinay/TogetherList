@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Kayıt olmadan ortak listeler",
+    "pageDescription": "Ücretsiz ortak liste oluşturun, bağlantısını paylaşın ve tarayıcınızda birlikte çalışın. Grubunuzla plan yapmak ve aynı listeyi güncellemek için uyumlu bir MCP ajanı bağlayın.",
     "headline": "Anında Liste Oluşturun ve Paylaşın — Kayıt Gerekmez",
+    "subtitle": "Hesap açmadan alışveriş listelerini, görevleri ve planları paylaşın. Liste oluşturup bağlantısını paylaşın ve tarayıcınızda birlikte çalışın.",
     "createButton": "Yeni Liste Oluştur",
     "createButtonSub": "Ücretsizdir — hesaba gerek yok",
     "tagline": "TogetherList ücretsiz, gerçek zamanlı ortak bir liste uygulamasıdır.",
     "howItWorks": {
       "title": "Nasıl Çalışır",
       "step1Title": "Liste Oluşturun",
+      "step1Desc": "Listenize ad verin ve katılımcıları görünen adlarıyla ekleyin.",
       "step2Title": "Bağlantıyı Paylaşın",
       "step2Desc": "URL'yi kopyalayıp grubunuza gönderin.",
-      "step3Title": "Gerçek Zamanlı Ortak Çalışın"
+      "step3Title": "Gerçek Zamanlı Ortak Çalışın",
+      "step3Desc": "Adınızı seçin, öğe ekleyin, görev atayın ve bitenleri işaretleyin. Çevrimiçi değişiklikler yaklaşık üç saniyede bir yenilenir."
     },
     "features": {
       "title": "Özellikler",
       "noAuth": "Kayıt Gerekmez",
       "noAuthDesc": "Sadece adınızı girin ve başlayın.",
       "realtime": "Gerçek Zamanlı Senkronizasyon",
+      "realtimeDesc": "Grubun ilerlemeyi görebilmesi için çevrimiçi değişiklikler yaklaşık üç saniyede bir yenilenir.",
       "share": "Bağlantı ile Paylaşın",
       "shareDesc": "Her listenin benzersiz bir URL'si vardır.",
       "assign": "Öğe Ata",
       "assignDesc": "Katılımcılara belirli öğeler atayın.",
       "mobile": "Mobil Uyumlu",
       "mobileDesc": "Herhangi bir cihazda çalışır.",
-      "free": "%100 Ücretsiz"
+      "free": "%100 Ücretsiz",
+      "freeDesc": "Ücretsiz liste oluşturup paylaşın. Hesap açmanız veya uygulama indirmeniz gerekmez."
     },
     "useCases": {
       "title": "Şunlar İçin Mükemmel",
@@ -41,11 +48,44 @@
       "teamDesc": "Projeler için basit görev dağılımı."
     },
     "faq": {
-      "title": "Sıkça Sorulan Sorular"
+      "title": "Sıkça Sorulan Sorular",
+      "q1": "Ortak listeyi nasıl oluştururum?",
+      "a1": "Yeni liste oluşturmayı seçin, listeye ad verin ve katılımcıları ekleyin. Diğer kişilerin listeyi açıp görünen adlarını seçebilmesi için oluşan bağlantıyı paylaşın.",
+      "q2": "Listeme kimler erişebilir?",
+      "a2": "Liste bağlantısına veya kimliğine sahip olan herkes listeyi okuyabilir ve değiştirebilir. Görünen adlar kimlik doğrulamaz. Erişimi yalnızca güvendiğiniz kişiler ve ajanlarla paylaşın, hassas bilgiler eklemeyin.",
+      "q3": "Öğeleri kişilere atayabilir miyim?",
+      "a3": "Evet. Katılımcıları adlarıyla ekleyin ve öğeyi bir veya daha fazla kişiye atayın. Erişimi olan herkes atamaları değiştirebilir.",
+      "q4": "Mobilde çalışır mı?",
+      "a4": "Evet. Telefon, tablet veya bilgisayarınızda güncel bir tarayıcı kullanın. Uygulama indirmeniz gerekmez.",
+      "q5": "TogetherList ücretsiz mi?",
+      "a5": "Evet. Hesap açmadan ücretsiz liste oluşturup paylaşabilirsiniz.",
+      "q6": "Bir yapay zekâ ajanı insanlarla aynı listeyi düzenleyebilir mi?",
+      "a6": "Evet. Uyumlu bir MCP istemcisini eski HTTP/SSE üzerinden bağlayın. Ajan liste oluşturabilir ve okuyabilir, liste ve öğelerin adını değiştirebilir, öğe ekleyip açıklayabilir, atayabilir ve tamamlandı ya da tamamlanmadı olarak işaretleyebilir.",
+      "q7": "Hangi MCP aktarım yöntemini kullanmalıyım?",
+      "a7": "Eski HTTP/SSE aktarımını seçin ve https://togetherlist.eu/api/v1/mcp/sse adresini kullanın. SSE bağlantısını açık tutup iletileri duyurulan oturum uç noktasına POST ile gönderin. API anahtarı gerekmez. Özel entegrasyonlar için Content-Type: application/json ile https://togetherlist.eu/api/v1/mcp adresine POST üzerinden JSON-RPC 2.0 gönderin. Bu doğrudan POST uç noktası Streamable HTTP desteği sunmaz. Yalnızca Streamable HTTP destekleyen istemciler bu aktarım üzerinden bağlanamaz.",
+      "q8": "Bir ajan tüm listeleri bulabilir mi?",
+      "a8": "Hayır. Tüm listeleri gösteren bir dizin yoktur. Var olan bir listeyi okumak veya değiştirmek için kimliğini verin. list://{listId} kaynağı da bilinen bir liste kimliği gerektirir."
     },
     "footer": {
       "description": "TogetherList ücretsiz bir ortak liste uygulamasıdır.",
       "cta": "Hemen Ortak Liste Oluştur"
+    },
+    "mcp": {
+      "title": "Ajan planlasın, grup devam etsin.",
+      "intro": "TogetherList, Model Context Protocol (MCP) desteği sunar. Uyumlu bir yapay zekâ istemcisi grubunuzla aynı ortak liste üzerinde çalışabilir.",
+      "workflowTitle": "Yemek planından ortak alışveriş listesine",
+      "step1": "Bağlı ajandan Alex ve Sam’in katıldığı bir alışveriş listesi oluşturmasını, malzemeleri ve miktarları öğe açıklamalarına yazmasını isteyin.",
+      "step2": "Dönen liste kimliğini /list/{listId} adresinde açın ve bağlantıyı grupla paylaşın. Katılımcılar tarayıcıdan planı inceleyip atamaları değiştirebilir.",
+      "step3": "Katılımcılar alışveriş yapıp öğeleri işaretlerken ajandan değişiklik önermeden önce listeyi yeniden okumasını isteyin. Ajanın yazma işlemleri ortak listeyi doğrudan değiştirir.",
+      "capabilities": "Kullanılabilir araçlar: create_list, get_list, rename_list, add_item, complete_item (tamamla veya yeniden aç), assign_item, update_item_title, update_item_description. Bilinen listeyi list://{listId} kaynağından okuyun. Tüm listeleri gösteren bir dizin yoktur.",
+      "setupTitle": "Uyumlu bir MCP istemcisi bağlayın",
+      "setup": "Eski HTTP/SSE aktarımını seçin ve https://togetherlist.eu/api/v1/mcp/sse adresini kullanın. SSE bağlantısını açık tutup iletileri duyurulan oturum uç noktasına POST ile gönderin. API anahtarı gerekmez.",
+      "transport": "Özel entegrasyonlar için Content-Type: application/json ile https://togetherlist.eu/api/v1/mcp adresine POST üzerinden JSON-RPC 2.0 gönderin. Bu doğrudan POST uç noktası Streamable HTTP desteği sunmaz. Yalnızca Streamable HTTP destekleyen istemciler bu aktarım üzerinden bağlanamaz.",
+      "privacy": "Liste bağlantısına veya kimliğine sahip olan herkes listeyi okuyabilir ve değiştirebilir. Görünen adlar kimlik doğrulamaz. Erişimi yalnızca güvendiğiniz kişiler ve ajanlarla paylaşın, hassas bilgiler eklemeyin.",
+      "docs": "MCP kurulumu ve özellikleri",
+      "privacyLink": "Gizlilik ayrıntıları",
+      "label": "MCP · Yapay zekâ ve insanlar",
+      "jump": "Yapay zekâ ajanı mı kullanıyorsunuz? MCP ile bağlayın"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Oluşturuluyor…",
     "back": "Geri",
     "you": "Sen",
-    "duplicateError": "Bu isim zaten eklendi"
+    "duplicateError": "Bu isim zaten eklendi",
+    "removeParticipant": "{{name}} adını kaldır"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Kaydet",
       "cancel": "İptal",
       "required": "Ad gerekli",
-      "saving": "Kaydediliyor…"
+      "saving": "Kaydediliyor…",
+      "failed": "Listenin adı değiştirilemedi. Tekrar deneyin."
     },
     "placeholder": "Yakında…",
     "loading": "Yükleniyor…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Açıklama ekle…",
       "saving": "Kaydediliyor…",
       "saved": "Kaydedildi",
-      "saveError": "Kaydedilemedi"
+      "saveError": "Kaydedilemedi",
+      "completedBy": "Tamamlayan",
+      "assignmentDescription": "{{title}}. Atananlar: {{names}}"
     },
     "editItem": {
       "button": "Düzenle"
@@ -143,6 +187,7 @@
     "serverValue": "Paylaşılan değer",
     "unsupported": "Liste düzenlemek Web Locks (güncel Chrome, Edge, Firefox veya Safari) ve HTTPS gerektirir. Okuma kullanılabilir.",
     "rejected": "Reddedildi (HTTP {{status}})",
+    "itemTitleRequired": "Başlık zorunludur",
     "fieldConflict": "Paylaşılan değer değişti.",
     "recovery": "Bu değişikliği silin, ardından düzeltmek için listeyi yeniden düzenleyin.",
     "discard": "Değişikliği ve bağlı düzenlemeleri sil",
@@ -162,5 +207,43 @@
     "declined": "Analiz: reddedildi.",
     "storageError": "Seçim kaydedilemedi. Başarısız kabul analizi kapalı tutar. Depolamayı kontrol edin.",
     "close": "Kapat ve analizi reddet"
+  },
+  "compact": {
+    "openLists": "Listeleri aç",
+    "newList": "Yeni liste",
+    "localLists": "Bu cihazda açılan listeler",
+    "listName": "Liste adı",
+    "back": "Geri",
+    "profile": "Profil ve ayarlar",
+    "profileWithName": "{{name}} için profil ve ayarlar",
+    "currentIdentity": "{{name}} adını kullanıyorsunuz",
+    "switchIdentity": "Kimlik değiştir",
+    "language": "Dil",
+    "theme": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "close": "Kapat",
+    "collaboration": "Katılımcılar ve paylaşım",
+    "roster": "Katılımcılar",
+    "participantName": "Katılımcı adı",
+    "addParticipant": "Katılımcı ekle",
+    "addingParticipant": "Katılımcı ekleniyor…",
+    "nameRequired": "Bir katılımcı adı girin.",
+    "duplicateName": "Bu ad zaten listede var.",
+    "participantError": "Katılımcı eklenemedi. Tekrar deneyin.",
+    "participantOffline": "Katılımcı eklemek için yeniden bağlanın.",
+    "participantAdded": "{{name}} eklendi. Artık liste bağlantısını paylaşabilirsiniz.",
+    "shareAccess": "Bağlantıya sahip olan herkes bu listeyi açabilir. Ad eklemek bildirim göndermez.",
+    "manualCopy": "Bu listenin bağlantısını elle kopyalayın",
+    "itemDetails": "{{title}} ayrıntıları",
+    "itemDescription": "Öğe açıklaması"
+  },
+  "language": {
+    "select": "Dil seçin",
+    "change": "Dili değiştir",
+    "list": "Dil listesi",
+    "searchPlaceholder": "Ara…",
+    "searchLabel": "Dil ara",
+    "noResults": "Dil bulunamadı"
   }
 }

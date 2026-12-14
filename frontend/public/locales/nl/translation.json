@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Gedeelde lijsten zonder registratie",
+    "pageDescription": "Maak gratis een gedeelde lijst, deel de link en werk samen in je browser. Verbind een compatibele MCP-agent om met je groep te plannen en dezelfde lijst bij te werken.",
     "headline": "Maak & Deel Lijsten Direct — Geen Registratie Nodig",
+    "subtitle": "Deel boodschappenlijstjes, taken en plannen zonder account. Maak een lijst, deel de link en werk samen in je browser.",
     "createButton": "Nieuwe Lijst Maken",
     "createButtonSub": "Het is gratis — geen account nodig",
     "tagline": "TogetherList is een gratis, real-time samenwerkingslijst app.",
     "howItWorks": {
       "title": "Hoe het Werkt",
       "step1Title": "Maak een Lijst",
+      "step1Desc": "Geef de lijst een naam en voeg deelnemers toe met hun weergavenaam.",
       "step2Title": "Deel de Link",
       "step2Desc": "Kopieer de URL en stuur deze naar je groep.",
-      "step3Title": "Samenwerken in Real-Time"
+      "step3Title": "Samenwerken in Real-Time",
+      "step3Desc": "Kies je naam, voeg items toe, wijs taken toe en vink ze af. Online wijzigingen worden ongeveer elke drie seconden opgehaald."
     },
     "features": {
       "title": "Functies",
       "noAuth": "Geen Registratie Nodig",
       "noAuthDesc": "Voer gewoon je naam in en begin.",
       "realtime": "Real-Time Synchronisatie",
+      "realtimeDesc": "Online wijzigingen worden ongeveer elke drie seconden opgehaald, zodat de groep de voortgang kan volgen.",
       "share": "Delen via Link",
       "shareDesc": "Elke lijst heeft een unieke URL.",
       "assign": "Items Toewijzen",
       "assignDesc": "Wijs specifieke items toe aan deelnemers.",
       "mobile": "Mobielvriendelijk",
       "mobileDesc": "Werkt op elk apparaat, zonder app.",
-      "free": "100% Gratis"
+      "free": "100% Gratis",
+      "freeDesc": "Maak en deel gratis lijsten. Je hoeft geen account aan te maken of app te downloaden."
     },
     "useCases": {
       "title": "Perfect Voor",
@@ -41,11 +48,44 @@
       "teamDesc": "Eenvoudige taakverdeling voor projecten."
     },
     "faq": {
-      "title": "Veelgestelde Vragen"
+      "title": "Veelgestelde Vragen",
+      "q1": "Hoe maak ik een gedeelde lijst?",
+      "a1": "Kies «Nieuwe lijst maken», geef de lijst een naam en voeg deelnemers toe. Deel de aangemaakte link zodat anderen de lijst kunnen openen en hun weergavenaam kunnen kiezen.",
+      "q2": "Wie heeft toegang tot mijn lijst?",
+      "a2": "Iedereen met de link of het ID van een lijst kan die lezen en wijzigen. Weergavenamen zorgen niet voor authenticatie. Deel de toegang alleen met mensen en agents die je vertrouwt en vermijd gevoelige informatie.",
+      "q3": "Kan ik items aan personen toewijzen?",
+      "a3": "Ja. Voeg deelnemers toe op naam en wijs een item toe aan een of meer personen. Iedereen met toegang kan de toewijzingen wijzigen.",
+      "q4": "Werkt het op mobiel?",
+      "a4": "Ja. Gebruik een recente browser op je telefoon, tablet of computer. Je hoeft geen app te downloaden.",
+      "q5": "Is TogetherList gratis?",
+      "a5": "Ja. Je kunt gratis lijsten maken en delen zonder account.",
+      "q6": "Kan een AI-agent dezelfde lijst bewerken als mensen?",
+      "a6": "Ja. Verbind een compatibele MCP-client via klassiek HTTP/SSE. Een agent kan lijsten maken en lezen, lijsten en items hernoemen, items toevoegen, beschrijven en toewijzen, en ze als voltooid of onvoltooid markeren.",
+      "q7": "Welk MCP-transport moet ik gebruiken?",
+      "a7": "Kies klassiek HTTP/SSE en gebruik https://togetherlist.eu/api/v1/mcp/sse. Houd de SSE-verbinding open en verstuur berichten via POST naar het aangekondigde sessie-eindpunt. Er is geen API-sleutel vereist. Stuur voor aangepaste integraties JSON-RPC 2.0 via POST naar https://togetherlist.eu/api/v1/mcp met Content-Type: application/json. Dit directe POST-eindpunt ondersteunt geen Streamable HTTP. Clients die alleen Streamable HTTP ondersteunen kunnen via dat transport geen verbinding maken.",
+      "q8": "Kan een agent alle lijsten vinden?",
+      "a8": "Nee. Er is geen algemeen overzicht. Geef het ID op om een bestaande lijst te lezen of te wijzigen. Ook de resource list://{listId} vereist een bekend lijst-ID."
     },
     "footer": {
       "description": "TogetherList is een gratis app voor gedeelde lijsten.",
       "cta": "Maak Nu een Gratis Lijst"
+    },
+    "mcp": {
+      "title": "Laat een agent plannen en de groep ermee verdergaan.",
+      "intro": "TogetherList ondersteunt het Model Context Protocol (MCP). Een compatibele AI-client kan daardoor met dezelfde gedeelde lijst werken als je groep.",
+      "workflowTitle": "Van maaltijdplan naar gedeelde boodschappenlijst",
+      "step1": "Vraag je verbonden agent een boodschappenlijst te maken met Alex en Sam en ingrediënten en hoeveelheden in de itembeschrijvingen op te nemen.",
+      "step2": "Open het teruggegeven lijst-ID via /list/{listId} en deel de link met de groep. Deelnemers kunnen het plan in de browser bekijken en toewijzingen aanpassen.",
+      "step3": "Vraag de agent om de lijst opnieuw te lezen voordat hij wijzigingen voorstelt terwijl anderen boodschappen afvinken. Schrijfacties van de agent wijzigen de gedeelde lijst direct.",
+      "capabilities": "Beschikbare hulpmiddelen: create_list, get_list, rename_list, add_item, complete_item (voltooien of heropenen), assign_item, update_item_title, update_item_description. Lees een bekende lijst via de resource list://{listId}. Er is geen algemeen overzicht.",
+      "setupTitle": "Een compatibele MCP-client verbinden",
+      "setup": "Kies klassiek HTTP/SSE en gebruik https://togetherlist.eu/api/v1/mcp/sse. Houd de SSE-verbinding open en verstuur berichten via POST naar het aangekondigde sessie-eindpunt. Er is geen API-sleutel vereist.",
+      "transport": "Stuur voor aangepaste integraties JSON-RPC 2.0 via POST naar https://togetherlist.eu/api/v1/mcp met Content-Type: application/json. Dit directe POST-eindpunt ondersteunt geen Streamable HTTP. Clients die alleen Streamable HTTP ondersteunen kunnen via dat transport geen verbinding maken.",
+      "privacy": "Iedereen met de link of het ID van een lijst kan die lezen en wijzigen. Weergavenamen zorgen niet voor authenticatie. Deel de toegang alleen met mensen en agents die je vertrouwt en vermijd gevoelige informatie.",
+      "docs": "MCP instellen en gebruiken",
+      "privacyLink": "Privacygegevens",
+      "label": "MCP · AI en mensen",
+      "jump": "Gebruik je een AI-agent? Verbind die via MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Maken…",
     "back": "Terug",
     "you": "Jij",
-    "duplicateError": "Deze naam is al toegevoegd"
+    "duplicateError": "Deze naam is al toegevoegd",
+    "removeParticipant": "{{name}} verwijderen"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Opslaan",
       "cancel": "Annuleren",
       "required": "Naam is verplicht",
-      "saving": "Opslaan…"
+      "saving": "Opslaan…",
+      "failed": "De lijst kon niet worden hernoemd. Probeer het opnieuw."
     },
     "placeholder": "Binnenkort beschikbaar…",
     "loading": "Lijst laden…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Beschrijving toevoegen…",
       "saving": "Opslaan…",
       "saved": "Opgeslagen",
-      "saveError": "Opslaan mislukt"
+      "saveError": "Opslaan mislukt",
+      "completedBy": "Afgerond door",
+      "assignmentDescription": "{{title}}. Toegewezen aan: {{names}}"
     },
     "editItem": {
       "button": "Bewerken"
@@ -143,6 +187,7 @@
     "serverValue": "Gedeelde waarde",
     "unsupported": "Lijsten bewerken vereist Web Locks (recente Chrome, Edge, Firefox of Safari) en HTTPS. Lezen blijft beschikbaar.",
     "rejected": "Geweigerd (HTTP {{status}})",
+    "itemTitleRequired": "Een titel is verplicht",
     "fieldConflict": "De gedeelde waarde is gewijzigd.",
     "recovery": "Verwijder deze wijziging en bewerk de lijst opnieuw om deze te corrigeren.",
     "discard": "Wijziging en afhankelijke bewerkingen verwijderen",
@@ -152,7 +197,7 @@
     "title": "Privacy",
     "accept": "Analyse toestaan",
     "decline": "Analyse weigeren / intrekken",
-    "home": "Home",
+    "home": "Startpagina",
     "microsoft": "Privacyverklaring van Microsoft",
     "disclosure": "Met uw toestemming verzamelt Microsoft Clarity gebruiksgegevens om TogetherList te verbeteren.",
     "statement": "Optionele Microsoft Clarity verzamelt gedragsmetingen, heatmaps en sessieopnamen via eigen cookies, cookies van derden en trackingtechnologie voor productverbetering en gebruiksgemak. Advertentieopslag wordt geweigerd; Microsoft Advertising is niet geïntegreerd. Alleen startpagina’s zonder opgeslagen lijsten worden opgenomen; aanmaken, privélijsten en privacy zijn uitgesloten. U kunt hier toestaan, weigeren of intrekken. Weigeren voorkomt het laden van Clarity.",
@@ -162,5 +207,43 @@
     "declined": "Analyse: geweigerd.",
     "storageError": "De keuze kon niet worden opgeslagen. Bij mislukte toestemming blijft analyse uit. Controleer de opslag.",
     "close": "Sluiten en analyses weigeren"
+  },
+  "compact": {
+    "openLists": "Lijsten openen",
+    "newList": "Nieuwe lijst",
+    "localLists": "Lijsten geopend op dit apparaat",
+    "listName": "Lijstnaam",
+    "back": "Terug",
+    "profile": "Profiel en instellingen",
+    "profileWithName": "Profiel en instellingen voor {{name}}",
+    "currentIdentity": "Je gebruikt de naam {{name}}",
+    "switchIdentity": "Van identiteit wisselen",
+    "language": "Taal",
+    "theme": "Thema",
+    "light": "Licht",
+    "dark": "Donker",
+    "close": "Sluiten",
+    "collaboration": "Deelnemers en delen",
+    "roster": "Deelnemers",
+    "participantName": "Naam deelnemer",
+    "addParticipant": "Deelnemer toevoegen",
+    "addingParticipant": "Deelnemer toevoegen…",
+    "nameRequired": "Voer de naam van een deelnemer in.",
+    "duplicateName": "Die naam staat al op de lijst.",
+    "participantError": "De deelnemer kon niet worden toegevoegd. Probeer het opnieuw.",
+    "participantOffline": "Maak opnieuw verbinding om een deelnemer toe te voegen.",
+    "participantAdded": "{{name}} is toegevoegd. Je kunt de link naar de lijst nu delen.",
+    "shareAccess": "Iedereen met de link kan deze lijst openen. Bij het toevoegen van een naam wordt geen melding verstuurd.",
+    "manualCopy": "Kopieer de link naar deze lijst handmatig",
+    "itemDetails": "Details van {{title}}",
+    "itemDescription": "Beschrijving van het item"
+  },
+  "language": {
+    "select": "Taal selecteren",
+    "change": "Taal wijzigen",
+    "list": "Talenlijst",
+    "searchPlaceholder": "Zoeken…",
+    "searchLabel": "Talen zoeken",
+    "noResults": "Geen talen gevonden"
   }
 }

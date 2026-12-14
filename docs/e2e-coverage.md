@@ -8,6 +8,20 @@ This dependency-only update adds no application routes or actions. The existing 
 
 `bun run test:e2e:run` passed 82 tests in 15 files twice, in 189.38s and 164.57s. Both JUnit policy checks reported zero skips and failures. Both builds used the same React runtime and TypeScript compiler and emitted matching asset names. The second run used the final lockfile with the TypeScript 6 compatibility package resolved. The clean frozen install, lint, type check and production build passed, as did all 136 unit tests in 14 files.
 
+## Localization coverage
+
+| Scenario | Production coverage |
+| --- | --- |
+| Language detection, accessibility names, landing, privacy and persistence | The 21 “detects browser language: <language>” cases in `language-support.e2e.test.ts` verify localized page title, language picker label, landing subtitle, MCP heading, FAQ and the existing consent/privacy assertions. The same spec tests unsupported-language fallback, stored Spanish selection after reload and switching RTL in Arabic back to LTR in English. |
+| Compact list language change, participant validation, offline refusal and persisted sharing | `language-support.e2e.test.ts` “localizes compact shopping, participant validation and sharing after a Spanish language change” opens a Go/JSONL-backed list as Alex, switches the profile to Spanish, checks accessible labels across reload, rejects missing names and offline additions, then persists Carmen after reconnecting and checks the interpolated share message and backend roster, and opens the localized roster with Carmen after an offline reload. |
+| Narrow Arabic landing layout | `landing-page.e2e.test.ts` “renders Arabic MCP and FAQ without overflow in a narrow RTL viewport” checks the translated heading, literal endpoint, direction of translated MCP, hero, feature and FAQ copy, viewport width and absence of raw keys at 360 px. |
+| Localized offline rejection | `offline-recovery.e2e.test.ts` “localizes a rejected offline edit from a saved queue without exposing the API text” feeds a saved invalid title to the real replay path, asserts the translated HTTP 400 explanation and verifies that the item was never stored. |
+| Offline queue regression found while rerunning the suite | `offline.production.test.ts` “reloads the production shell and durable edits offline, then automatically replays exactly once” now also asserts that Enter queues a single title mutation. The existing six-edit count, offline reload and server replay assertions remain in place. |
+| Existing adjacent coverage | `compact-list.e2e.test.ts` “keeps German settings and touch completion usable at 320 pixels with separate details controls” covers German controls with mobile emulation. “adds a participant through the shared roster, reports failures and opens the copied link in a fresh session” covers independent identities, sharing, polling, clipboard fallback, failure and retry. `persistence.e2e.test.ts` “reconstructs all list and item fields from JSONL after restarting the Go process” covers disk reconstruction. `offline-recovery.e2e.test.ts` exercises real conflict review, rejection, retry and discard. `user-journeys.e2e.test.ts` covers wizard participant removal and shared-list item assignment and completion. |
+
+The deterministic gate covers every catalog. The browser suite samples copy on each translated landing and privacy route and verifies changed compact controls in Spanish and German. It does not inspect every string at runtime, check native share sheets or screen-reader pronunciation, exercise every localized error in every locale, or judge translation quality. See [the localization workflow](localization.md) for the review process and [the task record](tasks/0037_localization-coverage.md) for verification.
+
+
 ## Compact list redesign
 
 | Scenario | Production coverage |
@@ -17,7 +31,7 @@ This dependency-only update adds no application routes or actions. The existing 
 | Participant HTTP contract | `compact-list.e2e.test.ts` “validates participant writes and persists exactly one concurrent addition” covers invalid and missing list IDs, blank and oversized names, case-insensitive duplicates, unknown acting name, concurrent duplicates, idempotent retry and key reuse with a changed payload. |
 | Narrow layout, theme, language and item controls | `compact-list.e2e.test.ts` “keeps German settings and touch completion usable at 320 pixels with separate details controls” covers desktop Chrome touch emulation, retained German and dark settings after reload, Escape and focus return, independent details, matching assignee and roster initials, and keyboard and touch completion through to JSONL. Existing item, assignment, rename and offline replay scenarios continue to exercise the compact view. |
 
-Adding names requires connectivity. Existing item and title edits continue to use the durable offline queue. Theme changes apply to the list view. New control strings are translated in English and German, with the existing English fallback for other languages. Physical mobile devices, assistive-technology output and the native operating-system share sheet remain manual coverage gaps.
+Adding names requires connectivity. Existing item and title edits continue to use the durable offline queue. Theme changes apply to the list view. Compact control strings are available in all supported locales. Physical mobile devices, assistive-technology output and the native operating-system share sheet remain manual coverage gaps.
 
 ### Compact redesign verification
 
@@ -170,11 +184,11 @@ Production scope: React landing and translation fallback, generic app-shell meta
 
 - `landing-page.e2e.test.ts` — “renders the MCP workflow, accurate transports and access warning”: visible meal-plan handoff, canonical SSE URL, direct POST incompatibility with Streamable HTTP, known-ID/no-enumeration warning, exact update tool names and documentation link.
 - `landing-page.e2e.test.ts` — “serves matching human and crawler answers, schema, metadata and local assets without indexing list data”: real Go-served human DOM versus Googlebot/GPTBot/WhatsApp HTML; equal title, description, canonical, social image, FAQ and JSON-LD; FAQ schema equals visible answers; assets and LLM documentation served; all eight tool names; robots list/API exclusion and sitemap absence; leaving home removes landing metadata; crawler deep-link shell is noindex without landing schema.
-- `landing-page.e2e.test.ts` — “keeps the English MCP fallback readable without overflow in mobile RTL”: Arabic locale retains RTL while the English MCP and FAQ content resolve left-to-right, fit a 360px window and expose no translation keys.
+- `landing-page.e2e.test.ts` — “renders Arabic MCP and FAQ without overflow in a narrow RTL viewport”: Arabic MCP and FAQ copy now resolves right-to-left and keeps the original width and raw-key checks.
 - `mcp.e2e.test.ts` — “uses every MCP tool over HTTP with the same persisted state visible in the browser”: existing eight-tool roundtrip now also reopens an agent-created item in the human browser, rereads that change via MCP, and verifies reload persistence. Existing invalid/missing-list, no global enumeration, resources and both SSE alias/session roundtrip cases remain applicable.
 - Existing `user-journeys`, `persistence`, `offline-recovery`, `offline.production`, `language-support` and `privacy` scenarios continue to cover collaboration, JSONL reconstruction, offline/identity behavior and locale selection. This change creates no new offline mutation or authentication path. Backend `TestBotRenderHandler_VariesRootResponseByUserAgent` reproduces the missing cache header before the minimal fix.
 
-Remaining review: English fallback intentionally covers revised factual strings in other locales; native-language copy review remains open. Structured data does not guarantee rich results or answer-engine inclusion. Robots/noindex are discovery preferences, not authorization: holding a list link or ID grants access. Browser/assistive-technology coverage is bounded by the existing Chrome harness.
+Remaining review: Native-language copy review remains open. Structured data does not guarantee rich results or answer-engine inclusion. Robots/noindex are discovery preferences, not authorization: holding a list link or ID grants access. Browser/assistive-technology coverage is bounded by the existing Chrome harness.
 
 Verification results are recorded in `docs/tasks/0033_landing-agentic-seo.md` after final runs.
 

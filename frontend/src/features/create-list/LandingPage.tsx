@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { landingTitle, landingDescription, landingUrl, socialImage, landingSchema } from './landing-metadata'
+import { landingUrl, socialImage, landingSchema } from './landing-metadata'
 import StoredLists from '../offline/StoredLists'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -32,6 +32,8 @@ const USE_CASE_ICONS: Record<string, string> = {
 
 function LandingPage() {
     const { t } = useTranslation()
+    const landingTitle = t('landing.pageTitle')
+    const landingDescription = t('landing.pageDescription')
     const navigate = useNavigate()
     useEffect(() => {
         const robots = document.querySelector('meta[name="robots"]')
@@ -62,7 +64,7 @@ function LandingPage() {
             <meta name="twitter:title" content={landingTitle} />
             <meta name="twitter:description" content={landingDescription} />
             <meta name="twitter:image" content={socialImage} />
-            <script type="application/ld+json">{JSON.stringify(landingSchema(faqKeys.map(key => ({ question: t(`landing.faq.q${key}`), answer: t(`landing.faq.a${key}`) })))).replaceAll('<', '\\u003c')}</script>
+            <script type="application/ld+json">{JSON.stringify(landingSchema(landingDescription, faqKeys.map(key => ({ question: t(`landing.faq.q${key}`), answer: t(`landing.faq.a${key}`) })))).replaceAll('<', '\\u003c')}</script>
             <StoredLists />
             {/* Radial glow background */}
             <div className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[radial-gradient(ellipse_at_center,var(--color-accent-glow)_0%,transparent_50%)] opacity-60 animate-pulse" />
@@ -186,7 +188,7 @@ function LandingPage() {
                     <p dir="auto" className="text-text-secondary mb-6">{t('landing.mcp.intro')}</p>
                     <h3 className="font-semibold mb-3">{t('landing.mcp.workflowTitle')}</h3>
                     <ol className="list-decimal ps-6 space-y-3 text-text-secondary">
-                        {[1, 2, 3].map(step => <li key={step}>{t(`landing.mcp.step${step}`)}</li>)}
+                        {(['1', '2', '3'] as const).map(step => <li key={step}>{t(`landing.mcp.step${step}`)}</li>)}
                     </ol>
                     <p className="my-6 text-text-secondary">{t('landing.mcp.capabilities')}</p>
                     <h3 className="font-semibold mb-3">{t('landing.mcp.setupTitle')}</h3>

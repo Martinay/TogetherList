@@ -154,7 +154,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
             e.preventDefault()
-            saveEdit()
+            e.currentTarget.blur()
         } else if (e.key === 'Escape') {
             cancelEditing()
         }
@@ -210,7 +210,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                     disabled={isEditing}
                     aria-disabled={isToggling || undefined}
                     aria-label={t(isCompleted ? 'list.completeItem.uncomplete' : 'list.completeItem.complete')}
-                    aria-description={assignedTo.length ? `${item.title}. ${t('list.itemDetails.assignedTo')}: ${assignedTo.join(', ')}` : item.title}
+                    aria-description={assignedTo.length ? t('list.itemDetails.assignmentDescription', { title: item.title, names: assignedTo.join(', ') }) : item.title}
                     title={t(isCompleted ? 'list.completeItem.uncomplete' : 'list.completeItem.complete')}
                 >
                     <span aria-hidden="true" className={`flex-none w-5 h-5 rounded-md border-2 grid place-items-center ${isCompleted ? 'bg-accent-primary border-accent-primary' : 'border-text-secondary'}`}>
@@ -308,7 +308,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                         className={`w-full bg-bg-card border rounded-lg p-3 text-sm text-text-primary min-h-[80px] resize-none overflow-hidden outline-none transition-colors
                             ${isCompleted ? 'opacity-60 cursor-not-allowed' : 'focus:border-accent-primary focus:ring-1 focus:ring-accent-primary'}
                             ${saveDescStatus === 'error' ? 'border-error' : 'border-border-light'}`}
-                        placeholder={t('list.itemDetails.descriptionPlaceholder', 'Add description...')}
+                        placeholder={t('list.itemDetails.descriptionPlaceholder')}
                         value={editDescription}
                         onChange={(e) => setEditDescription(e.target.value)}
                         onBlur={handleDescriptionBlur}
@@ -322,9 +322,9 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                             {saveDescStatus === 'saving' && <span className="w-3 h-3 border-2 border-text-secondary border-t-transparent rounded-full animate-spin" />}
                             {saveDescStatus === 'saved' && <span>✓</span>}
                             <span>
-                                {saveDescStatus === 'saving' && t('list.itemDetails.saving', 'Saving...')}
-                                {saveDescStatus === 'saved' && t('list.itemDetails.saved', 'Saved')}
-                                {saveDescStatus === 'error' && t('list.itemDetails.saveError', 'Failed to save')}
+                                {saveDescStatus === 'saving' && t('list.itemDetails.saving')}
+                                {saveDescStatus === 'saved' && t('list.itemDetails.saved')}
+                                {saveDescStatus === 'error' && t('list.itemDetails.saveError')}
                             </span>
                         </div>
                     )}
@@ -341,7 +341,7 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                     </div>
                     {item.completed && item.completed_by && (
                         <div className="flex gap-2 items-baseline text-sm min-w-0 [overflow-wrap:anywhere]">
-                            <span className="text-text-secondary">{t('list.itemDetails.completedBy', 'Completed by')}</span>
+                            <span className="text-text-secondary">{t('list.itemDetails.completedBy')}</span>
                             <span className="text-text-primary font-medium">{item.completed_by}</span>
                         </div>
                     )}

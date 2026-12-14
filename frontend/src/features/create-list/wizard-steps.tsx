@@ -4,9 +4,9 @@ import { motion } from 'framer-motion'
 
 interface EnterNameStepProps {
     onNext: (name: string) => void
-    titleKey?: string
-    placeholderKey?: string
-    nextKey?: string
+    titleKey?: 'createList.step0Title' | 'createList.step1Title'
+    placeholderKey?: 'createList.step0Placeholder' | 'createList.step1Placeholder'
+    nextKey?: 'createList.step0Next' | 'createList.step1Next'
     initialName?: string
     onBack?: () => void
 }
@@ -138,7 +138,7 @@ export function AddParticipantsStep({ creatorName, onBack, onCreate, isCreating 
                             type="button"
                             className="bg-transparent border-none text-text-secondary text-xl cursor-pointer px-2 transition-colors duration-150 hover:text-error"
                             onClick={() => handleRemove(name)}
-                            aria-label={`Remove ${name}`}
+                            aria-label={t('createList.removeParticipant', { name })}
                         >
                             ×
                         </button>

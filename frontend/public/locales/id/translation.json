@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Daftar bersama tanpa mendaftar",
+    "pageDescription": "Buat daftar bersama gratis, bagikan tautannya, dan bekerja sama di peramban. Hubungkan agen MCP yang kompatibel untuk merencanakan dan memperbarui daftar yang sama bersama kelompok Anda.",
     "headline": "Buat & Bagikan Daftar Secara Instan — Tanpa Daftar",
+    "subtitle": "Bagikan daftar belanja, tugas, dan rencana tanpa akun. Buat daftar, bagikan tautannya, lalu kerjakan bersama di peramban.",
     "createButton": "Buat Daftar Baru",
     "createButtonSub": "Gratis — tidak butuh akun",
     "tagline": "TogetherList adalah aplikasi daftar kolaboratif waktu nyata gratis.",
     "howItWorks": {
       "title": "Cara Kerjanya",
       "step1Title": "Buat Daftar",
+      "step1Desc": "Beri nama daftar dan tambahkan peserta menggunakan nama tampilan mereka.",
       "step2Title": "Bagikan Tautan",
       "step2Desc": "Salin URL dan kirimkan ke grup Anda.",
-      "step3Title": "Kolaborasi Waktu Nyata"
+      "step3Title": "Kolaborasi Waktu Nyata",
+      "step3Desc": "Pilih nama Anda, tambahkan item, bagikan tugas, dan centang yang selesai. Perubahan saat tersambung diperbarui sekitar tiga detik sekali."
     },
     "features": {
       "title": "Fitur",
       "noAuth": "Tanpa Perlu Daftar",
       "noAuthDesc": "Cukup masukkan nama Anda dan mulai.",
       "realtime": "Sinkronisasi Langsung",
+      "realtimeDesc": "Perubahan saat tersambung diperbarui sekitar tiga detik sekali agar kelompok dapat mengikuti perkembangannya.",
       "share": "Bagikan lewat Tautan",
       "shareDesc": "Setiap daftar memiliki URL unik.",
       "assign": "Tugaskan Item",
       "assignDesc": "Beri tugas spesifik kepada peserta.",
       "mobile": "Ramah Seluler",
       "mobileDesc": "Bekerja di perangkat apa saja tanpa aplikasi.",
-      "free": "100% Gratis"
+      "free": "100% Gratis",
+      "freeDesc": "Buat dan bagikan daftar secara gratis. Anda tidak perlu membuat akun atau mengunduh aplikasi."
     },
     "useCases": {
       "title": "Cocok Untuk",
@@ -41,11 +48,44 @@
       "teamDesc": "Pembagian tugas untuk proyek grup."
     },
     "faq": {
-      "title": "Pertanyaan Umum"
+      "title": "Pertanyaan Umum",
+      "q1": "Bagaimana cara membuat daftar bersama?",
+      "a1": "Pilih buat daftar baru, beri nama, dan tambahkan peserta. Bagikan tautan yang dihasilkan agar peserta lain dapat membuka daftar dan memilih nama tampilan mereka.",
+      "q2": "Siapa yang dapat mengakses daftar saya?",
+      "a2": "Siapa pun yang memiliki tautan atau ID daftar dapat membaca dan mengubah daftar itu. Nama tampilan tidak membuktikan identitas. Bagikan akses hanya kepada orang dan agen yang Anda percayai serta hindari informasi sensitif.",
+      "q3": "Bisakah saya menugaskan item kepada orang lain?",
+      "a3": "Ya. Tambahkan peserta berdasarkan nama dan tugaskan item kepada satu orang atau lebih. Siapa pun yang memiliki akses dapat mengubah penugasan.",
+      "q4": "Apakah bisa digunakan di ponsel?",
+      "a4": "Ya. Gunakan peramban modern di ponsel, tablet, atau komputer. Tidak perlu mengunduh aplikasi.",
+      "q5": "Apakah TogetherList gratis?",
+      "a5": "Ya. Anda dapat membuat dan membagikan daftar secara gratis tanpa akun.",
+      "q6": "Bisakah agen AI mengedit daftar yang sama dengan orang lain?",
+      "a6": "Ya. Hubungkan klien MCP yang kompatibel melalui HTTP/SSE lama. Agen dapat membuat dan membaca daftar, mengganti nama daftar dan item, menambahkan, mendeskripsikan, dan menugaskan item, serta menandainya selesai atau belum selesai.",
+      "q7": "Transport MCP mana yang harus saya gunakan?",
+      "a7": "Pilih transport HTTP/SSE lama dan gunakan https://togetherlist.eu/api/v1/mcp/sse. Biarkan koneksi SSE tetap terbuka dan kirim pesan melalui POST ke endpoint sesi yang diumumkan. Kunci API tidak diperlukan. Untuk integrasi khusus, kirim JSON-RPC 2.0 melalui POST ke https://togetherlist.eu/api/v1/mcp dengan Content-Type: application/json. Endpoint POST langsung ini tidak mendukung Streamable HTTP. Klien yang hanya mendukung Streamable HTTP tidak dapat terhubung melalui transport tersebut.",
+      "q8": "Bisakah agen menemukan semua daftar?",
+      "a8": "Tidak. Tidak ada indeks daftar global. Untuk membaca atau mengubah daftar yang ada, berikan ID-nya. Sumber daya list://{listId} juga memerlukan ID daftar yang sudah diketahui."
     },
     "footer": {
       "description": "TogetherList adalah aplikasi daftar kolaboratif gratis.",
       "cta": "Buat Daftar Bersama Sekarang"
+    },
+    "mcp": {
+      "title": "Agen menyusun rencana, kelompok melanjutkannya.",
+      "intro": "TogetherList mendukung Model Context Protocol (MCP), sehingga klien AI yang kompatibel dapat mengerjakan daftar bersama yang sama dengan kelompok Anda.",
+      "workflowTitle": "Dari rencana menu ke daftar belanja bersama",
+      "step1": "Minta agen yang terhubung membuat daftar belanja dengan Alex dan Sam, lalu mencantumkan bahan dan takaran dalam deskripsi item.",
+      "step2": "Buka ID daftar yang dihasilkan di /list/{listId} dan bagikan tautannya kepada kelompok. Peserta dapat meninjau rencana dan mengubah penugasan di peramban.",
+      "step3": "Saat peserta berbelanja dan mencentang item, minta agen membaca ulang daftar sebelum mengusulkan perubahan. Operasi tulis agen langsung mengubah daftar bersama.",
+      "capabilities": "Alat yang tersedia: create_list, get_list, rename_list, add_item, complete_item (selesaikan atau buka kembali), assign_item, update_item_title, update_item_description. Baca daftar yang diketahui melalui sumber daya list://{listId}. Tidak ada indeks daftar global.",
+      "setupTitle": "Hubungkan klien MCP yang kompatibel",
+      "setup": "Pilih transport HTTP/SSE lama dan gunakan https://togetherlist.eu/api/v1/mcp/sse. Biarkan koneksi SSE tetap terbuka dan kirim pesan melalui POST ke endpoint sesi yang diumumkan. Kunci API tidak diperlukan.",
+      "transport": "Untuk integrasi khusus, kirim JSON-RPC 2.0 melalui POST ke https://togetherlist.eu/api/v1/mcp dengan Content-Type: application/json. Endpoint POST langsung ini tidak mendukung Streamable HTTP. Klien yang hanya mendukung Streamable HTTP tidak dapat terhubung melalui transport tersebut.",
+      "privacy": "Siapa pun yang memiliki tautan atau ID daftar dapat membaca dan mengubah daftar itu. Nama tampilan tidak membuktikan identitas. Bagikan akses hanya kepada orang dan agen yang Anda percayai serta hindari informasi sensitif.",
+      "docs": "Penyiapan dan kemampuan MCP",
+      "privacyLink": "Rincian privasi",
+      "label": "MCP · AI dan manusia",
+      "jump": "Menggunakan agen AI? Hubungkan melalui MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Membuat…",
     "back": "Kembali",
     "you": "Anda",
-    "duplicateError": "Nama ini sudah ditambahkan"
+    "duplicateError": "Nama ini sudah ditambahkan",
+    "removeParticipant": "Hapus {{name}}"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Simpan",
       "cancel": "Batal",
       "required": "Nama wajib diisi",
-      "saving": "Menyimpan…"
+      "saving": "Menyimpan…",
+      "failed": "Nama daftar tidak dapat diubah. Coba lagi."
     },
     "placeholder": "Segera hadir…",
     "loading": "Memuat daftar…",
@@ -90,10 +132,12 @@
       "descriptionPlaceholder": "Tambah deskripsi…",
       "saving": "Menyimpan…",
       "saved": "Tersimpan",
-      "saveError": "Gagal menyimpan"
+      "saveError": "Gagal menyimpan",
+      "completedBy": "Diselesaikan oleh",
+      "assignmentDescription": "{{title}}. Ditugaskan kepada: {{names}}"
     },
     "editItem": {
-      "button": "Edit"
+      "button": "Sunting"
     },
     "completeItem": {
       "complete": "Tandai selesai",
@@ -143,6 +187,7 @@
     "serverValue": "Nilai bersama",
     "unsupported": "Mengedit daftar memerlukan Web Locks (Chrome, Edge, Firefox atau Safari terbaru) dan HTTPS. Daftar tetap dapat dibaca.",
     "rejected": "Ditolak (HTTP {{status}})",
+    "itemTitleRequired": "Judul wajib diisi",
     "fieldConflict": "Nilai bersama telah berubah.",
     "recovery": "Buang perubahan ini, lalu edit daftar lagi untuk memperbaikinya.",
     "discard": "Buang perubahan dan edit yang bergantung",
@@ -162,5 +207,43 @@
     "declined": "Analitik: ditolak.",
     "storageError": "Pilihan tidak dapat disimpan. Penerimaan yang gagal membuat analitik tetap mati. Periksa penyimpanan.",
     "close": "Tutup dan tolak analitik"
+  },
+  "compact": {
+    "openLists": "Buka daftar",
+    "newList": "Daftar baru",
+    "localLists": "Daftar yang dibuka di perangkat ini",
+    "listName": "Nama daftar",
+    "back": "Kembali",
+    "profile": "Profil dan pengaturan",
+    "profileWithName": "Profil dan pengaturan untuk {{name}}",
+    "currentIdentity": "Anda menggunakan nama {{name}}",
+    "switchIdentity": "Ganti identitas",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "close": "Tutup",
+    "collaboration": "Peserta dan berbagi",
+    "roster": "Peserta",
+    "participantName": "Nama peserta",
+    "addParticipant": "Tambahkan peserta",
+    "addingParticipant": "Menambahkan peserta…",
+    "nameRequired": "Masukkan nama peserta.",
+    "duplicateName": "Nama tersebut sudah ada dalam daftar.",
+    "participantError": "Peserta tidak dapat ditambahkan. Coba lagi.",
+    "participantOffline": "Sambungkan kembali untuk menambahkan peserta.",
+    "participantAdded": "{{name}} telah ditambahkan. Sekarang Anda dapat membagikan tautan daftar.",
+    "shareAccess": "Siapa pun yang memiliki tautan dapat membuka daftar ini. Penambahan nama tidak mengirim notifikasi.",
+    "manualCopy": "Salin tautan daftar ini secara manual",
+    "itemDetails": "Rincian {{title}}",
+    "itemDescription": "Deskripsi item"
+  },
+  "language": {
+    "select": "Pilih bahasa",
+    "change": "Ubah bahasa",
+    "list": "Daftar bahasa",
+    "searchPlaceholder": "Cari…",
+    "searchLabel": "Cari bahasa",
+    "noResults": "Tidak ada bahasa yang ditemukan"
   }
 }

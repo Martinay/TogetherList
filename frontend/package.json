@@ -12,6 +12,7 @@
     "test:e2e": "bun run build -- --mode e2e && bun src/test/e2e/clean-artifacts.ts && vitest --config vitest.e2e.config.ts",
     "test:e2e:run": "bun run build -- --mode e2e && bun src/test/e2e/clean-artifacts.ts && vitest run --config vitest.e2e.config.ts",
     "test:offline:run": "bun run test:e2e:run -- src/test/e2e/offline.production.test.ts",
+    "check:localization": "bun scripts/check-localization.ts",
     "lint": "eslint ."
   },
   "devDependencies": {

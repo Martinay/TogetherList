@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { LANGUAGES } from './src/i18n/languages.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,7 +12,7 @@ export default defineConfig({
         name: 'offline-shell-manifest',
         generateBundle(_options, bundle) {
             const assets = Object.keys(bundle).filter(name => name.startsWith('assets/')).map(name => `/${name}`)
-            const languages = ['en', 'ar', 'hi', 'es', 'fr', 'bn', 'pt', 'id', 'ru', 'de', 'ja', 'tr', 'vi', 'it', 'pl', 'uk', 'nl', 'el', 'hu', 'sv', 'cs']
+            const languages = LANGUAGES.map(({ code }) => code)
             const translations = languages.map(lang => readFileSync(`public/locales/${lang}/translation.json`, 'utf8')).join('')
             const revision = createHash('sha256').update(JSON.stringify(assets) + translations).digest('hex')
             const worker = readFileSync('src/features/offline/service-worker.js', 'utf8').replace('togetherlist-shell-v1', `togetherlist-shell-${revision}`)

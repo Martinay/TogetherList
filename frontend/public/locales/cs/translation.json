@@ -1,29 +1,36 @@
 {
   "landing": {
     "title": "TogetherList",
+    "pageTitle": "TogetherList — Sdílené seznamy bez registrace",
+    "pageDescription": "Vytvořte bezplatný sdílený seznam, pošlete odkaz a spolupracujte v prohlížeči. Připojte kompatibilního agenta MCP a plánujte i upravujte stejný seznam se skupinou.",
     "headline": "Vytvářejte a sdílejte seznamy okamžitě — bez registrace",
+    "subtitle": "Sdílejte nákupní seznamy, úkoly a plány bez účtu. Vytvořte seznam, pošlete odkaz a spolupracujte v prohlížeči.",
     "createButton": "Vytvořit nový seznam",
     "createButtonSub": "Je to zdarma — žádný účet",
     "tagline": "TogetherList je bezplatná aplikace pro sdílené seznamy.",
     "howItWorks": {
       "title": "Jak to funguje",
       "step1Title": "Vytvořte seznam",
+      "step1Desc": "Pojmenujte seznam a přidejte účastníky pomocí zobrazovaných jmen.",
       "step2Title": "Sdílejte odkaz",
       "step2Desc": "Zkopírujte URL a pošlete skupině.",
-      "step3Title": "Spolupracujte v reálném čase"
+      "step3Title": "Spolupracujte v reálném čase",
+      "step3Desc": "Vyberte své jméno, přidávejte položky, přiřazujte úkoly a odškrtávejte hotové. Změny online se aktualizují přibližně každé tři sekundy."
     },
     "features": {
       "title": "Funkce",
       "noAuth": "Bez registrace",
       "noAuthDesc": "Zadejte své jméno a začněte.",
       "realtime": "Synchronizace v reálném čase",
+      "realtimeDesc": "Změny online se aktualizují přibližně každé tři sekundy, takže skupina může sledovat průběh.",
       "share": "Sdílení pomocí odkazu",
       "shareDesc": "Každý seznam má unikátní URL.",
       "assign": "Přiřazování úkolů",
       "assignDesc": "Přiřaďte úkoly konkrétním lidem.",
       "mobile": "Přátelské k mobilům",
       "mobileDesc": "Funguje na každém zařízení.",
-      "free": "100% zdarma"
+      "free": "100% zdarma",
+      "freeDesc": "Vytvářejte a sdílejte seznamy zdarma. Účet ani stažení aplikace nejsou potřeba."
     },
     "useCases": {
       "title": "Ideální pro",
@@ -41,11 +48,44 @@
       "teamDesc": "Jednoduché rozdělení úkolů."
     },
     "faq": {
-      "title": "Často kladené otázky"
+      "title": "Často kladené otázky",
+      "q1": "Jak vytvořím sdílený seznam?",
+      "a1": "Zvolte vytvoření nového seznamu, pojmenujte ho a přidejte účastníky. Sdílejte vygenerovaný odkaz, aby ostatní mohli seznam otevřít a vybrat si zobrazované jméno.",
+      "q2": "Kdo má přístup k mému seznamu?",
+      "a2": "Kdokoli s odkazem nebo ID seznamu ho může číst i měnit. Zobrazovaná jména neslouží k ověření totožnosti. Sdílejte přístup jen s lidmi a agenty, kterým důvěřujete, a vyhněte se citlivým údajům.",
+      "q3": "Mohu přiřazovat položky lidem?",
+      "a3": "Ano. Přidejte účastníky podle jména a přiřaďte položku jedné nebo více osobám. Přiřazení může změnit každý, kdo má přístup.",
+      "q4": "Funguje to na mobilu?",
+      "a4": "Ano. Použijte moderní prohlížeč na telefonu, tabletu nebo počítači. Není nutné stahovat aplikaci.",
+      "q5": "Je TogetherList zdarma?",
+      "a5": "Ano. Seznamy můžete vytvářet a sdílet zdarma bez účtu.",
+      "q6": "Může agent AI upravovat stejný seznam jako lidé?",
+      "a6": "Ano. Připojte kompatibilního klienta MCP přes starší protokol HTTP/SSE. Agent může vytvářet a číst seznamy, přejmenovávat seznamy i položky, přidávat, popisovat a přiřazovat položky a označovat je jako hotové či nehotové.",
+      "q7": "Jaký přenos MCP mám použít?",
+      "a7": "Zvolte starší přenos HTTP/SSE a použijte https://togetherlist.eu/api/v1/mcp/sse. Nechte spojení SSE otevřené a odesílejte zprávy metodou POST na oznámený koncový bod relace. Klíč API není nutný. Pro vlastní integrace odesílejte JSON-RPC 2.0 metodou POST na https://togetherlist.eu/api/v1/mcp s Content-Type: application/json. Tento přímý koncový bod POST nepodporuje Streamable HTTP. Klienti, kteří podporují pouze Streamable HTTP, se tímto přenosem nemohou připojit.",
+      "q8": "Může agent vyhledat všechny seznamy?",
+      "a8": "Ne. Globální přehled neexistuje. Ke čtení nebo úpravě existujícího seznamu zadejte jeho ID. Také prostředek list://{listId} vyžaduje známé ID seznamu."
     },
     "footer": {
       "description": "TogetherList je bezplatná aplikace na seznamy.",
       "cta": "Vytvořit seznam hned"
+    },
+    "mcp": {
+      "title": "Agent naplánuje, lidé pokračují.",
+      "intro": "TogetherList podporuje Model Context Protocol (MCP). Kompatibilní klient AI tak může pracovat se stejným sdíleným seznamem jako vaše skupina.",
+      "workflowTitle": "Od jídelníčku ke sdílenému nákupu",
+      "step1": "Požádejte připojeného agenta, aby vytvořil nákupní seznam s Alex a Sam jako účastníky a do popisů položek přidal suroviny a množství.",
+      "step2": "Otevřete vrácené ID seznamu na /list/{listId} a podělte se o odkaz se skupinou. Účastníci mohou v prohlížeči zkontrolovat plán a změnit přiřazení.",
+      "step3": "Zatímco lidé nakupují a odškrtávají položky, požádejte agenta, aby seznam před navržením změn znovu načetl. Zápisy agenta seznam přímo mění.",
+      "capabilities": "Dostupné nástroje: create_list, get_list, rename_list, add_item, complete_item (dokončit nebo znovu otevřít), assign_item, update_item_title, update_item_description. Známý seznam lze načíst prostřednictvím list://{listId}. Globální přehled neexistuje.",
+      "setupTitle": "Připojte kompatibilního klienta MCP",
+      "setup": "Zvolte starší přenos HTTP/SSE a použijte https://togetherlist.eu/api/v1/mcp/sse. Nechte spojení SSE otevřené a odesílejte zprávy metodou POST na oznámený koncový bod relace. Klíč API není nutný.",
+      "transport": "Pro vlastní integrace odesílejte JSON-RPC 2.0 metodou POST na https://togetherlist.eu/api/v1/mcp s Content-Type: application/json. Tento přímý koncový bod POST nepodporuje Streamable HTTP. Klienti, kteří podporují pouze Streamable HTTP, se tímto přenosem nemohou připojit.",
+      "privacy": "Kdokoli s odkazem nebo ID seznamu ho může číst i měnit. Zobrazovaná jména neslouží k ověření totožnosti. Sdílejte přístup jen s lidmi a agenty, kterým důvěřujete, a vyhněte se citlivým údajům.",
+      "docs": "Nastavení a možnosti MCP",
+      "privacyLink": "Informace o soukromí",
+      "label": "MCP · AI a lidé",
+      "jump": "Používáte agenta AI? Připojte ho přes MCP"
     }
   },
   "createList": {
@@ -62,7 +102,8 @@
     "creating": "Vytváření…",
     "back": "Zpět",
     "you": "Vy",
-    "duplicateError": "Toto jméno již bylo přidáno"
+    "duplicateError": "Toto jméno již bylo přidáno",
+    "removeParticipant": "Odebrat {{name}}"
   },
   "list": {
     "name": {
@@ -70,7 +111,8 @@
       "save": "Uložit",
       "cancel": "Zrušit",
       "required": "Název je nutný",
-      "saving": "Ukládání…"
+      "saving": "Ukládání…",
+      "failed": "Seznam se nepodařilo přejmenovat. Zkuste to znovu."
     },
     "placeholder": "Brzy…",
     "loading": "Načítání…",
@@ -90,7 +132,9 @@
       "descriptionPlaceholder": "Přidat popis…",
       "saving": "Ukládání…",
       "saved": "Uloženo",
-      "saveError": "Chyba při ukládání"
+      "saveError": "Chyba při ukládání",
+      "completedBy": "Dokončil(a)",
+      "assignmentDescription": "{{title}}. Přiřazeno: {{names}}"
     },
     "editItem": {
       "button": "Upravit"
@@ -143,6 +187,7 @@
     "serverValue": "Sdílená hodnota",
     "unsupported": "Úpravy seznamů vyžadují Web Locks (aktuální Chrome, Edge, Firefox nebo Safari) a HTTPS. Čtení zůstává dostupné.",
     "rejected": "Odmítnuto (HTTP {{status}})",
+    "itemTitleRequired": "Zadejte název položky",
     "fieldConflict": "Sdílená hodnota se změnila.",
     "recovery": "Zahoďte tuto změnu a znovu upravte seznam pro opravu.",
     "discard": "Zahodit změnu a závislé úpravy",
@@ -162,5 +207,43 @@
     "declined": "Analytika: odmítnuta.",
     "storageError": "Volbu nelze uložit. Neúspěšný souhlas nechá analytiku vypnutou. Zkontrolujte úložiště.",
     "close": "Zavřít a odmítnout analytiku"
+  },
+  "compact": {
+    "openLists": "Otevřít seznamy",
+    "newList": "Nový seznam",
+    "localLists": "Seznamy otevřené na tomto zařízení",
+    "listName": "Název seznamu",
+    "back": "Zpět",
+    "profile": "Profil a nastavení",
+    "profileWithName": "Profil a nastavení pro {{name}}",
+    "currentIdentity": "Používáte jméno {{name}}",
+    "switchIdentity": "Změnit identitu",
+    "language": "Jazyk",
+    "theme": "Motiv",
+    "light": "Světlý",
+    "dark": "Tmavý",
+    "close": "Zavřít",
+    "collaboration": "Účastníci a sdílení",
+    "roster": "Účastníci",
+    "participantName": "Jméno účastníka",
+    "addParticipant": "Přidat účastníka",
+    "addingParticipant": "Přidáváme účastníka…",
+    "nameRequired": "Zadejte jméno účastníka.",
+    "duplicateName": "Toto jméno už je v seznamu.",
+    "participantError": "Účastníka se nepodařilo přidat. Zkuste to znovu.",
+    "participantOffline": "Znovu se připojte a přidejte účastníka.",
+    "participantAdded": "Jméno {{name}} bylo přidáno. Nyní můžete sdílet odkaz na seznam.",
+    "shareAccess": "Každý, kdo má odkaz, může seznam otevřít. Přidání jména neodešle žádné oznámení.",
+    "manualCopy": "Ručně zkopírujte odkaz na tento seznam",
+    "itemDetails": "Podrobnosti: {{title}}",
+    "itemDescription": "Popis položky"
+  },
+  "language": {
+    "select": "Vyberte jazyk",
+    "change": "Změnit jazyk",
+    "list": "Seznam jazyků",
+    "searchPlaceholder": "Hledat…",
+    "searchLabel": "Hledat jazyky",
+    "noResults": "Žádný jazyk nenalezen"
   }
 }

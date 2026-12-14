@@ -2,6 +2,7 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import Backend from 'i18next-http-backend'
 import LanguageDetector from 'i18next-browser-languagedetector'
+import { LANGUAGES } from './languages'
 
 i18n
     .use(Backend)
@@ -10,7 +11,7 @@ i18n
     .init({
         fallbackLng: 'en',
         load: 'languageOnly',
-        supportedLngs: ['en', 'ar', 'hi', 'es', 'fr', 'bn', 'pt', 'id', 'ru', 'de', 'ja', 'tr', 'vi', 'it', 'pl', 'uk', 'nl', 'el', 'hu', 'sv', 'cs'],
+        supportedLngs: LANGUAGES.map(({ code }) => code),
         interpolation: {
             escapeValue: false, // not needed for react as it escapes by default
         },

@@ -52,10 +52,14 @@ Supporting multiple languages increases the accessibility and potential user bas
 - When the user loads the application
 - Then the user interface shall be displayed in the language saved in local storage, regardless of the browser language preference
 
+- Given a new UI message authored in any supported locale
+- When the catalog change is checked in CI
+- Then missing or empty translations and inconsistent interpolation variables shall fail validation for the affected locales
+
 ## Verification
 
 - Method: Test | Demonstration
-- Evidence: Playwright tests verifying language switching, local storage persistence, browser language detection, and the presence of translation keys for all supported languages.
+- Evidence: WebdriverIO scenarios verify translated content, language switching, persistence and browser language detection. The [localization gate](../localization.md) checks catalog and source coverage.
 
 ## Dependencies and Relationships
 
@@ -67,4 +71,4 @@ None.
 
 ### Implementation Details
 - The language selection interface was redesigned to include a searchable dropdown menu to make it easier for users to find their language from the list of 21 supported languages.
-- As of May 2026, fully native translations are available for all 21 supported languages. The application name "TogetherList" has been preserved across all translations.
+- The application name "TogetherList" is preserved in all 21 catalogs. Translation wording and layout require human review.
