@@ -173,6 +173,14 @@
     "message": "Gå med i min lista"
   },
   "offline": {
+    "status": {
+      "synced": "Synkroniserad",
+      "syncing": "Synkroniserar",
+      "offline": "Frånkopplad",
+      "failed": "Synkronisering misslyckades",
+      "unavailable": "Ej tillgänglig",
+      "unsupported": "Stöds inte"
+    },
     "offline": "Offline — ändringar sparas på den här enheten.",
     "syncing": "Synkroniserar…",
     "pending": "Väntande ändringar: {{count}}.",

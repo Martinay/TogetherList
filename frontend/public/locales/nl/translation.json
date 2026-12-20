@@ -173,6 +173,14 @@
     "message": "Doe mee met mijn gedeelde lijst"
   },
   "offline": {
+    "status": {
+      "synced": "Gesynchroniseerd",
+      "syncing": "Synchroniseren",
+      "offline": "Geen verbinding",
+      "failed": "Synchronisatie mislukt",
+      "unavailable": "Niet beschikbaar",
+      "unsupported": "Niet ondersteund"
+    },
     "offline": "Offline — wijzigingen opgeslagen op dit apparaat.",
     "syncing": "Synchroniseren…",
     "pending": "Wachtende wijzigingen: {{count}}.",

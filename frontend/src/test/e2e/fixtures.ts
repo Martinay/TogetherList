@@ -31,6 +31,6 @@ export async function settled(browser: Browser) {
         const drained = await browser.execute(() => Object.keys(localStorage)
             .filter(key => key.startsWith('togetherlist:offline:v1:'))
             .every(key => JSON.parse(localStorage.getItem(key)!).queue.length === 0))
-        return drained && !(await browser.$('[role="status"]').isExisting())
+        return drained && await browser.$('[data-state="synced"]').isExisting() && !(await browser.$('[role="status"]').isExisting())
     }, { timeout: 15000 })
 }

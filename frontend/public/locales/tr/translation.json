@@ -173,6 +173,14 @@
     "message": "Ortak listeme katıl"
   },
   "offline": {
+    "status": {
+      "synced": "Eşitlendi",
+      "syncing": "Eşitleniyor",
+      "offline": "Çevrimdışı",
+      "failed": "Eşitleme başarısız",
+      "unavailable": "Kullanılamıyor",
+      "unsupported": "Desteklenmiyor"
+    },
     "offline": "Çevrimdışı — değişiklikler bu cihazda kaydedilir.",
     "syncing": "Eşitleniyor…",
     "pending": "Bekleyen değişiklikler: {{count}}.",

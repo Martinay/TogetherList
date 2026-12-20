@@ -2,6 +2,7 @@ import { it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen, waitFor, fireEvent, act } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, Link } from 'react-router-dom'
 import ListPage from '../features/view-list/ListPage'
+import { SyncContext, useSyncStatus } from '../features/offline/sync-context'
 import OfflineStatus from '../features/offline/OfflineStatus'
 import '../i18n'
 
@@ -107,7 +108,7 @@ it.each(['fetch', 'replay'])('reports storage failure only for replay when polli
     vi.useFakeTimers()
     mockFetchListState.mockResolvedValue({ name: 'Test List', participants: ['Alice'], items: {} })
     renderListPage()
-    render(<OfflineStatus />)
+    render(<Status />)
     await act(async () => {})
     const storageError = vi.fn()
     window.addEventListener('togetherlist:storage-error', storageError)
@@ -116,6 +117,7 @@ it.each(['fetch', 'replay'])('reports storage failure only for replay when polli
         else mockReplay.mockRejectedValueOnce(new Error('storage'))
         await act(async () => { await vi.advanceTimersByTimeAsync(3000) })
         expect(storageError).toHaveBeenCalledTimes(stage === 'replay' ? 1 : 0)
+        if (stage === 'replay') fireEvent.click(screen.getByRole('button', { name: 'Unavailable' }))
         if (stage === 'replay') expect(screen.getByRole('status')).toHaveTextContent('storage')
         else expect(screen.queryByRole('status')).not.toBeInTheDocument()
         await act(async () => { await vi.advanceTimersByTimeAsync(3000) })
@@ -205,3 +207,7 @@ it('does not regroup the current list when a previous list refresh settles', asy
     expect(screen.getByTestId('completed-item')).toHaveTextContent('Milk')
     expect(screen.queryByRole('heading')).not.toBeInTheDocument()
 })
+
+function Status() {
+    return <SyncContext value={useSyncStatus()}><OfflineStatus /></SyncContext>
+}

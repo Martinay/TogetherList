@@ -173,6 +173,14 @@
     "message": "Tham gia danh sách chung của tôi"
   },
   "offline": {
+    "status": {
+      "synced": "Đã đồng bộ",
+      "syncing": "Đang đồng bộ",
+      "offline": "Ngoại tuyến",
+      "failed": "Đồng bộ thất bại",
+      "unavailable": "Không khả dụng",
+      "unsupported": "Không hỗ trợ"
+    },
     "offline": "Ngoại tuyến — thay đổi được lưu trên thiết bị này.",
     "syncing": "Đang đồng bộ…",
     "pending": "Thay đổi đang chờ: {{count}}.",

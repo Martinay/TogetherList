@@ -173,6 +173,14 @@
     "message": "Csatlakozz a listámhoz"
   },
   "offline": {
+    "status": {
+      "synced": "Szinkronizálva",
+      "syncing": "Szinkronizálás",
+      "offline": "Nincs kapcsolat",
+      "failed": "Sikertelen szinkronizálás",
+      "unavailable": "Nem elérhető",
+      "unsupported": "Nem támogatott"
+    },
     "offline": "Offline — a módosítások ezen az eszközön mentve.",
     "syncing": "Szinkronizálás…",
     "pending": "Függő módosítások: {{count}}.",

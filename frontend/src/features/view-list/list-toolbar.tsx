@@ -1,3 +1,4 @@
+import OfflineStatus from '../offline/OfflineStatus'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -81,6 +82,7 @@ export default function ListToolbar({ id, name, selectedName, clearName, theme, 
                 <FiMenu aria-hidden="true" />
             </button>
             <span className="list-wordmark">TogetherList</span>
+            <OfflineStatus />
             <button type="button" className="list-icon list-profile" aria-haspopup="dialog" data-testid="profile-trigger"
                 aria-label={selectedName ? t('compact.profileWithName', { name: selectedName }) : t('compact.profile')}
                 onClick={() => setPanel('profile')}>
