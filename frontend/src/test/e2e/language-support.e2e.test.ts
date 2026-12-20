@@ -112,11 +112,13 @@ describe('Browser Language Detection (all supported languages)', () => {
                 // Our detector is configured to fallback to the supported language.
                 expect(currentVal).toBe(lang)
                 const translation = await (await fetch(`${BASE_URL}/locales/${lang}/translation.json`)).json() as {
+                    offline: { status: { synced: string } }
                     language: { select: string }
                     landing: { pageTitle: string; subtitle: string; mcp: { title: string }; faq: { q7: string } }
                     privacy: { title: string; disclosure: string; accept: string; decline: string; statement: string }
                 }
                 expect(await browser.getTitle()).toBe(translation.landing.pageTitle)
+                expect(await browser.$('[data-testid="sync-status"]').getAttribute('title')).toBe(translation.offline.status.synced)
                 expect(await select.getAttribute('aria-label')).toBe(translation.language.select)
                 await browser.waitUntil(async () => (await browser.$('#hero h1 + p').getText()) === translation.landing.subtitle,
                     { timeoutMsg: `The ${lang} landing subtitle did not become visible` })

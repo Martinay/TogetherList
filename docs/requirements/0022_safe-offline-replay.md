@@ -28,6 +28,8 @@ Make interruptions recoverable while keeping saved changes reviewable and preser
 
 ## Acceptance Criteria
 
+- A fixed-size header button reports synced, syncing, offline, failed, unavailable or unsupported status without shifting list controls, changing focus, scrolling or opening automatically.
+- Activating the button opens anchored details with pending counts and applicable recovery controls. Long localized labels fit alongside existing controls and remain available in full in the panel.
 - Stable keys survive retries and duplicate item/list creation requests create one event.
 - Transient errors use capped retries; permanent errors pause that list queue and remain visible.
 - Same-field conflicts show saved/shared values and require explicit application of saved edits.

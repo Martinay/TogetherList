@@ -173,6 +173,14 @@
     "message": "Přidejte se k mému seznamu"
   },
   "offline": {
+    "status": {
+      "synced": "Synchronizováno",
+      "syncing": "Synchronizace",
+      "offline": "Bez připojení",
+      "failed": "Chyba synchronizace",
+      "unavailable": "Nedostupné",
+      "unsupported": "Nepodporováno"
+    },
     "offline": "Offline — změny uložené na tomto zařízení.",
     "syncing": "Synchronizace…",
     "pending": "Čekající změny: {{count}}.",

@@ -1,3 +1,4 @@
+import OfflineStatus from '../offline/OfflineStatus'
 import { useEffect } from 'react'
 import { landingUrl, socialImage, landingSchema } from './landing-metadata'
 import StoredLists from '../offline/StoredLists'
@@ -65,17 +66,17 @@ function LandingPage() {
             <meta name="twitter:description" content={landingDescription} />
             <meta name="twitter:image" content={socialImage} />
             <script type="application/ld+json">{JSON.stringify(landingSchema(landingDescription, faqKeys.map(key => ({ question: t(`landing.faq.q${key}`), answer: t(`landing.faq.a${key}`) })))).replaceAll('<', '\\u003c')}</script>
+            <header className="sync-header">
+                <OfflineStatus />
+                <LanguageSwitcher />
+            </header>
+
             <StoredLists />
             {/* Radial glow background */}
             <div className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[radial-gradient(ellipse_at_center,var(--color-accent-glow)_0%,transparent_50%)] opacity-60 animate-pulse" />
 
-            {/* Language Switcher */}
-            <div className="absolute top-4 right-4 z-50">
-                <LanguageSwitcher />
-            </div>
-
             {/* ─── HERO SECTION ─── */}
-            <section id="hero" className="relative z-10 max-w-[700px] text-center px-6 pt-16 pb-12">
+            <section id="hero" className="relative z-10 max-w-[700px] text-center px-6 pt-4 pb-12">
                 <motion.p dir="auto"
                     className="text-accent-primary text-sm font-semibold uppercase tracking-widest mb-3"
                     {...fadeIn(0)}

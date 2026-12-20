@@ -173,6 +173,14 @@
     "message": "Tritt meiner gemeinsamen Liste bei"
   },
   "offline": {
+    "status": {
+      "synced": "Synchronisiert",
+      "syncing": "Synchronisiere",
+      "offline": "Ohne Netz",
+      "failed": "Sync fehlgeschlagen",
+      "unavailable": "Nicht verfügbar",
+      "unsupported": "Nicht unterstützt"
+    },
     "offline": "Offline — Änderungen werden auf diesem Gerät gespeichert.",
     "syncing": "Gespeicherte Änderungen werden synchronisiert…",
     "pending": "Ausstehende Änderungen: {{count}}.",

@@ -173,6 +173,14 @@
     "message": "Unisciti alla mia lista condivisa"
   },
   "offline": {
+    "status": {
+      "synced": "Sincronizzato",
+      "syncing": "Sincronizzazione",
+      "offline": "Non in linea",
+      "failed": "Sincronizzazione fallita",
+      "unavailable": "Non disponibile",
+      "unsupported": "Non supportato"
+    },
     "offline": "Offline — modifiche salvate su questo dispositivo.",
     "syncing": "Sincronizzazione…",
     "pending": "Modifiche in attesa: {{count}}.",

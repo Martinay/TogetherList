@@ -1,5 +1,22 @@
 # Feature-to-test coverage inventory
 
+## Stable header sync status
+
+The header reports the device-wide queue and read failures on the home, creation, list and privacy routes. A successful read timestamp is unavailable. The six `offline.status.*` labels were authored in English and translated into all 21 catalogs. Human language and assistive technology review remain outstanding.
+
+| Production spec | Exact scenario and coverage |
+| --- | --- |
+| `offline-recovery.e2e.test.ts` | “keeps the list and Add target fixed through disconnect and replay” measures the title, input, Add, status and profile at 320 CSS pixels. A single mouse press and release straddles disconnection at the same coordinates. Checks pending details on demand, Escape, focus, scroll and exactly one persisted item after reconnect. The original row moved all three list targets down 44 pixels. |
+| `offline-recovery.e2e.test.ts` | “explains unsupported editing on demand without blocking reading” removes Web Locks and checks outside dismissal. “rejects unsafe edits when durable local storage is unavailable” checks the storage warning, retained input and unchanged backend. |
+| `offline-recovery.e2e.test.ts` | “retains a genuine shared-field conflict and explicitly retries over the remote value”, “cancels and confirms discarding a conflict without overwriting shared values” and “localizes a rejected offline edit from a saved queue without exposing the API text” open failed status and exercise HTTP 409 retry, discard across reload, and Spanish HTTP 400 review. |
+| `offline.production.test.ts` | “reloads the production shell and durable edits offline, then automatically replays exactly once” checks six pending edits before and after reload and the return to synced. “keeps cross-tab edits durable during a delayed acknowledgement and coalesces replay” checks Syncing while a real POST is held. |
+| `pull-to-refresh.e2e.test.ts` | “ignores short pulls and input gestures and shows failure then recovers on another pull” checks unavailable details and recovery. “regroups a durable offline check on pull without losing the queued edit” checks pending counts on both sides of the gesture. |
+| `language-support.e2e.test.ts`, `compact-list.e2e.test.ts` | “detects browser language: <locale>” checks the full synced title for each supported locale alongside language selection. “keeps German settings and touch completion usable at 320 pixels with separate details controls” covers long copy, profile language choice, dark theme and horizontal fit. |
+
+Existing identity, sharing, independent-session collaboration and JSONL restart scenarios below still exercise the unchanged list and storage paths. Geometry and pointer continuity are measured on the list route in Chromium. Other routes, every state/locale combination, physical keyboards and non-Chromium browsers lack equivalent geometry coverage.
+
+Local verification on 2026-12-20 used Bun 1.4.5, Go 1.27.5, Chrome for Testing 159.0.8154.6 and ChromeDriver 159.0.8154.59. The initial reproduction failed with six other tests passing. All 14 targeted browser tests passed after the change. Two complete `bun run test:e2e:run` runs passed 86 tests in 15 files each (199.22 s and 200.16 s). Both JUnit reports passed the policy check with zero failures and skips.
+
 ## Dependency and toolchain refresh
 
 The refresh updates the runtime, browser, test dependencies, and deployment tooling. WebdriverIO 10's browser session configuration preserves the existing first-match selector behavior. Product routes, actions, test selection, and assertions are unchanged. Existing end-to-end scenarios exercise the integration points most affected by these upgrades.

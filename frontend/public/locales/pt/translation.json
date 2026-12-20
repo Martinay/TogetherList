@@ -173,6 +173,14 @@
     "message": "Entre na minha lista compartilhada"
   },
   "offline": {
+    "status": {
+      "synced": "Sincronizado",
+      "syncing": "Sincronizando",
+      "offline": "Sem conexão",
+      "failed": "Falha ao sincronizar",
+      "unavailable": "Indisponível",
+      "unsupported": "Não suportado"
+    },
     "offline": "Offline — alterações salvas neste dispositivo.",
     "syncing": "Sincronizando…",
     "pending": "Alterações pendentes: {{count}}.",

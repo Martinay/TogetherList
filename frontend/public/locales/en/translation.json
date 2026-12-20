@@ -173,6 +173,14 @@
     "message": "Join my shared list"
   },
   "offline": {
+    "status": {
+      "synced": "Synced",
+      "syncing": "Syncing",
+      "offline": "Offline",
+      "failed": "Sync failed",
+      "unavailable": "Unavailable",
+      "unsupported": "Unsupported"
+    },
     "offline": "Offline — edits are saved on this device.",
     "syncing": "Syncing saved edits…",
     "pending": "Pending edits: {{count}}.",

@@ -173,6 +173,14 @@
     "message": "私の共有リストに参加して"
   },
   "offline": {
+    "status": {
+      "synced": "同期済み",
+      "syncing": "同期中",
+      "offline": "オフライン",
+      "failed": "同期失敗",
+      "unavailable": "利用不可",
+      "unsupported": "未対応"
+    },
     "offline": "オフライン — 変更はこの端末に保存されます。",
     "syncing": "同期中…",
     "pending": "未同期の変更: {{count}}。",

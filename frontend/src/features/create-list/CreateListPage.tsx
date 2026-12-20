@@ -1,3 +1,4 @@
+import OfflineStatus from '../offline/OfflineStatus'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -61,6 +62,8 @@ function CreateListPage() {
     }
 
     return (
+        <>
+        <header className="sync-header"><OfflineStatus /></header>
         <main className="flex-1 flex flex-col items-center justify-center p-8 relative overflow-hidden">
             {/* Radial glow background */}
             <div className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[radial-gradient(ellipse_at_center,var(--color-accent-glow)_0%,transparent_50%)] opacity-60 animate-pulse" />
@@ -93,6 +96,7 @@ function CreateListPage() {
                 </AnimatePresence>
             </div>
         </main>
+        </>
     )
 }
 

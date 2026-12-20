@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import OfflineStatus from './features/offline/OfflineStatus'
+import { SyncContext, useSyncStatus } from './features/offline/sync-context'
 import LandingPage from './features/create-list/LandingPage'
 import CreateListPage from './features/create-list/CreateListPage'
 
@@ -9,6 +9,10 @@ import PrivacyControls from './features/privacy/privacy-controls'
 import PrivacyPage from './features/privacy/privacy-page'
 
 const ListPage = lazy(() => import('./features/view-list/ListPage'))
+
+function SyncProvider({ children }: { children: ReactNode }) {
+    return <SyncContext value={useSyncStatus()}>{children}</SyncContext>
+}
 
 function App() {
     const { t, i18n } = useTranslation()
@@ -21,20 +25,19 @@ function App() {
     }, [i18n.language, i18n.resolvedLanguage])
 
     return (
-        <>
-        <OfflineStatus />
-        <Routes>
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/list/new" element={<CreateListPage />} />
-            <Route path="/list/:id" element={
-                <Suspense fallback={<p role="status" className="p-8 text-center">{t('list.loading')}</p>}>
-                    <ListPage />
-                </Suspense>
-            } />
-        </Routes>
-        <PrivacyControls />
-        </>
+        <SyncProvider>
+            <Routes>
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/list/new" element={<CreateListPage />} />
+                <Route path="/list/:id" element={
+                    <Suspense fallback={<p role="status" className="p-8 text-center">{t('list.loading')}</p>}>
+                        <ListPage />
+                    </Suspense>
+                } />
+            </Routes>
+            <PrivacyControls />
+        </SyncProvider>
     )
 }
 

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { readdirSync, readFileSync } from 'node:fs'
+import { SyncContext, useSyncStatus } from '../features/offline/sync-context'
 import OfflineStatus from '../features/offline/OfflineStatus'
 import { loadList, mutateList, replay, syncStatus } from '../features/offline/store'
 
@@ -20,7 +21,8 @@ it('shows HTTP rejection details and confirms discard before offering a correcte
         ? new Response('Title is required', { status: 400 })
         : new Response(JSON.stringify({ name: 'Test list', participants: ['Alex'], items: {} })))
     await replay()
-    render(<OfflineStatus />)
+    render(<Status />)
+    fireEvent.click(screen.getByRole('button', { name: 'Sync failed' }))
     expect(screen.getByText('Rejected (HTTP 400): Title is required')).toBeInTheDocument()
     expect(screen.getByText('Test list')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Apply saved edits over shared values' })).not.toBeInTheDocument()
@@ -37,7 +39,8 @@ it('displays explicit browser support requirements even when online with no pend
     const locks = navigator.locks
     Object.defineProperty(navigator, 'locks', { configurable: true, value: undefined })
     try {
-        render(<OfflineStatus />)
+        render(<Status />)
+        fireEvent.click(screen.getByRole('button', { name: 'Unsupported' }))
         expect(screen.getByRole('status')).toHaveTextContent('List edits require a browser with Web Locks')
         expect(screen.getByRole('status')).toHaveTextContent('Reading remains available')
     } finally { Object.defineProperty(navigator, 'locks', { configurable: true, value: locks }) }
@@ -53,3 +56,7 @@ it('provides every recovery label and interpolation in all supported translation
         expect(strings.rejected).toContain('{{status}}')
     }
 })
+
+function Status() {
+    return <SyncContext value={useSyncStatus()}><OfflineStatus /></SyncContext>
+}

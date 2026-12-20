@@ -173,6 +173,14 @@
     "message": "Bergabung ke daftar saya"
   },
   "offline": {
+    "status": {
+      "synced": "Tersinkron",
+      "syncing": "Menyinkronkan",
+      "offline": "Luring",
+      "failed": "Sinkronisasi gagal",
+      "unavailable": "Tidak tersedia",
+      "unsupported": "Tidak didukung"
+    },
     "offline": "Offline — perubahan disimpan di perangkat ini.",
     "syncing": "Menyinkronkan…",
     "pending": "Perubahan tertunda: {{count}}.",

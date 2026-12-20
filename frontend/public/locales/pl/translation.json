@@ -173,6 +173,14 @@
     "message": "Dołącz do mojej listy"
   },
   "offline": {
+    "status": {
+      "synced": "Zsynchronizowano",
+      "syncing": "Synchronizacja",
+      "offline": "Bez połączenia",
+      "failed": "Błąd synchronizacji",
+      "unavailable": "Niedostępne",
+      "unsupported": "Nieobsługiwane"
+    },
     "offline": "Offline — zmiany zapisane na tym urządzeniu.",
     "syncing": "Synchronizacja…",
     "pending": "Oczekujące zmiany: {{count}}.",
