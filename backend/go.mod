@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/felixge/httpsnoop v1.1.0
 	github.com/google/uuid v1.6.0
-	github.com/mark3labs/mcp-go v1.9.0
+	github.com/mark3labs/mcp-go v1.10.0
 	github.com/rs/cors v1.11.1
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0
