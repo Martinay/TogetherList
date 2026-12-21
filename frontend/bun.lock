@@ -29,7 +29,7 @@
         "@types/uuid": "^11.0.0",
         "@typescript/native": "npm:typescript@^7.0.2",
         "@vitest/coverage-istanbul": "5.1.2",
-        "chromedriver": "^159.0.0",
+        "chromedriver": "^159.0.1",
         "eslint": "^10.17.0",
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.8",
@@ -410,7 +410,7 @@
 
     "cheerio-select": ["cheerio-select@2.1.0", "", { "dependencies": { "boolbase": "^1.0.0", "css-select": "^5.1.0", "css-what": "^6.1.0", "domelementtype": "^2.3.0", "domhandler": "^5.0.3", "domutils": "^3.0.1" } }, "sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g=="],
 
-    "chromedriver": ["chromedriver@159.0.0", "", { "dependencies": { "@testim/chrome-version": "^1.1.4", "adm-zip": "^0.6.0", "axios": "^1.19.0", "compare-versions": "^6.1.1", "proxy-agent": "^8.0.2", "proxy-from-env": "^2.1.0", "tcp-port-used": "^1.0.3" }, "bin": { "chromedriver": "bin/chromedriver" } }, "sha512-IJzc6RSTWD3aHwrA13dIPuaXoHvdFGtDeq2/e6mKoBZ769eaCx9PMi7gYpuiTwlnPWAL+RiGvV5lv+jilIVy9w=="],
+    "chromedriver": ["chromedriver@159.0.1", "", { "dependencies": { "@testim/chrome-version": "^1.1.4", "adm-zip": "^0.6.0", "axios": "^1.19.0", "compare-versions": "^6.1.1", "proxy-agent": "^8.0.2", "proxy-from-env": "^2.1.0", "tcp-port-used": "^1.0.3" }, "bin": { "chromedriver": "bin/chromedriver" } }, "sha512-8LmpeuD2xVulbF3+N1uOFDt/pi6xLoyOLMwRu3woc/hJ11nJ9x+ciCKqdBFX/dsKlrB6HPqr/CFIR711kASP5g=="],
 
     "cliui": ["cliui@9.0.1", "", { "dependencies": { "string-width": "^7.2.0", "strip-ansi": "^7.1.0", "wrap-ansi": "^9.0.0" } }, "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w=="],
 
