@@ -1,7 +1,7 @@
 # ==============================================================================
 # Stage 1: Build Frontend
 # ==============================================================================
-FROM oven/bun:1.4.5 AS frontend-build
+FROM oven/bun:1.5.0 AS frontend-build
 
 WORKDIR /app/frontend
 
