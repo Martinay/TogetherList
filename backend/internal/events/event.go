@@ -6,6 +6,8 @@ import "time"
 // Event represents a single event in the event store.
 // Events are immutable and append-only.
 type Event struct {
+	ManagementHash   []byte    `json:"managementHash,omitempty"`
+	Deleted          bool      `json:"deleted,omitempty"`
 	ExpectedRevision string    `json:"-"`
 	ID               string    `json:"id"`
 	Type             string    `json:"type"`

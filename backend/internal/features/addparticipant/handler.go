@@ -46,6 +46,10 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 
 	for range 5 {
 		history, err := store.ReadAll(listID)
+		if err == events.ErrDeleted {
+			http.Error(w, "List deleted", http.StatusGone)
+			return
+		}
 		if err != nil {
 			http.Error(w, "Failed to load list", http.StatusInternalServerError)
 			return

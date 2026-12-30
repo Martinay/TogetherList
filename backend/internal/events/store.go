@@ -4,6 +4,7 @@ package events
 import (
 	"bufio"
 	"bytes"
+	"crypto/subtle"
 	"encoding/json"
 	"errors"
 	"os"
@@ -72,6 +73,9 @@ func (s *FileEventStore) Append(listID string, event Event) error {
 	}
 	defer syscall.Flock(int(file.Fd()), syscall.LOCK_UN) // #nosec G115
 
+	if err := checkCurrent(file); err != nil {
+		return err
+	}
 	// Check under the same lock as append so retries across processes are atomic.
 	lastID := ""
 	scanner := bufio.NewScanner(file)
@@ -79,6 +83,12 @@ func (s *FileEventStore) Append(listID string, event Event) error {
 		var prior Event
 		if err := json.Unmarshal(scanner.Bytes(), &prior); err != nil {
 			return err
+		}
+		if prior.Deleted {
+			return ErrDeleted
+		}
+		if len(event.ManagementHash) > 0 && (prior.ID != event.ID || subtle.ConstantTimeCompare(event.ManagementHash, prior.ManagementHash) != 1) {
+			return ErrIdempotencyConflict
 		}
 		lastID = prior.ID
 		if event.ID != "" && prior.ID == event.ID {
@@ -136,12 +146,18 @@ func (s *FileEventStore) ReadAll(listID string) ([]Event, error) {
 	} // #nosec G115
 	defer syscall.Flock(int(file.Fd()), syscall.LOCK_UN) // #nosec G115
 
+	if err := checkCurrent(file); err != nil {
+		return nil, err
+	}
 	var events []Event
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		var event Event
 		if err := json.Unmarshal(scanner.Bytes(), &event); err != nil {
 			return nil, err
+		}
+		if event.Deleted {
+			return nil, ErrDeleted
 		}
 		events = append(events, event)
 	}

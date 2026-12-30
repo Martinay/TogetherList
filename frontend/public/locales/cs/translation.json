@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Akce seznamu",
+    "copy": "Kopírovat soukromý odkaz pro správu",
+    "warning": "Kdokoli s tímto odkazem může seznam smazat.",
+    "delete": "Smazat seznam",
+    "confirm": "Smazat tento seznam všem? Tuto akci nelze vrátit zpět.",
+    "pending": "Mazání…",
+    "deleted": "Tento seznam byl smazán.",
+    "failed": "Akce selhala. Zkontrolujte přístup a zkuste to znovu.",
+    "uncertain": "Smazání se nepodařilo potvrdit. Připojte se znovu a zkontrolujte seznam."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Sdílené seznamy bez registrace",

@@ -3,6 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="referrer" content="no-referrer" />
+<script>
+(() => {
+    function consume() {
+        if (!location.hash.startsWith('#manage=')) return
+        const token = location.hash.slice(8)
+        history.replaceState(history.state, '', location.pathname + location.search)
+        if (!/^\/list\/[a-f0-9-]{36}$/.test(location.pathname) || !/^[a-f0-9]{64}$/.test(token)) return
+        window.managementReady = fetch('/api/v1' + location.pathname + '/management/exchange', {
+            method: 'POST', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(10000),
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token })
+        }).then(() => {}, () => {})
+        window.dispatchEvent(new Event('management-change'))
+    }
+    consume()
+    addEventListener('hashchange', consume)
+})()
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />

@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "List actions",
+    "copy": "Copy private management link",
+    "warning": "Anyone with this link can delete the list.",
+    "delete": "Delete list",
+    "confirm": "Delete this list for everyone? This cannot be undone.",
+    "pending": "Deleting…",
+    "deleted": "This list was deleted.",
+    "failed": "Action failed. Check your access and try again.",
+    "uncertain": "Deletion could not be confirmed. Reconnect and check the list."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Shared lists without sign-up",

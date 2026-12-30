@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Tindakan daftar",
+    "copy": "Salin tautan pengelolaan pribadi",
+    "warning": "Siapa pun yang memiliki tautan ini dapat menghapus daftar.",
+    "delete": "Hapus daftar",
+    "confirm": "Hapus daftar ini untuk semua orang? Tindakan ini tidak dapat dibatalkan.",
+    "pending": "Menghapus…",
+    "deleted": "Daftar ini telah dihapus.",
+    "failed": "Tindakan gagal. Periksa akses Anda dan coba lagi.",
+    "uncertain": "Penghapusan belum terkonfirmasi. Hubungkan kembali dan periksa daftar."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Daftar bersama tanpa mendaftar",

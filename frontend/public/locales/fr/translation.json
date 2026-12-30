@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Actions de la liste",
+    "copy": "Copier le lien privé de gestion",
+    "warning": "Toute personne ayant ce lien peut supprimer la liste.",
+    "delete": "Supprimer la liste",
+    "confirm": "Supprimer cette liste pour tout le monde ? Cette action est irréversible.",
+    "pending": "Suppression…",
+    "deleted": "Cette liste a été supprimée.",
+    "failed": "Échec de l’action. Vérifiez vos droits et réessayez.",
+    "uncertain": "Suppression non confirmée. Reconnectez-vous et vérifiez la liste."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Listes partagées sans inscription",

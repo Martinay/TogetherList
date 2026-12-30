@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Thao tác với danh sách",
+    "copy": "Sao chép liên kết quản lý riêng tư",
+    "warning": "Bất kỳ ai có liên kết này đều có thể xóa danh sách.",
+    "delete": "Xóa danh sách",
+    "confirm": "Xóa danh sách này cho mọi người? Bạn không thể hoàn tác.",
+    "pending": "Đang xóa…",
+    "deleted": "Danh sách này đã bị xóa.",
+    "failed": "Thao tác thất bại. Kiểm tra quyền truy cập và thử lại.",
+    "uncertain": "Chưa thể xác nhận việc xóa. Hãy kết nối lại và kiểm tra danh sách."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Danh sách dùng chung không cần đăng ký",

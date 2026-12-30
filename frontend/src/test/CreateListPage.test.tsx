@@ -144,13 +144,15 @@ describe('CreateListPage', () => {
             )
         })
 
+        const { managementToken } = JSON.parse(String(vi.mocked(fetch).mock.calls[0]?.[1]?.body))
+        expect(managementToken).toMatch(/^[a-f0-9]{64}$/)
         // Verify fetch was called with correct arguments
         expect(globalThis.fetch).toHaveBeenCalledWith(
             expect.stringContaining('/api/v1/list/create'),
             expect.objectContaining({
                 method: 'POST',
                 headers: expect.objectContaining({ 'Content-Type': 'application/json', 'Idempotency-Key': expect.any(String) }),
-                body: JSON.stringify({ name: 'My List', creator: 'Alice', participants: [] }),
+                body: JSON.stringify({ managementToken, name: 'My List', creator: 'Alice', participants: [] }),
             })
         )
     })

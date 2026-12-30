@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Listenaktionen",
+    "copy": "Privaten Verwaltungslink kopieren",
+    "warning": "Alle mit diesem Link können die Liste löschen.",
+    "delete": "Liste löschen",
+    "confirm": "Diese Liste für alle löschen? Das lässt sich nicht rückgängig machen.",
+    "pending": "Wird gelöscht…",
+    "deleted": "Diese Liste wurde gelöscht.",
+    "failed": "Aktion fehlgeschlagen. Prüfe deinen Zugriff und versuche es erneut.",
+    "uncertain": "Löschung unbestätigt. Stelle die Verbindung wieder her und prüfe die Liste."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Gemeinsame Listen ohne Anmeldung",

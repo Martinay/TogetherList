@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "リストの操作",
+    "copy": "管理用の非公開リンクをコピー",
+    "warning": "このリンクを持つ人は誰でもリストを削除できます。",
+    "delete": "リストを削除",
+    "confirm": "全員のリストを削除しますか？この操作は取り消せません。",
+    "pending": "削除中…",
+    "deleted": "このリストは削除されました。",
+    "failed": "操作に失敗しました。権限を確認して再試行してください。",
+    "uncertain": "削除を確認できませんでした。再接続してリストを確認してください。"
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — 登録不要の共有リスト",

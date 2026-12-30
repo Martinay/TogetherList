@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest'
 import { spawn, type ChildProcess } from 'node:child_process'
-import { mkdtemp } from 'node:fs/promises'
+import { mkdtemp, readFile } from 'node:fs/promises'
 import { createWriteStream } from 'node:fs'
 import { resolve } from 'node:path'
 import { once } from 'node:events'
@@ -27,7 +27,7 @@ it('reconstructs all list and item fields from JSONL after restarting the Go pro
     const browser = await createBrowser()
     try {
         start(); await ready(`${url}/health`)
-        const created = await fetch(`${url}/api/v1/list/create`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Disk-backed', creator: 'Alex', participants: ['Sam'] }) })
+        const created = await fetch(`${url}/api/v1/list/create`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: url }, body: JSON.stringify({ managementToken: 'd'.repeat(64), name: 'Disk-backed', creator: 'Alex', participants: ['Sam'] }) })
         expect(created.status).toBe(201)
         const { listId } = await created.json() as { listId: string }
         await browser.url(`${url}/list/${listId}`)
@@ -64,5 +64,17 @@ it('reconstructs all list and item fields from JSONL after restarting the Go pro
             expect(await fresh.$('.item-avatars [title="Sam"]').isDisplayed()).toBe(true)
             expect(await fresh.$('button[aria-label="Mark incomplete"]').isDisplayed()).toBe(true)
         } finally { await closeBrowser(fresh) }
+        const cookie = created.headers.get('set-cookie')!.split(';')[0]!
+        const log = resolve(data, listId, 'events.jsonl')
+        expect((await readFile(log, 'utf8')).includes('d'.repeat(64))).toBe(false)
+        expect((await fetch(`${url}/api/v1/list/${listId}/management`, {
+            method: 'DELETE', headers: { Origin: url, Cookie: cookie },
+        })).status).toBe(204)
+        await stop(); start(); await ready(`${url}/health`)
+        expect(await readFile(log, 'utf8')).toBe('{"deleted":true}\n')
+        expect((await fetch(`${url}/api/v1/list/${listId}`)).status).toBe(410)
+        await browser.refresh()
+        await browser.$('[data-testid="deleted"]').waitForDisplayed()
+        expect(await browser.$('body').getText()).not.toContain('Restored title')
     } finally { await closeBrowser(browser); await stop() }
 })
