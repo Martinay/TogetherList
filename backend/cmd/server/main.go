@@ -20,6 +20,7 @@ import (
 	"backend/internal/features/completeitem"
 	"backend/internal/features/createlist"
 	"backend/internal/features/edititemdescription"
+	"backend/internal/features/management"
 	"backend/internal/features/mcpserver"
 	"backend/internal/features/renameitemtitle"
 	"backend/internal/features/renamelist"
@@ -39,6 +40,8 @@ func setupRoutesWithTelemetry(telemetry *observability.Telemetry) http.Handler {
 	handleFunc := func(pattern string, handler http.HandlerFunc) { handle(pattern, handler) }
 	handleFunc("GET /health", healthHandler)
 	handleFunc("POST /api/v1/list/create", createlist.Handler)
+	handleFunc("DELETE /api/v1/list/{id}/management", management.Handler)
+	handleFunc("POST /api/v1/list/{id}/management/{action}", management.Handler)
 	handleFunc("GET /api/v1/list/{id}", viewlist.Handler)
 	handleFunc("PUT /api/v1/list/{id}/name", renamelist.Handler)
 	handleFunc("POST /api/v1/list/{id}/participants", addparticipant.Handler)

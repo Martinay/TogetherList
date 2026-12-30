@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FiEdit2, FiCheck, FiX } from 'react-icons/fi'
+import ListActions from './list-actions'
+import { manage } from './management'
+import { FiMoreHorizontal, FiEdit2, FiCheck, FiX } from 'react-icons/fi'
 import { renameList } from './api'
 import Collaboration from './collaboration'
 
@@ -14,6 +16,26 @@ interface ListHeaderProps {
 
 export default function ListHeader({ listId, currentName, participants, currentUser, onNameUpdated }: ListHeaderProps) {
     const { t } = useTranslation()
+    const [owner, setOwner] = useState(false)
+    const [open, setOpen] = useState(false)
+    useEffect(() => {
+        let active = true
+        const check = async () => {
+            try {
+                const response = await manage(listId, 'status')
+                const result = response.ok && await response.json()
+                if (active) setOwner(result?.owner === true)
+            } catch { /* An offline check cannot establish ownership. */ }
+        }
+        void check()
+        window.addEventListener('online', check)
+        window.addEventListener('management-change', check)
+        return () => {
+            active = false
+            window.removeEventListener('online', check)
+            window.removeEventListener('management-change', check)
+        }
+    }, [listId])
     const [isEditing, setIsEditing] = useState(false)
     const [name, setName] = useState(currentName)
     const [isSaving, setIsSaving] = useState(false)
@@ -133,7 +155,15 @@ export default function ListHeader({ listId, currentName, participants, currentU
                     <h1 data-testid="list-title">
                         {currentName}
                     </h1>
-                    <button
+                    {owner ? <>
+                        <button ref={pencil} className="list-icon text-text-secondary" aria-label={t('management.actions')}
+                            aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
+                            <FiMoreHorizontal aria-hidden="true" size={20} />
+                        </button>
+                        {open && <ListActions id={listId} name={currentName}
+                            close={() => { setOpen(false); pencil.current?.focus() }}
+                            rename={() => { setOpen(false); restoreFocus.current = true; setIsEditing(true) }} />}
+                    </> : <button
                         ref={pencil}
                         onClick={() => { restoreFocus.current = true; setIsEditing(true) }}
                         className="list-icon text-text-secondary"
@@ -142,7 +172,7 @@ export default function ListHeader({ listId, currentName, participants, currentU
                         data-testid="edit-list-name"
                     >
                         <FiEdit2 size={16} />
-                    </button>
+                    </button>}
                 </div>
             )}
             {!isEditing && <Collaboration listId={listId} participants={participants} currentUser={currentUser}

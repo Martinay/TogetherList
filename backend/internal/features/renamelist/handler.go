@@ -51,6 +51,10 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 
 	// Verify the list exists and the user is a participant
 	historicEvents, err := store.ReadAll(listID)
+	if err == events.ErrDeleted {
+		http.Error(w, "List deleted", http.StatusGone)
+		return
+	}
 	if err != nil {
 		http.Error(w, "Failed to load list events: "+err.Error(), http.StatusInternalServerError)
 		return

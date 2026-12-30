@@ -29,6 +29,10 @@ func ValidateRequestID(w http.ResponseWriter, r *http.Request) bool {
 }
 
 func WriteAppendError(w http.ResponseWriter, err error, message string) {
+	if err == ErrDeleted {
+		http.Error(w, "List deleted", http.StatusGone)
+		return
+	}
 	if errors.Is(err, ErrIdempotencyConflict) || errors.Is(err, ErrRevisionConflict) {
 		http.Error(w, "Mutation conflict; refresh before retrying", http.StatusConflict)
 		return

@@ -27,6 +27,10 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	// Read all events for this list
 	store := events.NewFileEventStore()
 	allEvents, err := store.ReadAll(listID)
+	if err == events.ErrDeleted {
+		http.Error(w, "List deleted", http.StatusGone)
+		return
+	}
 	if err != nil {
 		http.Error(w, "Failed to read list", http.StatusInternalServerError)
 		return

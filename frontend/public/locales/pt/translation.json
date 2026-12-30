@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Ações da lista",
+    "copy": "Copiar link privado de gerenciamento",
+    "warning": "Qualquer pessoa com este link pode excluir a lista.",
+    "delete": "Excluir lista",
+    "confirm": "Excluir esta lista para todos? Esta ação não pode ser desfeita.",
+    "pending": "Excluindo…",
+    "deleted": "Esta lista foi excluída.",
+    "failed": "A ação falhou. Verifique seu acesso e tente novamente.",
+    "uncertain": "Não foi possível confirmar a exclusão. Reconecte-se e confira a lista."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Listas compartilhadas sem cadastro",

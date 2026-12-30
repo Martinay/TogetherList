@@ -1,5 +1,11 @@
 # Feature-to-test coverage inventory
 
+## Manual list deletion
+
+- `rename-list.e2e.test.ts` — “transfers management privately and deletes for everyone after an offline failure”: real browser sessions, Go API and JSONL; covers the private management link, public sharing, cancellation, offline failure and confirmed deletion visible to collaborators.
+- `persistence.e2e.test.ts` exercises deleted-list persistence across a Go restart. `backend/cmd/server/deletion_test.go::TestManualDeletion` covers server-side authorization and concurrent mutations.
+- Remaining manual gaps: native mobile share sheets, physical devices, and assistive-technology output. The private link is not replaceable in this version. Existing lists do not gain a management link retroactively.
+
 ## Stable header sync status
 
 The header reports the device-wide queue and read failures on the home, creation, list and privacy routes. A successful read timestamp is unavailable. The six `offline.status.*` labels were authored in English and translated into all 21 catalogs. Human language and assistive technology review remain outstanding.

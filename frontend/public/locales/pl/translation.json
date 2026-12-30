@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Opcje listy",
+    "copy": "Kopiuj prywatny link do zarządzania",
+    "warning": "Każdy, kto ma ten link, może usunąć listę.",
+    "delete": "Usuń listę",
+    "confirm": "Usunąć listę dla wszystkich? Tej czynności nie można cofnąć.",
+    "pending": "Usuwanie…",
+    "deleted": "Ta lista została usunięta.",
+    "failed": "Operacja nie powiodła się. Sprawdź dostęp i spróbuj ponownie.",
+    "uncertain": "Nie udało się potwierdzić usunięcia. Połącz się ponownie i sprawdź listę."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Współdzielone listy bez rejestracji",

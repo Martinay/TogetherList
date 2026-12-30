@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Lijstacties",
+    "copy": "Privébeheerlink kopiëren",
+    "warning": "Iedereen met deze link kan de lijst verwijderen.",
+    "delete": "Lijst verwijderen",
+    "confirm": "Deze lijst voor iedereen verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "pending": "Bezig met verwijderen…",
+    "deleted": "Deze lijst is verwijderd.",
+    "failed": "Actie mislukt. Controleer je toegang en probeer het opnieuw.",
+    "uncertain": "Verwijdering niet bevestigd. Maak opnieuw verbinding en controleer de lijst."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Gedeelde lijsten zonder registratie",

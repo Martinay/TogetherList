@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Liste işlemleri",
+    "copy": "Özel yönetim bağlantısını kopyala",
+    "warning": "Bu bağlantıya sahip herkes listeyi silebilir.",
+    "delete": "Listeyi sil",
+    "confirm": "Liste herkes için silinsin mi? Bu işlem geri alınamaz.",
+    "pending": "Siliniyor…",
+    "deleted": "Bu liste silindi.",
+    "failed": "İşlem başarısız oldu. Erişim izninizi kontrol edip tekrar deneyin.",
+    "uncertain": "Silme işlemi doğrulanamadı. Yeniden bağlanıp listeyi kontrol edin."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Kayıt olmadan ortak listeler",

@@ -8,6 +8,25 @@ const failedReads = new Set<string>()
 const prefix = 'togetherlist:offline:v1:'
 export const offlineEvent = 'togetherlist:offline'
 const notify = () => window.dispatchEvent(new Event(offlineEvent))
+export class ListDeleted extends Error {}
+const deleted = new Set<string>()
+export function isDeleted(id: string) {
+    try { return deleted.has(id) || localStorage.getItem('togetherlist:deleted:' + id) === '1' }
+    catch { return deleted.has(id) }
+}
+export async function forgetList(id: string) {
+    deleted.add(id)
+    failedReads.delete(id)
+    await locked(async () => {
+        try {
+            localStorage.removeItem(prefix + id)
+            localStorage.removeItem('list:' + id + ':username')
+            localStorage.removeItem('togetherlist:sort:' + id)
+            localStorage.setItem('togetherlist:deleted:' + id, '1')
+        } catch { /* Deletion still takes precedence when storage is disabled. */ }
+    })
+    notify()
+}
 function read(id: string): Snapshot | null {
     const raw = localStorage.getItem(prefix + id)
     return raw ? JSON.parse(raw) : null
@@ -104,14 +123,17 @@ export async function mutateList(endpoint: string, method: string, body: Body) {
     return { itemId: op.id }
 }
 export async function loadList(id: string): Promise<ListState> {
+    if (isDeleted(id)) throw new ListDeleted()
     const initial = await locked(async () => read(id))
     if (!navigator.onLine && initial) return projected(initial)
     try {
         const response = await fetch(`${API_V1}/list/${id}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+        if (response.status === 410) { await forgetList(id); throw new ListDeleted() }
         if (!response.ok) throw new Error(`API ${response.status}`)
         const base = checkedState(await response.json())
         failedReads.delete(id)
         return await locked(async () => {
+            if (isDeleted(id)) throw new ListDeleted()
             const latest = read(id)
             // A response started before any intervening write must not regress acknowledged edits.
             if (latest && latest.version !== initial?.version) return projected(latest)
@@ -120,6 +142,7 @@ export async function loadList(id: string): Promise<ListState> {
             return projected(next)
         })
     } catch (error) {
+        if (isDeleted(id)) throw new ListDeleted()
         failedReads.add(id)
         notify()
         const latest = await locked(async () => read(id))
@@ -132,8 +155,10 @@ async function syncLocked(work: () => Promise<void>, opportunistic = false) {
     return
 }
 async function markFailure(id: string, op: Operation, status?: number, remote?: ListState, detail?: string) {
+    if (status === 410) return forgetList(id)
     await locked(async () => {
-        const value = read(id)!
+        const value = read(id)
+        if (!value) return
         const head = value.queue[0]
         if (head?.id !== op.id) return
         if (remote) value.base = remote
@@ -167,7 +192,8 @@ async function replayWork() {
                 })
                 if (!response.ok) { await markFailure(id, op, response.status, undefined, await response.text()); break }
                 await locked(async () => {
-                    const value = read(id)!
+                    const value = read(id)
+                    if (!value) return
                     if (value.queue[0]?.id !== op.id) return
                     value.base = apply(remote, op)
                     value.base.revision = op.id
@@ -177,7 +203,7 @@ async function replayWork() {
                 acknowledged = true
             } catch { await markFailure(id, op); break }
         }
-        if (acknowledged) await loadList(id)
+        if (acknowledged && !isDeleted(id)) await loadList(id)
     }
 }
 let activeReplay: Promise<void> | null = null
@@ -195,11 +221,13 @@ export async function retryFailed() {
             if (navigator.onLine) {
                 try {
                     const response = await fetch(`${API_V1}/list/${id}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+                    if (response.status === 410) { await forgetList(id); continue }
                     if (response.ok) remote = checkedState(await response.json())
                 } catch { /* Keep the latest durable base when connectivity fails. */ }
             }
             await locked(async () => {
-                const value = read(id)!
+                const value = read(id)
+                if (!value) return
                 if (remote) value.base = remote
                 let projectedBase = value.base
                 value.queue.forEach(op => {

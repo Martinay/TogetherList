@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Liståtgärder",
+    "copy": "Kopiera privat hanteringslänk",
+    "warning": "Alla med länken kan ta bort listan.",
+    "delete": "Ta bort listan",
+    "confirm": "Ta bort listan för alla? Det går inte att ångra.",
+    "pending": "Tar bort…",
+    "deleted": "Listan har tagits bort.",
+    "failed": "Åtgärden misslyckades. Kontrollera din behörighet och försök igen.",
+    "uncertain": "Borttagningen kunde inte bekräftas. Anslut igen och kontrollera listan."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Delade listor utan registrering",

@@ -45,7 +45,7 @@ function renderListPage() {
     )
 }
 
-vi.mock('../features/offline/store', () => ({ cachedList: () => null, offlineEvent: 'offline-update', replay: () => mockReplay(), syncStatus: () => ({ pending: 0, failed: false, offline: false, unavailable: false }), supportsOfflineEdits: () => true }))
+vi.mock('../features/offline/store', () => ({ isDeleted: () => false, ListDeleted: class extends Error {}, cachedList: () => null, offlineEvent: 'offline-update', replay: () => mockReplay(), syncStatus: () => ({ pending: 0, failed: false, offline: false, unavailable: false }), supportsOfflineEdits: () => true }))
 const mockReplay = vi.fn().mockResolvedValue(undefined)
 
 it('replays pending edits then refetches an empty list on a downward pull', async () => {

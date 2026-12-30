@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Azioni elenco",
+    "copy": "Copia link privato di gestione",
+    "warning": "Chiunque abbia questo link può eliminare l’elenco.",
+    "delete": "Elimina elenco",
+    "confirm": "Eliminare questo elenco per tutti? L’azione è irreversibile.",
+    "pending": "Eliminazione…",
+    "deleted": "Questo elenco è stato eliminato.",
+    "failed": "Azione non riuscita. Controlla l’accesso e riprova.",
+    "uncertain": "Eliminazione non confermata. Riconnettiti e controlla l’elenco."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Elenchi condivisi senza registrazione",

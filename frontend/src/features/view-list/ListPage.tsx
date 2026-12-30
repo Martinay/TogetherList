@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { cachedList, offlineEvent, replay } from '../offline/store'
+import { isDeleted, ListDeleted, cachedList, offlineEvent, replay } from '../offline/store'
 import { PullToRefresh } from './pull-to-refresh'
 import AddItemForm from './AddItemForm'
 import IdentityPicker from './IdentityPicker'
@@ -40,9 +40,11 @@ function ListContent({ id }: { id: string }) {
     const currentId = useRef(id)
     currentId.current = id
     const syncInFlight = useRef<{ id: string, promise: Promise<void> } | null>(null)
+    const initialReadDone = useRef(false)
     const inFlight = useRef<{ id: string, promise: Promise<void> } | null>(null)
-    const [listState, setListState] = useState<ListState | null>(() => id ? cachedList(id) : null)
-    const [loading, setLoading] = useState(() => !id || !cachedList(id))
+    const [listState, setListState] = useState<ListState | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [deleted, setDeleted] = useState(() => isDeleted(id))
     const [error, setError] = useState(false)
     const [sessionToggledIds, setSessionToggledIds] = useState<Set<string>>(new Set())
     const [sortMode, setSortMode] = useState<SortMode>(DEFAULT_SORT_MODE)
@@ -60,9 +62,11 @@ function ListContent({ id }: { id: string }) {
                 setListState(data)
                 setError(false)
             } catch (err) {
+                if (err instanceof ListDeleted) { setDeleted(true); return }
                 if (currentId.current === id) setError(true)
                 throw err
             } finally {
+                initialReadDone.current = true
                 if (currentId.current === id) setLoading(false)
             }
         })().finally(() => { if (inFlight.current?.promise === promise) inFlight.current = null })
@@ -91,18 +95,20 @@ function ListContent({ id }: { id: string }) {
     const refreshAfterEdit = () => { void refreshList().catch(() => {}) }
 
     useEffect(() => {
-        const saved = id ? cachedList(id) : null
-        setListState(saved)
-        setLoading(!saved)
-        setError(false)
-        setSessionToggledIds(new Set())
+        if (deleted) return
         void refreshList().catch(() => {})
-        const update = () => { if (id) { const data = cachedList(id); if (data) { setListState(data); setError(false); setLoading(false) } } }
+        const update = () => {
+            if (isDeleted(id)) { setDeleted(true); return }
+            // Let the first read check for deletion before showing a saved identity or list.
+            if (inFlight.current && !initialReadDone.current) return
+            const data = cachedList(id)
+            if (data) { setListState(data); setError(false); setLoading(false) }
+        }
         const poll = setInterval(() => { if (!document.hidden) { void syncList().catch(() => {}) } }, 3000)
         window.addEventListener(offlineEvent, update)
         window.addEventListener('storage', update)
         return () => { clearInterval(poll); window.removeEventListener(offlineEvent, update); window.removeEventListener('storage', update) }
-    }, [id, refreshList, syncList])
+    }, [deleted, id, refreshList, syncList])
 
     useEffect(() => {
         if (!id) {
@@ -127,6 +133,11 @@ function ListContent({ id }: { id: string }) {
     const handleItemToggled = (itemId: string) => {
         setSessionToggledIds(prev => new Set(prev).add(itemId))
     }
+
+    if (deleted) return <main className="compact-list py-12 text-center" data-theme={theme.theme} data-testid="deleted">
+        <h1 className="text-xl font-bold mb-4">{t('management.deleted')}</h1>
+        <a className="list-control" href="/">{t('privacy.home')}</a>
+    </main>
 
     const allItems = listState?.items ? Object.values(listState.items) : []
 

@@ -19,6 +19,8 @@ function CreateListPage() {
     const { t } = useTranslation()
     const [error, setError] = useState('')
     const [creationId] = useState(() => crypto.randomUUID())
+    const [managementToken] = useState(() => Array.from(crypto.getRandomValues(new Uint8Array(32)),
+        byte => byte.toString(16).padStart(2, '0')).join(''))
     const [step, setStep] = useState<WizardStep>('listName')
     const [listName, setListName] = useState(prefill)
     const [creatorName, setCreatorName] = useState('')
@@ -45,6 +47,7 @@ function CreateListPage() {
 
         try {
             const data = await apiPost<CreateListResponse>('/list/create', {
+                managementToken,
                 name: listName,
                 creator: creatorName,
                 participants: participants,

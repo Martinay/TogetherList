@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Listaműveletek",
+    "copy": "Privát kezelési hivatkozás másolása",
+    "warning": "Bárki törölheti a listát, aki ismeri ezt a hivatkozást.",
+    "delete": "Lista törlése",
+    "confirm": "Törlöd a listát mindenki számára? Ez nem vonható vissza.",
+    "pending": "Törlés…",
+    "deleted": "Ezt a listát törölték.",
+    "failed": "A művelet sikertelen. Ellenőrizd a jogosultságodat, majd próbáld újra.",
+    "uncertain": "A törlés nem igazolható. Csatlakozz újra, és ellenőrizd a listát."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Közös listák regisztráció nélkül",

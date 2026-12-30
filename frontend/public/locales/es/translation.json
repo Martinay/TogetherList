@@ -1,4 +1,15 @@
 {
+  "management": {
+    "actions": "Acciones de la lista",
+    "copy": "Copiar enlace privado de gestión",
+    "warning": "Cualquier persona con este enlace puede eliminar la lista.",
+    "delete": "Eliminar lista",
+    "confirm": "¿Eliminar esta lista para todos? No se puede deshacer.",
+    "pending": "Eliminando…",
+    "deleted": "Esta lista se ha eliminado.",
+    "failed": "La acción falló. Comprueba tu acceso e inténtalo de nuevo.",
+    "uncertain": "No se pudo confirmar la eliminación. Vuelve a conectarte y comprueba la lista."
+  },
   "landing": {
     "title": "TogetherList",
     "pageTitle": "TogetherList — Listas compartidas sin registro",
