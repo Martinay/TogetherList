@@ -44,7 +44,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	store := events.NewFileEventStore()
+	store := events.RequestStore(r)
 	allEvents, err := store.ReadAll(listID)
 	if err == events.ErrDeleted {
 		http.Error(w, "List deleted", http.StatusGone)

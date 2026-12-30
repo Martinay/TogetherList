@@ -214,18 +214,10 @@
   },
   "privacy": {
     "title": "Soukromí",
-    "accept": "Povolit analytiku",
-    "decline": "Odmítnout / odvolat analytiku",
     "home": "Domů",
     "microsoft": "Prohlášení Microsoftu o ochraně soukromí",
-    "disclosure": "S vaším svolením Microsoft Clarity sbírá údaje o používání pro zlepšení TogetherList.",
-    "statement": "Volitelný Microsoft Clarity sbírá metriky chování, tepelné mapy a záznamy relací pomocí vlastních cookies, cookies třetích stran a sledovacích technologií pro zlepšení produktu a použitelnosti. Reklamní úložiště je odmítnuto; Microsoft Advertising není integrován. Nahrává se jen úvodní stránka bez uložených seznamů; vytváření, soukromé seznamy a soukromí jsou vyloučeny. Zde můžete přijmout, odmítnout nebo odvolat souhlas. Odmítnutí zabrání načtení Clarity.",
-    "localData": "Server ukládá seznamy, položky a jména do JSONL. Prohlížeč ukládá identitu, seznamy a offline změny. Odkazy poskytují přístup: chraňte je. Volba je místní pro tento prohlížeč.",
-    "pending": "Analytika: bez volby.",
-    "accepted": "Analytika: povolena na vhodných úvodních stránkách.",
-    "declined": "Analytika: odmítnuta.",
-    "storageError": "Volbu nelze uložit. Neúspěšný souhlas nechá analytiku vypnutou. Zkontrolujte úložiště.",
-    "close": "Zavřít a odmítnout analytiku"
+    "statement": "Server odesílá do Microsoft Application Insights souhrnné počty uložených změn seznamů bez jmen, identifikátorů a obsahu. Aktivitu v prohlížeči nesledujeme.",
+    "localData": "Server ukládá seznamy, položky a jména do JSONL. Prohlížeč ukládá identitu, seznamy a offline změny. Odkazy poskytují přístup: chraňte je."
   },
   "compact": {
     "openLists": "Otevřít seznamy",

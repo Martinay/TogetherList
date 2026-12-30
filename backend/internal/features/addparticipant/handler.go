@@ -38,7 +38,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	store := events.NewFileEventStore()
+	store := events.RequestStore(r)
 	event := events.Event{
 		ID: events.RequestID(r), Type: events.EventTypeParticipantAdded, Timestamp: time.Now().UTC(),
 		Payload: events.ParticipantAddedPayload{Name: req.Name, AddedBy: req.AddedBy},

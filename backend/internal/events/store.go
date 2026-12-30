@@ -23,7 +23,8 @@ var ErrIdempotencyConflict = errors.New("idempotency key reused with different p
 // FileEventStore implements Store using JSONL files on the filesystem.
 // Each list gets its own directory with an events.jsonl file.
 type FileEventStore struct {
-	dataDir string
+	dataDir   string
+	onPersist func(PersistedAction)
 }
 
 // NewFileEventStore creates a new FileEventStore.
@@ -126,7 +127,11 @@ func (s *FileEventStore) Append(listID string, event Event) error {
 	if err := encoder.Encode(event); err != nil {
 		return err
 	}
-	return file.Sync()
+	if err := file.Sync(); err != nil {
+		return err
+	}
+	s.observeAppend(event)
+	return nil
 }
 
 // ReadAll returns all events from the store for a specific list.

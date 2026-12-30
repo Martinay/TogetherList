@@ -14,6 +14,7 @@ import (
 
 	"github.com/rs/cors"
 
+	"backend/internal/events"
 	"backend/internal/features/additem"
 	"backend/internal/features/addparticipant"
 	"backend/internal/features/assignitem"
@@ -37,25 +38,27 @@ func setupRoutesWithTelemetry(telemetry *observability.Telemetry) http.Handler {
 		patterns = append(patterns, pattern)
 		mux.Handle(pattern, handler)
 	}
-	handleFunc := func(pattern string, handler http.HandlerFunc) { handle(pattern, handler) }
-	handleFunc("GET /health", healthHandler)
-	handleFunc("POST /api/v1/list/create", createlist.Handler)
-	handleFunc("DELETE /api/v1/list/{id}/management", management.Handler)
-	handleFunc("POST /api/v1/list/{id}/management/{action}", management.Handler)
-	handleFunc("GET /api/v1/list/{id}", viewlist.Handler)
-	handleFunc("PUT /api/v1/list/{id}/name", renamelist.Handler)
-	handleFunc("POST /api/v1/list/{id}/participants", addparticipant.Handler)
-	handleFunc("POST /api/v1/list/{id}/items", additem.Handler)
-	handleFunc("PUT /api/v1/list/{id}/items/{itemId}/title", renameitemtitle.Handler)
-	handleFunc("PUT /api/v1/list/{id}/items/{itemId}/description", edititemdescription.Handler)
-	handleFunc("PUT /api/v1/list/{id}/items/{itemId}/completed", completeitem.Handler)
-	handleFunc("PUT /api/v1/list/{id}/items/{itemId}/assigned-to", assignitem.Handler)
+	handleWrite := func(pattern string, handler http.HandlerFunc) {
+		handle(pattern, events.ObserveWrites(handler, telemetry.RecordREST))
+	}
+	handle("GET /health", http.HandlerFunc(healthHandler))
+	handleWrite("POST /api/v1/list/create", createlist.Handler)
+	handleWrite("DELETE /api/v1/list/{id}/management", management.Handler)
+	handle("POST /api/v1/list/{id}/management/{action}", http.HandlerFunc(management.Handler))
+	handle("GET /api/v1/list/{id}", http.HandlerFunc(viewlist.Handler))
+	handleWrite("PUT /api/v1/list/{id}/name", renamelist.Handler)
+	handleWrite("POST /api/v1/list/{id}/participants", addparticipant.Handler)
+	handleWrite("POST /api/v1/list/{id}/items", additem.Handler)
+	handleWrite("PUT /api/v1/list/{id}/items/{itemId}/title", renameitemtitle.Handler)
+	handleWrite("PUT /api/v1/list/{id}/items/{itemId}/description", edititemdescription.Handler)
+	handleWrite("PUT /api/v1/list/{id}/items/{itemId}/completed", completeitem.Handler)
+	handleWrite("PUT /api/v1/list/{id}/items/{itemId}/assigned-to", assignitem.Handler)
 
 	// API misses must not fall through to the frontend SPA.
-	handleFunc("/api/", http.NotFound)
+	handle("/api/", http.HandlerFunc(http.NotFound))
 
 	// Model Context Protocol (MCP) server endpoints
-	mcpServer := mcpserver.NewServer(nil)
+	mcpServer := mcpserver.NewServer(events.NewObservedStore(telemetry.RecordMCP))
 	handle("/api/v1/mcp", mcpServer)
 	handle("GET /api/v1/mcp/sse", mcpServer.SSEServer().SSEHandler())
 	handle("POST /api/v1/mcp/messages", mcpServer.SSEServer().MessageHandler())

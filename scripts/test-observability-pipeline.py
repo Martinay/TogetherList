@@ -88,13 +88,44 @@ def main():
                     urllib.request.urlopen(f'http://127.0.0.1:{server_port}/api/private-CAPABILITY_SECRET')
                 except urllib.error.HTTPError as error:
                     assert error.code == 404
+                with urllib.request.urlopen(req) as response:
+                    assert response.status == 201
+                    another_id = json.load(response)['listId']
+
+                items = f'http://127.0.0.1:{server_port}/api/v1/list/{list_id}/items'
+                with urllib.request.urlopen(items, data=b'{"title":"ITEM_SECRET","createdBy":"PERSON_SECRET"}') as response:
+                    item_id = json.load(response)['itemId']
+                for path, body in [('title', {'newTitle': 'EDIT_SECRET'}),
+                                   ('description', {'description': 'DESCRIPTION_SECRET'}),
+                                   ('completed', {'isCompleted': True, 'completedBy': 'PERSON_SECRET'}),
+                                   ('completed', {'isCompleted': False, 'completedBy': 'PERSON_SECRET'})]:
+                    update = urllib.request.Request(f'{items}/{item_id}/{path}', method='PUT',
+                                                    data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+                    with urllib.request.urlopen(update) as response:
+                        assert response.status == 200
+
+                def creates():
+                    return [(point['value'], data.get('properties', {}).get('source'))
+                            for row in envelopes if row['data']['baseType'] == 'MetricData'
+                            for data in [row['data']['baseData']] for point in data['metrics']
+                            if point['name'] == 'togetherlist.list.created.count']
+
+                # Observe a full periodic export before a second interval at shutdown.
+                for _ in range(750):
+                    if creates():
+                        break
+                    time.sleep(.1)
+                assert creates() == [(2, 'rest')], creates()
+                with urllib.request.urlopen(req) as response:
+                    assert response.status == 201
+                    second_id = json.load(response)['listId']
                 server.send_signal(signal.SIGTERM)
                 assert server.wait(timeout=10) == 0
                 # Sidecars have no ordered shutdown in ACA; normally allow the
                 # Collector's batch interval to elapse before stopping it.
                 for _ in range(100):
                     types = {row.get('data', {}).get('baseType') for row in envelopes}
-                    if {'RequestData', 'MessageData', 'MetricData'} <= types:
+                    if len(creates()) == 2 and {'RequestData', 'MessageData', 'MetricData'} <= types:
                         break
                     time.sleep(.1)
                 collector.send_signal(signal.SIGTERM)
@@ -103,13 +134,21 @@ def main():
                 assert {'RequestData', 'MessageData', 'MetricData'} <= types, f'missing signals: {types}'
                 requests = [row for row in envelopes if row['data']['baseType'] == 'RequestData']
                 logs = [row for row in envelopes if row['data']['baseType'] == 'MessageData']
-                assert len(requests) == 3 and len(logs) == 3, (len(requests), len(logs))
+                assert creates() == [(2, 'rest'), (1, 'rest')], creates()
+                for metric, key, expected in [('completion.changed', 'direction', ['completed', 'reopened']),
+                                              ('edited', 'field', ['description', 'title'])]:
+                    points = [(data['properties']['source'], data['properties'][key], point['value'])
+                              for row in envelopes if row['data']['baseType'] == 'MetricData'
+                              for data in [row['data']['baseData']] for point in data['metrics']
+                              if point['name'] == f'togetherlist.item.{metric}.count']
+                    assert sorted(points) == [('rest', label, 1) for label in expected], points
+                assert len(requests) == 10 and len(logs) == 10, (len(requests), len(logs))
                 assert any(row['data']['baseData']['responseCode'] == '404' for row in requests)
                 assert all(any(log['tags']['ai.operation.id'] == row['tags']['ai.operation.id'] and log['tags']['ai.operation.parentId'] == row['data']['baseData']['id'] for log in logs) for row in requests), 'correlation lost in Collector conversion'
                 payload = json.dumps(envelopes)
-                for secret in [list_id, 'QUERY_SECRET', 'LIST_SECRET', 'PERSON_SECRET', 'TOKEN_SECRET', 'CAPABILITY_SECRET', '/health']:
+                for secret in [item_id, 'ITEM_SECRET', 'EDIT_SECRET', 'DESCRIPTION_SECRET', list_id, another_id, second_id, 'QUERY_SECRET', 'LIST_SECRET', 'PERSON_SECRET', 'TOKEN_SECRET', 'CAPABILITY_SECRET', '/health']:
                     assert secret not in payload, f'private value exported: {secret}'
-                print(f'Collector pipeline passed: {len(requests)} requests, {len(logs)} correlated logs, {sum(row["data"]["baseType"] == "MetricData" for row in envelopes)} metric envelopes; privacy and SIGTERM flush verified')
+                print(f'Collector pipeline passed: {len(requests)} requests, {len(logs)} correlated logs, {sum(row["data"]["baseType"] == "MetricData" for row in envelopes)} metric envelopes; AppMetrics create deltas {creates()}, privacy and SIGTERM flush verified')
             finally:
                 for process in [server, collector]:
                     if process.poll() is None:

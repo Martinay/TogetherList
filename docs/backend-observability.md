@@ -1,6 +1,6 @@
 # Backend observability
 
-Go emits standard OTLP/HTTP protobuf to a loopback Collector sidecar, whose `azuremonitor` exporter sends logs, metrics and traces to workspace-based Azure Application Insights. This is backend instrumentation only. It does not change the existing browser analytics system.
+Go emits standard OTLP/HTTP protobuf to a loopback Collector sidecar, whose `azuremonitor` exporter sends logs, metrics and traces to workspace-based Azure Application Insights. This is backend instrumentation only. The browser has no analytics SDK or consent flow.
 
 ## Configuration
 
@@ -32,7 +32,7 @@ The Collector adds 0.25 CPU / 0.5 GiB, for a total app allocation of 0.5 CPU / 1
 
 Go uses nonblocking trace/log queues of 512 records, batches of 128, one-second export deadlines and no SDK retries. Collector memory limiter is 160 MiB with 32 MiB spike allowance, batches are capped at 128, and its bounded Azure exporter queue has 64 batches and one consumer. Exporter internal buffering/transmission uses the pinned implementation; there is no durable spool or guaranteed delivery. Outages can drop telemetry; HTTP requests continue. Collector internal metrics are disabled and internal logging is error-only to avoid a second telemetry feedback stream.
 
-SIGINT/SIGTERM cancels the server base context (allowing SSE to finish), grants HTTP shutdown up to five seconds, then grants the three SDK providers a shared three-second deadline, flushing them concurrently. Failure diagnostics omit errors/configuration contents. The Collector gets a five-second exporter shutdown timeout, but Container Apps does not guarantee sidecar stop ordering: rollout/termination can still lose a final batch. Neither process can guarantee flush after SIGKILL.
+SIGINT/SIGTERM cancels the server base context (allowing SSE to finish), grants HTTP shutdown up to five seconds, then grants the SDK providers a shared three-second deadline, flushing them concurrently. Failure diagnostics omit errors/configuration contents. The Collector gets a five-second exporter shutdown timeout, but Container Apps does not guarantee sidecar stop ordering: rollout/termination can still lose a final batch. Neither process can guarantee flush after SIGKILL.
 
 ## Retention: provider defaults
 
@@ -73,3 +73,43 @@ Live Azure provisioning/ingestion/RBAC/network access, resource region availabil
 - [Azure data retention](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure): workspace defaults, App table defaults, distinct total retention and included retention pricing.
 - [Azure metrics storage](https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics): metric storage is separate from Log Analytics.
 - [Application Insights FAQ](https://learn.microsoft.com/en-us/azure/azure-monitor/app/application-insights-faq): supported Microsoft distro languages, ingestion latency and workspace billing.
+
+## Product actions
+
+| Unsampled counter | One increment per new persisted action |
+| --- | --- |
+| `togetherlist.list.created.count` | List creation, including its initial roster as a single action |
+| `togetherlist.list.deleted.count` | Successful replacement of the event log with a synced tombstone |
+| `togetherlist.participant.added.count` | Explicit participant addition after creation |
+| `togetherlist.item.added.count` | Item addition |
+| `togetherlist.item.completion.changed.count` | `direction=completed` or `direction=reopened` from the saved completion flag |
+| `togetherlist.item.assignment.changed.count` | Assignment update, including clearing assignments |
+| `togetherlist.item.edited.count` | `field=title` or `field=description` from the saved event type. Each edit counts separately. |
+| `togetherlist.list.renamed.count` | List rename |
+
+Every point has `source`, fixed by server wiring to `rest` or `mcp`. Only the two counters above with an explicit dimension add a second attribute. The store passes a fixed action enum to telemetry after persistence. REST includes browsers and other API clients. MCP includes both RPC and SSE tools. Deletion and participant addition are REST-only. Uninstrumented stores emit nothing. No user or list identifiers, names, contents, URLs, credentials, fingerprints or request-derived labels are used. No browser analytics runs. Old consent values are ignored.
+
+Append counts follow successful file sync under the existing lock. Matching operation retries, rejected writes, management checks, repeated deletes, reads, polling and history reconstruction emit nothing. There is no backfill. Each new event counts even if the submitted value repeats. Without a stable operation key, a repeated command that writes a new event (including a new MCP invocation) is indistinguishable from a new action. Separate writes can partially succeed. A successful write still counts if the response fails. A sync error can leave visible bytes without a count. Storage and telemetry are not an atomic transaction. Crashes, timeouts, retries in transport and ingestion limits can lose or duplicate measurements. These are operational estimates, unsuitable for billing. They cannot measure unique users, clicks or offline edits before sync.
+
+A dedicated Go reader exports monotonic **delta** sums every 60 seconds and on shutdown. Quiet intervals have no points. The pinned Azure Monitor exporter sends the interval value in MetricData with the fixed dimensions in properties. The local stub checks two creates in one interval followed by one in the next, expecting 2 then 1. It cannot prove live ingestion. In the [AppMetrics schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/appmetrics), sum the measurement column `Sum` for these deltas. Row counts and `ItemCount` do not measure actions. Never sum cumulative HTTP samples. Bucket times are export times.
+
+Hourly activity by entry point and action. Missing dimensions appear as empty strings.
+
+```kusto
+AppMetrics
+| where TimeGenerated >= ago(24h) and AppRoleName == "togetherlist-backend"
+| where Name startswith "togetherlist." and Name endswith ".count"
+| summarize Actions=sum(Sum) by bin(TimeGenerated, 1h), Name, Source=tostring(Properties["source"]),
+    Direction=tostring(Properties["direction"]), Field=tostring(Properties["field"])
+| order by TimeGenerated desc
+```
+
+Check recent delivery and inspect individual values after rollout:
+
+```kusto
+AppMetrics
+| where TimeGenerated >= ago(1h) and AppRoleName == "togetherlist-backend"
+| where Name == "togetherlist.list.created.count"
+| project TimeGenerated, Source=tostring(Properties["source"]), IntervalCreates=Sum
+| order by TimeGenerated desc
+```

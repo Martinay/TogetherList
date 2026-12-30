@@ -9,4 +9,4 @@ Anyone holding a list link or ID can read and modify that list. Display names ar
 ## Documentation
 - [Landing page](https://togetherlist.eu/): features, MCP workflow and FAQ
 - [MCP setup and product details](https://togetherlist.eu/llms-full.txt): transports, tools and access boundaries
-- [Privacy](https://togetherlist.eu/privacy): privacy and optional analytics
+- [Privacy](https://togetherlist.eu/privacy): privacy and server metrics

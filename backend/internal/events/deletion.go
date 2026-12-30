@@ -71,5 +71,11 @@ func (s *FileEventStore) Manage(id string, digest []byte, remove bool) error {
 	if err := marker.Sync(); err != nil {
 		return err
 	}
-	return os.Rename(marker.Name(), path)
+	if err := os.Rename(marker.Name(), path); err != nil {
+		return err
+	}
+	if s.onPersist != nil {
+		s.onPersist(ActionListDeleted)
+	}
+	return nil
 }
