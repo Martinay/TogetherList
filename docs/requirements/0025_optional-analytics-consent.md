@@ -14,6 +14,8 @@ tags: [privacy, analytics]
 
 # REQ-0025: Optional analytics consent
 
+> Historical proposal superseded by the drafts [ADR 0029](../adr/0029_backend-product-metrics.md) and [REQ-0031](../requirements/0031_browser-privacy.md). Review remains pending.
+
 ## Context
 
 TogetherList may use Microsoft Clarity for product improvement. Shared list URLs grant access and their contents must remain private.

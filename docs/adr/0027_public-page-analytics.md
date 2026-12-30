@@ -6,6 +6,8 @@ deciders: User review pending
 
 # AD: Restrict Clarity to fresh public landing documents
 
+> Historical proposal superseded by the drafts [ADR 0029](../adr/0029_backend-product-metrics.md) and [REQ-0031](../requirements/0031_browser-privacy.md). Review remains pending.
+
 ## Context and Problem Statement
 
 Project `yu06fgkw31` is requested for product improvement. List URLs are access capabilities; the landing page can contain saved-list links. Consent denial alone permits cookieless collection, and DOM masking does not mask all URLs.

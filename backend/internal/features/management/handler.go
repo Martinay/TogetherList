@@ -84,7 +84,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	digest := Digest(token)
 	err = events.ErrForbidden
 	if digest != nil {
-		err = events.NewFileEventStore().Manage(id, digest, r.Method == http.MethodDelete)
+		err = events.RequestStore(r).Manage(id, digest, r.Method == http.MethodDelete)
 	}
 	if err == events.ErrDeleted {
 		http.Error(w, "List deleted", http.StatusGone)

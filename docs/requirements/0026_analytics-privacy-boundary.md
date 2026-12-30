@@ -14,6 +14,8 @@ tags: [privacy, analytics]
 
 # REQ-0026: Analytics privacy boundary
 
+> Historical proposal superseded by the drafts [ADR 0029](../adr/0029_backend-product-metrics.md) and [REQ-0031](../requirements/0031_browser-privacy.md). Review remains pending.
+
 ## Context
 
 Clarity content masking does not sanitize private URLs or referrers. TogetherList uses secret list links and browser-cached private data.

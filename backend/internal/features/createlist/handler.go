@@ -86,7 +86,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Create and persist ListCreated event
-	store := events.NewFileEventStore()
+	store := events.RequestStore(r)
 	event := events.Event{
 		ManagementHash: digest,
 		ID:             listID,

@@ -1,5 +1,7 @@
 # Microsoft Clarity analytics
 
+> Historical proposal superseded by the drafts [ADR 0029](../adr/0029_backend-product-metrics.md) and [REQ-0031](../requirements/0031_browser-privacy.md). Review remains pending.
+
 Status: Draft — implementation under review; not accepted or completed.
 Scope: `frontend/` and related `docs/` only.
 Branch: `feature/clarity-analytics`.

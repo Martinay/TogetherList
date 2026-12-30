@@ -68,7 +68,8 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		}
 		itemID = parsed.String()
 	}
-	existing, err := events.NewFileEventStore().ReadAll(listID)
+	store := events.RequestStore(r)
+	existing, err := store.ReadAll(listID)
 	if err == events.ErrDeleted {
 		http.Error(w, "List deleted", http.StatusGone)
 		return
@@ -83,7 +84,6 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Create and persist ItemAdded event
-	store := events.NewFileEventStore()
 	event := events.Event{
 		ExpectedRevision: r.Header.Get("If-Match"),
 		ID:               events.RequestID(r),

@@ -214,18 +214,10 @@
   },
   "privacy": {
     "title": "Gizlilik",
-    "accept": "Analize izin ver",
-    "decline": "Analizi reddet / geri çek",
     "home": "Ana sayfa",
     "microsoft": "Microsoft Gizlilik Bildirimi",
-    "disclosure": "İzninizle Microsoft Clarity, TogetherList’i geliştirmek için kullanım verileri toplar.",
-    "statement": "İsteğe bağlı Microsoft Clarity, ürünü ve kullanılabilirliği geliştirmek için birinci ve üçüncü taraf çerezleri ve izleme teknolojileriyle davranış ölçümleri, ısı haritaları ve oturum kayıtları toplar. Reklam depolaması reddedilir; Microsoft Advertising entegre değildir. Yalnızca kayıtlı listesi olmayan ana sayfalar kaydedilir; oluşturma, özel listeler ve gizlilik hariçtir. Burada kabul edebilir, reddedebilir veya geri çekebilirsiniz. Ret, Clarity yüklemesini engeller.",
-    "localData": "Sunucu listeleri, öğeleri ve adları JSONL’de saklar. Tarayıcı kimliği, listeleri ve çevrimdışı değişiklikleri saklar. Bağlantılar erişim verir: gizli tutun. Seçim bu tarayıcıda yerel saklanır.",
-    "pending": "Analiz: seçim yapılmadı.",
-    "accepted": "Analiz: uygun ana sayfalarda izinli.",
-    "declined": "Analiz: reddedildi.",
-    "storageError": "Seçim kaydedilemedi. Başarısız kabul analizi kapalı tutar. Depolamayı kontrol edin.",
-    "close": "Kapat ve analizi reddet"
+    "statement": "Sunucu, kaydedilen liste değişikliklerinin toplam sayısını ad, kimlik veya içerik olmadan Microsoft Application Insights’a gönderir. Tarayıcı etkinliğini izlemiyoruz.",
+    "localData": "Sunucu listeleri, öğeleri ve adları JSONL’de saklar. Tarayıcı kimliği, listeleri ve çevrimdışı değişiklikleri saklar. Bağlantılar erişim verir: gizli tutun."
   },
   "compact": {
     "openLists": "Listeleri aç",

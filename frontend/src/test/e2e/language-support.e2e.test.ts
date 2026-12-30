@@ -16,7 +16,7 @@ describe('Language Support Core Features', () => {
                     }
                 },
             }
-        }, null)
+        })
         try {
             await browser.url(BASE_URL)
             // Wait for hydration/suspense
@@ -30,7 +30,7 @@ describe('Language Support Core Features', () => {
     })
 
     it('persists manual language selection in localStorage', async () => {
-        const browser = await createBrowser(undefined, null)
+        const browser = await createBrowser()
         try {
             await browser.url(BASE_URL)
             const select = await browser.$('#landing-language')
@@ -55,7 +55,7 @@ describe('Language Support Core Features', () => {
     })
 
     it('sets RTL layout stability for Arabic', async () => {
-        const browser = await createBrowser(undefined, null)
+        const browser = await createBrowser()
         try {
             await browser.url(BASE_URL)
             const select = await browser.$('#landing-language')
@@ -97,7 +97,7 @@ describe('Browser Language Detection (all supported languages)', () => {
                         }
                     },
                 }
-            }, null)
+            })
             try {
                 // Clear any stored state just in case
                 await browser.url(BASE_URL)
@@ -115,7 +115,7 @@ describe('Browser Language Detection (all supported languages)', () => {
                     offline: { status: { synced: string } }
                     language: { select: string }
                     landing: { pageTitle: string; subtitle: string; mcp: { title: string }; faq: { q7: string } }
-                    privacy: { title: string; disclosure: string; accept: string; decline: string; statement: string }
+                    privacy: { title: string; statement: string }
                 }
                 expect(await browser.getTitle()).toBe(translation.landing.pageTitle)
                 expect(await browser.$('[data-testid="sync-status"]').getAttribute('title')).toBe(translation.offline.status.synced)
@@ -125,12 +125,9 @@ describe('Browser Language Detection (all supported languages)', () => {
                 expect(await browser.$('#mcp-title').getText()).toBe(translation.landing.mcp.title)
                 await browser.waitUntil(async () => (await browser.$('#faq details:nth-child(7) summary').getText()) === translation.landing.faq.q7,
                     { timeoutMsg: `The ${lang} MCP FAQ question did not become visible` })
-                const footer = await browser.$('[role="dialog"]')
-                expect(await footer.getText()).toContain(translation.privacy.disclosure)
-                const choices = await footer.$$('.privacy-actions button')
-                expect(await choices.length).toBe(2)
-                expect(await choices[0]!.getText()).toBe(translation.privacy.accept)
-                expect(await choices[1]!.getText()).toBe(translation.privacy.decline)
+                const footer = await browser.$(".privacy-footer")
+                expect(await footer.getText()).toBe(translation.privacy.title)
+                expect(await browser.$(".privacy-banner").isExisting()).toBe(false)
                 await footer.$('a[href="/privacy"]').click()
                 await browser.$('h1').waitForDisplayed()
                 expect(await browser.$('h1').getText()).toBe(translation.privacy.title)

@@ -47,7 +47,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	store := events.NewFileEventStore()
+	store := events.RequestStore(r)
 
 	// Verify the list exists and the user is a participant
 	historicEvents, err := store.ReadAll(listID)

@@ -11,6 +11,8 @@ import (
 	"sync"
 	"time"
 
+	"backend/internal/events"
+
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
 	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
@@ -18,6 +20,7 @@ import (
 	"go.opentelemetry.io/otel/metric"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
+	"go.opentelemetry.io/otel/sdk/metric/metricdata"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -43,6 +46,7 @@ func FromEnv() (Config, error) {
 }
 
 type Telemetry struct {
+	product  map[events.PersistedAction]metric.Int64Counter
 	tracer   trace.Tracer
 	logger   log.Logger
 	requests metric.Int64Counter
@@ -70,13 +74,33 @@ func New(ctx context.Context, cfg Config) (*Telemetry, error) {
 	tp := sdktrace.NewTracerProvider(sdktrace.WithResource(res), sdktrace.WithoutPanicRecording(), sdktrace.WithSampler(sdktrace.TraceIDRatioBased(cfg.SampleRatio)), sdktrace.WithBatcher(tr, sdktrace.WithMaxQueueSize(512), sdktrace.WithMaxExportBatchSize(128), sdktrace.WithBatchTimeout(time.Second), sdktrace.WithExportTimeout(time.Second)))
 	t.shutdown = append(t.shutdown, tp.Shutdown)
 	t.tracer = tp.Tracer("backend/http")
-	me, err := otlpmetrichttp.New(ctx, otlpmetrichttp.WithEndpointURL(cfg.Endpoint), otlpmetrichttp.WithHTTPClient(privateClient("metrics")), otlpmetrichttp.WithCompression(otlpmetrichttp.NoCompression), otlpmetrichttp.WithURLPath(strings.TrimRight(u.Path, "/")+"/v1/metrics"), otlpmetrichttp.WithTimeout(time.Second), otlpmetrichttp.WithRetry(otlpmetrichttp.RetryConfig{Enabled: false}))
+	// Keep HTTP temporality unchanged. Product counts are interval deltas.
+	newExporter := func(options ...otlpmetrichttp.Option) (*otlpmetrichttp.Exporter, error) {
+		opts := []otlpmetrichttp.Option{
+			otlpmetrichttp.WithEndpointURL(cfg.Endpoint),
+			otlpmetrichttp.WithHTTPClient(privateClient("metrics")),
+			otlpmetrichttp.WithCompression(otlpmetrichttp.NoCompression),
+			otlpmetrichttp.WithURLPath(strings.TrimRight(u.Path, "/") + "/v1/metrics"),
+			otlpmetrichttp.WithTimeout(time.Second),
+			otlpmetrichttp.WithRetry(otlpmetrichttp.RetryConfig{Enabled: false}),
+		}
+		return otlpmetrichttp.New(ctx, append(opts, options...)...)
+	}
+	me, err := newExporter()
 	if err != nil {
 		_ = t.Shutdown(ctx)
 		return nil, errors.New("cannot initialize metric exporter")
 	}
 	mp := sdkmetric.NewMeterProvider(sdkmetric.WithResource(res), sdkmetric.WithReader(sdkmetric.NewPeriodicReader(me, sdkmetric.WithInterval(60*time.Second), sdkmetric.WithTimeout(time.Second))))
 	t.shutdown = append(t.shutdown, mp.Shutdown)
+	delta, err := newExporter(otlpmetrichttp.WithTemporalitySelector(func(sdkmetric.InstrumentKind) metricdata.Temporality { return metricdata.DeltaTemporality }))
+	if err != nil {
+		_ = t.Shutdown(ctx)
+		return nil, errors.New("cannot initialize product metric exporter")
+	}
+	products := sdkmetric.NewMeterProvider(sdkmetric.WithResource(res), sdkmetric.WithReader(sdkmetric.NewPeriodicReader(productExporter{delta}, sdkmetric.WithInterval(60*time.Second), sdkmetric.WithTimeout(time.Second))))
+	t.shutdown = append(t.shutdown, products.Shutdown)
+	t.product = productCounters(products.Meter("backend/product"))
 	meter := mp.Meter("backend/http")
 	t.requests, _ = meter.Int64Counter("http.server.request.count")
 	t.failures, _ = meter.Int64Counter("http.server.error.count")

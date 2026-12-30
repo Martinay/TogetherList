@@ -3,6 +3,7 @@ package events
 
 // Event type constants.
 const (
+	EventTypeListDeleted           = "ListDeleted"
 	EventTypeListCreated           = "ListCreated"
 	EventTypeItemAdded             = "ItemAdded"
 	EventTypeItemTitleEdited       = "ItemTitleEdited"

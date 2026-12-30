@@ -52,7 +52,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Create and persist ItemTitleEdited event
-	store := events.NewFileEventStore()
+	store := events.RequestStore(r)
 	event := events.Event{
 		ExpectedRevision: r.Header.Get("If-Match"),
 		ID:               events.RequestID(r),
