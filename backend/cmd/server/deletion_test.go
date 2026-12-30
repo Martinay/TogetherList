@@ -73,3 +73,18 @@ func TestManualDeletion(t *testing.T) {
 		t.Fatal("retained events")
 	}
 }
+
+func TestLoopbackManagementCookieSecure(t *testing.T) {
+	t.Setenv("DATA_DIR", t.TempDir())
+	body := `{"creator":"Pat","name":"Trip","managementToken":"` + strings.Repeat("a", 64) + `"}`
+	r := httptest.NewRequest(http.MethodPost, "http://localhost/api/v1/list/create", strings.NewReader(body))
+	r.Header.Set("Origin", "http://localhost")
+	r.Header.Set("Content-Type", "application/json")
+	r.Header.Set("Idempotency-Key", uuid.NewString())
+	w := httptest.NewRecorder()
+	setupRoutes().ServeHTTP(w, r)
+	cookies := w.Result().Cookies()
+	if w.Code != http.StatusCreated || len(cookies) != 1 || !cookies[0].Secure {
+		t.Fatalf("expected a Secure management cookie on loopback, got status %d and %d cookies", w.Code, len(cookies))
+	}
+}

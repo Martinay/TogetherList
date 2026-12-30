@@ -44,7 +44,7 @@ func SetCookie(w http.ResponseWriter, r *http.Request, id, token string) {
 	}
 	http.SetCookie(w, &http.Cookie{
 		Name: cookieName, Value: token, Path: "/api/v1/list/" + id + "/management",
-		HttpOnly: true, Secure: r.Header.Get("Origin") == "https://"+r.Host,
+		HttpOnly: true, Secure: true,
 		SameSite: http.SameSiteStrictMode, MaxAge: age,
 	})
 }
