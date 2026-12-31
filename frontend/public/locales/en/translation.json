@@ -213,6 +213,11 @@
     "discardConfirm": "Discard this edit? Edits to an item created by this operation will also be discarded. Later independent edits will be retained."
   },
   "privacy": {
+    "imprintLink": "Legal notice & usage guidelines",
+    "availability": "TogetherList is a private hobby project with no registration. We cannot guarantee uninterrupted access or permanent storage.",
+    "advanceNotice": "We give at least seven days’ notice of a planned shutdown throughout the app or of a list removal on the affected list. Reasons for removal include prolonged inactivity, excessive resource use or essential maintenance. Save your data before the announced date.",
+    "exceptions": "Where lawful and necessary, we may act immediately to meet legal duties, prevent abuse or address urgent security risks. Anyone with the management link can delete the list immediately. Your statutory rights remain unaffected.",
+    "creationNotice": "By creating a list, you agree to the usage guidelines. Please read our privacy notice.",
     "imprint": "Legal notice",
     "controller": "Provider and data controller",
     "usage": "Using TogetherList",

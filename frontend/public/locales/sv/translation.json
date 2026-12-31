@@ -213,6 +213,11 @@
     "discardConfirm": "Ta bort ändringen? Redigeringar av posten som skapades av denna åtgärd tas också bort. Senare oberoende ändringar behålls."
   },
   "privacy": {
+    "imprintLink": "Juridisk information och användningsråd",
+    "availability": "TogetherList är ett privat hobbyprojekt utan registrering. Vi garanterar inte oavbruten åtkomst eller permanent lagring.",
+    "advanceNotice": "Vi meddelar minst sju dagar i förväg om tjänsten stängs i hela appen eller om en lista tas bort på den berörda listan. Skäl kan vara långvarig inaktivitet, överdriven resursanvändning eller nödvändigt underhåll. Spara dina uppgifter före det angivna datumet.",
+    "exceptions": "När det är lagligt och nödvändigt kan vi agera direkt vid rättsliga skyldigheter, missbruk eller akuta säkerhetsrisker. Alla med hanteringslänken kan radera listan direkt. Dina lagstadgade rättigheter påverkas inte.",
+    "creationNotice": "Genom att skapa en lista godkänner du användarvillkoren. Läs vår integritetspolicy.",
     "imprint": "Juridisk information",
     "controller": "Leverantör och personuppgiftsansvarig",
     "usage": "Användningsråd",

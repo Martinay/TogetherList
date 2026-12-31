@@ -213,6 +213,11 @@
     "discardConfirm": "Deze wijziging verwijderen? Bewerkingen van het hiermee gemaakte item worden ook verwijderd. Latere onafhankelijke wijzigingen blijven bewaard."
   },
   "privacy": {
+    "imprintLink": "Juridische informatie en gebruiksregels",
+    "availability": "TogetherList is een particulier hobbyproject zonder registratie. We garanderen geen ononderbroken toegang of permanente opslag.",
+    "advanceNotice": "We kondigen het stopzetten van de dienst in de hele app en het verwijderen van een lijst op de betrokken lijst minstens zeven dagen van tevoren aan. Redenen zijn onder meer langdurige inactiviteit, overmatig gebruik van middelen of noodzakelijk onderhoud. Bewaar je gegevens vóór de aangekondigde datum.",
+    "exceptions": "Waar wettelijk toegestaan en nodig kunnen we direct handelen bij wettelijke verplichtingen, misbruik of dringende veiligheidsrisico’s. Iedereen met de beheerlink kan de lijst direct verwijderen. Je wettelijke rechten blijven gelden.",
+    "creationNotice": "Door een lijst te maken ga je akkoord met de gebruiksvoorwaarden. Lees onze privacyverklaring.",
     "imprint": "Juridische informatie",
     "controller": "Aanbieder en verwerkingsverantwoordelijke",
     "usage": "Gebruiksregels",

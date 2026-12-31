@@ -213,6 +213,11 @@
     "discardConfirm": "Descartar esta alteração? As edições do item criado por esta operação também serão descartadas. Alterações independentes posteriores serão mantidas."
   },
   "privacy": {
+    "imprintLink": "Aviso legal e instruções de utilização",
+    "availability": "O TogetherList é um projeto pessoal de lazer sem registo. Não garantimos acesso contínuo nem armazenamento permanente.",
+    "advanceNotice": "Anunciamos com pelo menos sete dias de antecedência o encerramento do serviço em toda a aplicação ou a remoção de uma lista na própria lista. Os motivos incluem inatividade prolongada, uso excessivo de recursos ou manutenção necessária. Guarde os dados antes da data anunciada.",
+    "exceptions": "Quando permitido por lei e necessário, podemos agir de imediato por obrigações legais, abuso ou riscos urgentes de segurança. Quem tiver a ligação de gestão pode eliminar a lista de imediato. Os seus direitos legais permanecem inalterados.",
+    "creationNotice": "Ao criar uma lista, você aceita os termos de uso. Leia nosso aviso de privacidade.",
     "imprint": "Aviso legal",
     "controller": "Prestador e responsável pelo tratamento",
     "usage": "Instruções de utilização",

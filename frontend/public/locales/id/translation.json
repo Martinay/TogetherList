@@ -213,6 +213,11 @@
     "discardConfirm": "Buang perubahan ini? Edit pada item yang dibuat oleh operasi ini juga akan dibuang. Perubahan mandiri berikutnya tetap disimpan."
   },
   "privacy": {
+    "imprintLink": "Informasi hukum dan panduan penggunaan",
+    "availability": "TogetherList adalah proyek hobi pribadi tanpa pendaftaran. Kami tidak menjamin akses tanpa gangguan atau penyimpanan permanen.",
+    "advanceNotice": "Kami memberi tahu setidaknya tujuh hari sebelumnya tentang penutupan layanan di seluruh aplikasi atau penghapusan daftar di daftar terkait. Alasannya termasuk lama tidak aktif, penggunaan sumber daya berlebihan atau pemeliharaan yang diperlukan. Simpan data sebelum tanggal yang diumumkan.",
+    "exceptions": "Jika sah dan diperlukan, kami dapat segera bertindak untuk memenuhi kewajiban hukum, mencegah penyalahgunaan atau menangani risiko keamanan mendesak. Siapa pun dengan tautan pengelolaan dapat langsung menghapus daftar. Hak hukum Anda tetap berlaku.",
+    "creationNotice": "Dengan membuat daftar, Anda menyetujui ketentuan penggunaan. Baca pemberitahuan privasi kami.",
     "imprint": "Informasi hukum",
     "controller": "Penyedia dan pengendali data",
     "usage": "Panduan penggunaan",

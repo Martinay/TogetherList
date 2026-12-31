@@ -1,5 +1,12 @@
 # Feature-to-test coverage inventory
 
+## Combined imprint and usage guidance
+
+- `compact-list.e2e.test.ts` “switches locally opened lists and creates only after confirming the editable prefill” checks the usage fragment and privacy links before any creation request, then verifies one creation and the persisted roster.
+- `language-support.e2e.test.ts` “detects browser language: ${lang}” checks exactly two localized footer labels across all 21 locales.
+- `privacy.e2e.test.ts` “keeps private list edits and offline privacy navigation free of tracking” follows the imprint link offline, reloads the seven-day provision, checks referrer and content isolation and rechecks the list on the server.
+- No changes to sharing, deletion, identity or offline replay. Remaining gaps include native translation review, physical devices, opening new tabs and manual notice delivery. The five new privacy keys were authored in English with German footer wording supplied by the operator.
+
 ## German homepage MCP jump
 
 `landing-page.e2e.test.ts` — “jumps to MCP in German and keeps the hero reachable by scrolling home” clicks the localized link, checks the fragment and visible MCP heading, then scrolls the document to the top and checks that the hero heading is visible again. Previously the landing container retained a separate scroll offset. This navigation changes no list, identity, sharing or offline state. The automated regression uses desktop Chromium. Narrow widths were checked manually in Chromium. Other browser engines and physical devices remain unverified.

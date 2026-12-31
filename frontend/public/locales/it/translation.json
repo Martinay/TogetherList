@@ -213,6 +213,11 @@
     "discardConfirm": "Scartare questa modifica? Saranno scartate anche le modifiche all’elemento creato da questa operazione. Le modifiche indipendenti successive saranno conservate."
   },
   "privacy": {
+    "imprintLink": "Note legali e indicazioni per l’uso",
+    "availability": "TogetherList è un progetto personale per hobby senza registrazione. Non garantiamo accesso ininterrotto o archiviazione permanente.",
+    "advanceNotice": "Annunciamo con almeno sette giorni di anticipo la chiusura del servizio in tutta l’app o la rimozione di un elenco nell’elenco interessato. I motivi includono inattività prolungata, uso eccessivo di risorse o manutenzione necessaria. Salva i dati prima della data annunciata.",
+    "exceptions": "Ove lecito e necessario, possiamo agire subito per obblighi di legge, abusi o rischi urgenti per la sicurezza. Chi possiede il link di gestione può eliminare subito l’elenco. I tuoi diritti di legge restano invariati.",
+    "creationNotice": "Creando un elenco accetti le condizioni d’uso. Leggi la nostra informativa sulla privacy.",
     "imprint": "Note legali",
     "controller": "Fornitore e titolare del trattamento",
     "usage": "Indicazioni per l’uso",

@@ -172,7 +172,13 @@ export function AddParticipantsStep({ creatorName, onBack, onCreate, isCreating 
             </div>
             {error && <p className="text-sm text-error -mt-4">{error}</p>}
 
-            {/* Action buttons */}
+            <div className="text-sm text-text-secondary leading-relaxed">
+                <p>{t('privacy.creationNotice')}</p>
+                <div className="flex flex-wrap gap-x-4 underline underline-offset-2">
+                    <a href="/imprint#usage" target="_blank" rel="noopener noreferrer">{t('privacy.usage')}</a>
+                    <a href="/privacy" target="_blank" rel="noopener noreferrer">{t('privacy.title')}</a>
+                </div>
+            </div>
             <div className="flex gap-4 justify-between">
                 <button
                     id="back-button"

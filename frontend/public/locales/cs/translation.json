@@ -213,6 +213,11 @@
     "discardConfirm": "Zahodit tuto změnu? Úpravy položky vytvořené touto operací budou také zahozeny. Pozdější nezávislé změny zůstanou zachovány."
   },
   "privacy": {
+    "imprintLink": "Údaje o provozovateli a pokyny k používání",
+    "availability": "TogetherList je soukromý zájmový projekt bez registrace. Nezaručujeme nepřetržitý provoz ani trvalé uložení.",
+    "advanceNotice": "Ukončení služby oznámíme v celé aplikaci a smazání seznamu na daném seznamu vždy alespoň sedm dní předem. Důvodem může být dlouhá nečinnost, nadměrné využívání zdrojů či nutná údržba. Data si uložte před oznámeným datem.",
+    "exceptions": "Pokud je to zákonné a nutné, můžeme jednat ihned kvůli právním povinnostem, zneužití či naléhavým bezpečnostním rizikům. Kdokoli s odkazem pro správu může seznam ihned smazat. Vaše zákonná práva zůstávají nedotčena.",
+    "creationNotice": "Vytvořením seznamu souhlasíte s podmínkami použití. Přečtěte si informace o ochraně soukromí.",
     "imprint": "Údaje o provozovateli",
     "controller": "Provozovatel a správce údajů",
     "usage": "Pokyny k používání",

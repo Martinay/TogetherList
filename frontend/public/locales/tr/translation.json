@@ -213,6 +213,11 @@
     "discardConfirm": "Bu değişiklik silinsin mi? Bu işlemle oluşturulan öğenin düzenlemeleri de silinir. Sonraki bağımsız değişiklikler korunur."
   },
   "privacy": {
+    "imprintLink": "Yasal bilgiler ve kullanım önerileri",
+    "availability": "TogetherList kayıt gerektirmeyen kişisel bir hobi projesidir. Kesintisiz erişim veya kalıcı depolama garantisi vermiyoruz.",
+    "advanceNotice": "Hizmetin kapanacağını uygulama genelinde, bir listenin silineceğini ise ilgili listede en az yedi gün önceden duyururuz. Uzun süre kullanılmama, aşırı kaynak tüketimi veya gerekli bakım buna neden olabilir. Verilerinizi duyurulan tarihten önce kaydedin.",
+    "exceptions": "Yasaların izin verdiği ve gerekli olduğu durumlarda yasal yükümlülükler, kötüye kullanım veya acil güvenlik riskleri nedeniyle hemen harekete geçebiliriz. Yönetim bağlantısına sahip herkes listeyi hemen silebilir. Yasal haklarınız saklıdır.",
+    "creationNotice": "Liste oluşturarak kullanım koşullarını kabul edersiniz. Lütfen gizlilik bildirimimizi okuyun.",
     "imprint": "Yasal bilgiler",
     "controller": "Hizmet sağlayıcı ve veri sorumlusu",
     "usage": "Kullanım önerileri",

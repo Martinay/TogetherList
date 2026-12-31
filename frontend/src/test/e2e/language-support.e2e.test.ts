@@ -115,7 +115,7 @@ describe('Browser Language Detection (all supported languages)', () => {
                     offline: { status: { synced: string } }
                     language: { select: string }
                     landing: { pageTitle: string; subtitle: string; mcp: { title: string }; faq: { q7: string } }
-                    privacy: { title: string; statement: string; imprint: string }
+                    privacy: { title: string; statement: string; imprint: string; imprintLink: string }
                 }
                 expect(await browser.getTitle()).toBe(translation.landing.pageTitle)
                 expect(await browser.$('[data-testid="sync-status"]').getAttribute('title')).toBe(translation.offline.status.synced)
@@ -126,7 +126,7 @@ describe('Browser Language Detection (all supported languages)', () => {
                 await browser.waitUntil(async () => (await browser.$('#faq details:nth-child(7) summary').getText()) === translation.landing.faq.q7,
                     { timeoutMsg: `The ${lang} MCP FAQ question did not become visible` })
                 const footer = await browser.$(".privacy-footer")
-                expect(await footer.$$('a').map(link => link.getText())).toEqual([translation.privacy.title, translation.privacy.imprint])
+                expect(await footer.$$('a').map(link => link.getText())).toEqual([translation.privacy.title, translation.privacy.imprintLink])
                 expect(await browser.$(".privacy-banner").isExisting()).toBe(false)
                 await footer.$('a[href="/privacy"]').click()
                 await browser.$('h1').waitForDisplayed()
