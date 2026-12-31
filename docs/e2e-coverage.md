@@ -1,5 +1,11 @@
 # Feature-to-test coverage inventory
 
+## Safari list creation and management
+
+`webkit.e2e.test.ts` — “creates a solo list in WebKit and verifies ownership after reload and private link transfer” uses mobile WebKit over loopback HTTPS, the Go server and temporary JSONL storage. It checks creation and roster, origin-only referrers, Secure cookie ownership after reload, private link exchange in an isolated session, fragment removal and recipient ownership. The original null Origin caused HTTP 403. The page retains no-referrer for external navigation.
+
+Run `./node_modules/.bin/playwright-core install --with-deps webkit` after the locked install in frontend. OpenSSL generates a disposable certificate in memory. Only the test contexts accept it. Chromium’s “transfers management privately and deletes for everyone after an offline failure” covers clipboard, sharing, offline failure and deletion. Physical Safari, WebKit clipboard and WebKit offline deletion remain unverified.
+
 ## Combined imprint and usage guidance
 
 - `compact-list.e2e.test.ts` “switches locally opened lists and creates only after confirming the editable prefill” checks the usage fragment and privacy links before any creation request, then verifies one creation and the persisted roster.

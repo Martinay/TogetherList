@@ -12,6 +12,7 @@
         if (!/^\/list\/[a-f0-9-]{36}$/.test(location.pathname) || !/^[a-f0-9]{64}$/.test(token)) return
         window.managementReady = fetch('/api/v1' + location.pathname + '/management/exchange', {
             method: 'POST', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(10000),
+            mode: 'same-origin', referrerPolicy: 'strict-origin',
             headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token })
         }).then(() => {}, () => {})
         window.dispatchEvent(new Event('management-change'))

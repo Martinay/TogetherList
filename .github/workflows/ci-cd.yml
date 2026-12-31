@@ -148,6 +148,9 @@ jobs:
       - name: Install locked frontend dependencies
         working-directory: frontend
         run: bun install --frozen-lockfile
+      - name: Install locked Playwright WebKit and system dependencies
+        working-directory: frontend
+        run: ./node_modules/.bin/playwright-core install --with-deps webkit
       - name: Test coverage guardrails
         run: python3 scripts/test_e2e_policy.py
       - name: Check coverage policy
