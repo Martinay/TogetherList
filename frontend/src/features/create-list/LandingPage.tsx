@@ -52,7 +52,7 @@ function LandingPage() {
     const faqKeys = ['1', '2', '3', '4', '5', '6', '7', '8'] as const
 
     return (
-        <main className="flex-1 flex flex-col items-center relative overflow-hidden">
+        <main className="flex-1 flex flex-col items-center relative overflow-clip">
             <title>{landingTitle}</title>
             <meta name="description" content={landingDescription} />
             <link rel="canonical" href={landingUrl} />

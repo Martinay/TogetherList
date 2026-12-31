@@ -199,3 +199,19 @@ it('renders Arabic MCP and FAQ without overflow in a narrow RTL viewport', async
         expect(await section.getText()).not.toContain('landing.mcp.')
     } finally { await closeBrowser(browser) }
 })
+
+it('jumps to MCP in German and keeps the hero reachable by scrolling home', async () => {
+    const browser = await createBrowser()
+    try {
+        await browser.url(BASE_URL)
+        await browser.execute(() => localStorage.setItem('i18nextLng', 'de'))
+        await browser.refresh()
+        const jump = browser.$('html[lang="de"] a[href="#mcp"]')
+        await jump.waitForDisplayed()
+        await jump.click()
+        await browser.waitUntil(async () => (await browser.getUrl()).endsWith('#mcp'))
+        expect(await browser.$('#mcp-title').isDisplayed({ withinViewport: true })).toBe(true)
+        await browser.execute(() => window.scrollTo(0, 0))
+        expect(await browser.$('#hero h1').isDisplayed({ withinViewport: true })).toBe(true)
+    } finally { await closeBrowser(browser) }
+})

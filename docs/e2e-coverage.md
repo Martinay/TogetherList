@@ -1,5 +1,9 @@
 # Feature-to-test coverage inventory
 
+## German homepage MCP jump
+
+`landing-page.e2e.test.ts` — “jumps to MCP in German and keeps the hero reachable by scrolling home” clicks the localized link, checks the fragment and visible MCP heading, then scrolls the document to the top and checks that the hero heading is visible again. Previously the landing container retained a separate scroll offset. This navigation changes no list, identity, sharing or offline state. The automated regression uses desktop Chromium. Narrow widths were checked manually in Chromium. Other browser engines and physical devices remain unverified.
+
 ## Manual list deletion
 
 - `rename-list.e2e.test.ts` — “transfers management privately and deletes for everyone after an offline failure”: real browser sessions, Go API and JSONL; covers the private management link, public sharing, cancellation, offline failure and confirmed deletion visible to collaborators.
