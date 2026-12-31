@@ -213,6 +213,12 @@
     "discardConfirm": "Ta bort ändringen? Redigeringar av posten som skapades av denna åtgärd tas också bort. Senare oberoende ändringar behålls."
   },
   "privacy": {
+    "imprint": "Juridisk information",
+    "controller": "Leverantör och personuppgiftsansvarig",
+    "usage": "Användningsråd",
+    "rules": "TogetherList är gratis. Använd smeknamn och spara en separat kopia av viktig information. Publicera inte olagligt innehåll.",
+    "report": "Anmäl det till adressen ovan utan att skicka med hanteringslänken.",
+    "storage": "Lagring och åtkomst",
     "title": "Integritet",
     "home": "Hem",
     "microsoft": "Microsofts sekretesspolicy",

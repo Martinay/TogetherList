@@ -15,6 +15,8 @@ RUN bun install --frozen-lockfile
 COPY frontend/ ./
 
 # Build production bundle
+ARG VITE_IMPRINT_EMAIL
+ARG VITE_IMPRINT_ADDRESS
 RUN bun run build
 
 # ==============================================================================

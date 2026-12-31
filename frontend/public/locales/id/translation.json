@@ -213,6 +213,12 @@
     "discardConfirm": "Buang perubahan ini? Edit pada item yang dibuat oleh operasi ini juga akan dibuang. Perubahan mandiri berikutnya tetap disimpan."
   },
   "privacy": {
+    "imprint": "Informasi hukum",
+    "controller": "Penyedia dan pengendali data",
+    "usage": "Panduan penggunaan",
+    "rules": "TogetherList gratis. Gunakan nama panggilan dan simpan salinan informasi penting secara terpisah. Jangan unggah konten ilegal.",
+    "report": "Laporkan ke alamat di atas tanpa menyertakan tautan pengelolaan.",
+    "storage": "Penyimpanan dan akses",
     "title": "Privasi",
     "home": "Beranda",
     "microsoft": "Pernyataan Privasi Microsoft",

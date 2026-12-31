@@ -119,3 +119,16 @@ go build ./...
 ## End-to-end testing
 
 Run `bun run test:e2e:run` from `frontend/` to build and test the real production frontend, Go backend and isolated JSONL storage. See the [feature coverage inventory](docs/e2e-coverage.md) for browser installation, exact commands, failure artifacts and coverage limits. PR and main CI run the suite twice. New user-facing behavior must include real E2E scenarios and update the inventory; see [contributor rules](CONTRIBUTING.md).
+
+## Public contact details at build time
+
+The imprint (`/imprint`) and privacy notice (`/privacy`) share two public Vite values. For local builds place them in ignored `frontend/.env.local` and restart Vite or rebuild.
+
+```dotenv
+VITE_IMPRINT_EMAIL=info@example.org
+VITE_IMPRINT_ADDRESS="Vorname Nachname|Straße Hausnummer|PLZ Ort|Deutschland"
+```
+
+Omit the address for an email-only preview. Neither field has a default. Missing or blank values are omitted. Use a single line with pipes between address lines. GitHub Actions reads repository **Variables → Actions** with the same names. For a manual Docker build, export both values and use `docker build --build-arg VITE_IMPRINT_EMAIL --build-arg VITE_IMPRINT_ADDRESS .`.
+
+These values are public in the bundle and can persist in older images and offline caches. Never put secrets here. Changing Container Apps runtime settings alone has no effect. Rebuild and deploy. Before public launch verify the mailbox, provider name and service address, legal bases, actual hosting region, transfer safeguards and log/backup retention. The detailed policy is German or English, with English used for other locales.

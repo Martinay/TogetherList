@@ -248,6 +248,9 @@ jobs:
         with:
           context: .
           push: true
+          build-args: |
+            VITE_IMPRINT_EMAIL=${{ vars.VITE_IMPRINT_EMAIL }}
+            VITE_IMPRINT_ADDRESS=${{ vars.VITE_IMPRINT_ADDRESS }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 

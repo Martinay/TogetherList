@@ -115,7 +115,7 @@ describe('Browser Language Detection (all supported languages)', () => {
                     offline: { status: { synced: string } }
                     language: { select: string }
                     landing: { pageTitle: string; subtitle: string; mcp: { title: string }; faq: { q7: string } }
-                    privacy: { title: string; statement: string }
+                    privacy: { title: string; statement: string; imprint: string }
                 }
                 expect(await browser.getTitle()).toBe(translation.landing.pageTitle)
                 expect(await browser.$('[data-testid="sync-status"]').getAttribute('title')).toBe(translation.offline.status.synced)
@@ -126,12 +126,13 @@ describe('Browser Language Detection (all supported languages)', () => {
                 await browser.waitUntil(async () => (await browser.$('#faq details:nth-child(7) summary').getText()) === translation.landing.faq.q7,
                     { timeoutMsg: `The ${lang} MCP FAQ question did not become visible` })
                 const footer = await browser.$(".privacy-footer")
-                expect(await footer.getText()).toBe(translation.privacy.title)
+                expect(await footer.$$('a').map(link => link.getText())).toEqual([translation.privacy.title, translation.privacy.imprint])
                 expect(await browser.$(".privacy-banner").isExisting()).toBe(false)
                 await footer.$('a[href="/privacy"]').click()
                 await browser.$('h1').waitForDisplayed()
                 expect(await browser.$('h1').getText()).toBe(translation.privacy.title)
                 expect(await browser.$('main').getText()).toContain(translation.privacy.statement)
+                expect(await browser.$('main div[lang]').getAttribute('lang')).toBe(lang === 'de' ? 'de' : 'en')
             } finally {
                 await closeBrowser(browser)
             }

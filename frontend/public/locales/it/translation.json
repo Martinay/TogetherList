@@ -213,6 +213,12 @@
     "discardConfirm": "Scartare questa modifica? Saranno scartate anche le modifiche all’elemento creato da questa operazione. Le modifiche indipendenti successive saranno conservate."
   },
   "privacy": {
+    "imprint": "Note legali",
+    "controller": "Fornitore e titolare del trattamento",
+    "usage": "Indicazioni per l’uso",
+    "rules": "TogetherList è gratuito. Usa soprannomi e conserva una copia separata delle informazioni importanti. Non pubblicare contenuti illegali.",
+    "report": "Segnalali all’indirizzo indicato sopra senza inviare il link di gestione.",
+    "storage": "Archiviazione e accesso",
     "title": "Informativa sulla privacy",
     "home": "Pagina iniziale",
     "microsoft": "Informativa sulla privacy Microsoft",

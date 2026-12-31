@@ -1,5 +1,13 @@
 # Feature-to-test coverage inventory
 
+## Public notices (2026-12-31)
+
+- `privacy.e2e.test.ts` “opens the imprint from creation and reloads usage and controller details offline” navigates from `/list/new` to `/imprint`, checks referrer suppression, offline reload and matching contact on `/privacy`, rights and list access. “keeps private list edits and offline privacy navigation free of tracking” checks both links from a real JSONL-backed list. Notices do not change sharing, identity or persistence.
+- `language-support.e2e.test.ts` “detects browser language: <language>” checks both footer labels, localized summaries and the policy language. German authored privacy.imprint, controller, usage, rules and storage. Full legal copy is maintained in policy.de.json and policy.en.json. Other locales use the English detail sections. Draft translations require human review.
+- `privacy-controls.test.tsx` covers blank and populated build configuration and escaped plain text. Remaining gaps include real mailbox delivery, deployed Docker variables, cache upgrades and legal review of operational claims.
+
+The offline imprint scenario in `privacy.e2e.test.ts` checks the exact address blocks and mail links against the production build inputs on both routes, including zero blocks and zero links on an unconfigured build. Unit tests cover unset, empty and whitespace-only email, postal-only and email-only configuration. The German-authored privacy.report text is now separate from privacy.rules so builds without email do not refer to a missing mailbox.
+
 ## Manual list deletion
 
 - `rename-list.e2e.test.ts` — “transfers management privately and deletes for everyone after an offline failure”: real browser sessions, Go API and JSONL; covers the private management link, public sharing, cancellation, offline failure and confirmed deletion visible to collaborators.

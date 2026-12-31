@@ -213,6 +213,12 @@
     "discardConfirm": "Elveti ezt a módosítást? Az ezzel létrehozott elem szerkesztései is elvesznek. A későbbi független módosítások megmaradnak."
   },
   "privacy": {
+    "imprint": "Impresszum",
+    "controller": "Szolgáltató és adatkezelő",
+    "usage": "Használati tudnivalók",
+    "rules": "A TogetherList ingyenes. Használj beceneveket, és a fontos információkról külön is készíts másolatot. Ne tegyél közzé jogellenes tartalmat.",
+    "report": "Ilyet a fenti címen jelezhetsz a kezelési hivatkozás elküldése nélkül.",
+    "storage": "Tárolás és hozzáférés",
     "title": "Adatvédelem",
     "home": "Kezdőlap",
     "microsoft": "Microsoft adatvédelmi nyilatkozata",

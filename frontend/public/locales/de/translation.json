@@ -213,6 +213,12 @@
     "discardConfirm": "Diese Änderung verwerfen? Änderungen an einem damit erstellten Eintrag werden ebenfalls verworfen. Spätere unabhängige Änderungen bleiben erhalten."
   },
   "privacy": {
+    "imprint": "Impressum",
+    "controller": "Anbieter und Datenschutzverantwortlicher",
+    "usage": "Nutzungshinweise",
+    "rules": "TogetherList ist kostenlos. Verwende Spitznamen und sichere wichtige Informationen separat. Stelle keine rechtswidrigen Inhalte ein.",
+    "report": "Melde solche Inhalte an die oben genannte Adresse, ohne den Verwaltungslink mitzuschicken.",
+    "storage": "Speicherung und Zugriff",
     "title": "Datenschutz",
     "home": "Startseite",
     "microsoft": "Microsoft-Datenschutzerklärung",

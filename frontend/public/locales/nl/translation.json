@@ -213,6 +213,12 @@
     "discardConfirm": "Deze wijziging verwijderen? Bewerkingen van het hiermee gemaakte item worden ook verwijderd. Latere onafhankelijke wijzigingen blijven bewaard."
   },
   "privacy": {
+    "imprint": "Juridische informatie",
+    "controller": "Aanbieder en verwerkingsverantwoordelijke",
+    "usage": "Gebruiksregels",
+    "rules": "TogetherList is gratis. Gebruik bijnamen en bewaar belangrijke informatie ook apart. Plaats geen illegale inhoud.",
+    "report": "Meld deze via het bovenstaande adres zonder de beheerlink mee te sturen.",
+    "storage": "Opslag en toegang",
     "title": "Privacy",
     "home": "Startpagina",
     "microsoft": "Privacyverklaring van Microsoft",

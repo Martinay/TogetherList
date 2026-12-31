@@ -1,3 +1,4 @@
+import { loadEnv } from 'vite'
 import { beforeEach, afterEach, expect, it } from 'vitest'
 import type { Browser } from 'webdriverio'
 import { createBrowser, closeBrowser, BASE_URL, cdp } from './browser-helper'
@@ -8,6 +9,7 @@ afterEach(async () => { if (browser) await closeBrowser(browser) })
 const key = 'togetherlist:clarity-consent:v1'
 async function noAnalytics() {
     await browser.$('footer a[href="/privacy"]').waitForDisplayed()
+    await browser.$('footer a[href="/imprint"]').waitForDisplayed()
     expect(await browser.$('[role="dialog"], .privacy-footer button, [data-clarity-mask]').isExisting()).toBe(false)
     expect(await browser.$('meta[name="referrer"]').getAttribute('content')).toBe('no-referrer')
     expect(await browser.execute(() => ({
@@ -52,5 +54,36 @@ it('keeps private list edits and offline privacy navigation free of tracking', a
     await browser.refresh()
     await browser.$('h1=Privacy').waitForDisplayed()
     expect(await browser.$('main').getText()).toContain('Application Insights')
+    await noAnalytics()
+})
+
+it('opens the imprint from creation and reloads usage and controller details offline', async () => {
+    await browser.url(BASE_URL + '/list/new')
+    await noAnalytics()
+    await browser.$('footer a[href="/imprint"]').click()
+    await browser.$('h1=Legal notice').waitForDisplayed()
+    expect(await browser.execute(() => document.referrer)).toBe('')
+    expect(await browser.$('main').getText()).toContain('sensitive')
+    await browser.waitUntil(async () => browser.execute(() => !!navigator.serviceWorker.controller))
+    await cdp(browser, 'Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 })
+    await browser.refresh()
+    await browser.$('h1=Legal notice').waitForDisplayed()
+    const env = loadEnv('production', process.cwd())
+    const email = env.VITE_IMPRINT_EMAIL?.trim()
+    const lines = env.VITE_IMPRINT_ADDRESS?.split(/[|\n]/).map(line => line.trim()).filter(Boolean) ?? []
+    const expected = {
+        addresses: lines.length || email ? [[...lines, email].filter(Boolean).join('\n')] : [],
+        links: email ? [`mailto:${email}`] : [],
+    }
+    const contact = () => browser.execute(() => ({
+        addresses: Array.from(document.querySelectorAll('address'), node => node.innerText),
+        links: Array.from(document.querySelectorAll('a[href^="mailto:"]'), node => node.getAttribute('href')),
+    }))
+    expect(await contact()).toEqual(expected)
+    await browser.$('footer a[href="/privacy"]').click()
+    await browser.$('h1=Privacy').waitForDisplayed()
+    expect(await contact()).toEqual(expected)
+    const policy = await browser.$('main').getText()
+    for (const term of ['Azure', 'MCP', 'GDPR', 'erasure', 'management link']) expect(policy).toContain(term)
     await noAnalytics()
 })

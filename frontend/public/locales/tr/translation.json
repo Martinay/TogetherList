@@ -213,6 +213,12 @@
     "discardConfirm": "Bu değişiklik silinsin mi? Bu işlemle oluşturulan öğenin düzenlemeleri de silinir. Sonraki bağımsız değişiklikler korunur."
   },
   "privacy": {
+    "imprint": "Yasal bilgiler",
+    "controller": "Hizmet sağlayıcı ve veri sorumlusu",
+    "usage": "Kullanım önerileri",
+    "rules": "TogetherList ücretsizdir. Takma ad kullanın ve önemli bilgilerin ayrı bir kopyasını saklayın. Yasa dışı içerik paylaşmayın.",
+    "report": "Böyle bir içeriği yönetim bağlantısını göndermeden yukarıdaki adrese bildirin.",
+    "storage": "Depolama ve erişim",
     "title": "Gizlilik",
     "home": "Ana sayfa",
     "microsoft": "Microsoft Gizlilik Bildirimi",
