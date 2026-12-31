@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SyncContext, useSyncStatus } from './features/offline/sync-context'
+import './features/offline/sync-status.css'
 import LandingPage from './features/create-list/LandingPage'
 import CreateListPage from './features/create-list/CreateListPage'
 
