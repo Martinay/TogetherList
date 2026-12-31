@@ -10,6 +10,12 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || ''
  */
 export const API_V1 = `${API_BASE_URL}/api/v1`
 
+// WebKit sends Origin: null under the page's no-referrer policy. Limit Referer
+// to the origin and prevent these requests from leaving it, even via redirects.
+export const protectedRequest = {
+    mode: 'same-origin', redirect: 'error', cache: 'no-store', referrerPolicy: 'strict-origin',
+} as const
+
 /**
  * Generic fetch wrapper with error handling
  */
@@ -45,7 +51,7 @@ export async function apiGet<T>(endpoint: string): Promise<T> {
  */
 export async function apiPost<T>(endpoint: string, body: unknown, idempotencyKey?: string): Promise<T> {
     return apiFetch<T>(endpoint, {
-        ...(endpoint === '/list/create' ? { redirect: 'error', mode: 'same-origin', cache: 'no-store' } as const : {}),
+        ...(endpoint === '/list/create' ? protectedRequest : {}),
         headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {},
         method: 'POST',
         body: JSON.stringify(body),
