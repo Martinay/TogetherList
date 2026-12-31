@@ -1,4 +1,3 @@
-import OfflineStatus from '../offline/OfflineStatus'
 import { useEffect } from 'react'
 import { landingUrl, socialImage, landingSchema } from './landing-metadata'
 import StoredLists from '../offline/StoredLists'
@@ -67,7 +66,6 @@ function LandingPage() {
             <meta name="twitter:image" content={socialImage} />
             <script type="application/ld+json">{JSON.stringify(landingSchema(landingDescription, faqKeys.map(key => ({ question: t(`landing.faq.q${key}`), answer: t(`landing.faq.a${key}`) })))).replaceAll('<', '\\u003c')}</script>
             <header className="sync-header">
-                <OfflineStatus />
                 <LanguageSwitcher />
             </header>
 

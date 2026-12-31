@@ -3,6 +3,64 @@ import { cdp, closeBrowser, createBrowser, BASE_URL } from './browser-helper'
 import { join, seed, state } from './fixtures'
 import { LANGUAGES } from '../../i18n/languages'
 
+it('hides sync during a direct client-side list switch and after an uncached failure', async () => {
+    const browser = await createBrowser()
+    try {
+        const sync = '[data-testid="sync-status"]'
+        await join(browser, await seed())
+        await browser.$(sync).waitForDisplayed()
+        await cdp(browser, 'Network.emulateNetworkConditions', {
+            offline: false, latency: 1500, downloadThroughput: -1, uploadThroughput: -1,
+        })
+        await browser.execute((id: string) => {
+            history.pushState(null, '', '/list/' + id)
+            window.dispatchEvent(new PopStateEvent('popstate'))
+        }, crypto.randomUUID())
+        await browser.$('main p[role="status"]').waitForDisplayed()
+        expect(await browser.$(sync).isExisting()).toBe(false)
+        await browser.$('main [role="alert"]').waitForDisplayed()
+        expect(await browser.$(sync).isExisting()).toBe(false)
+        await browser.back()
+        await browser.$('[data-testid="list-title"]').waitForDisplayed()
+        await browser.$(sync).waitForDisplayed()
+    } finally {
+        await closeBrowser(browser)
+    }
+})
+
+it('shows sync only on an open list and keeps the global language control when leaving', async () => {
+    const browser = await createBrowser()
+    try {
+        const id = await seed()
+        const sync = '[data-testid="sync-status"]'
+        await join(browser, id)
+        await browser.$(sync).waitForDisplayed()
+        await browser.url(BASE_URL)
+        const link = `a[href="/list/${id}"]`
+        await browser.$(link).waitForClickable()
+        expect(await browser.$(sync).isExisting()).toBe(false)
+        await browser.$(link).click()
+        await browser.$('[data-testid="list-title"]').waitForDisplayed()
+        await browser.$(sync).waitForDisplayed()
+        await browser.back()
+        await browser.$('.language-switcher-trigger').waitForDisplayed()
+        expect(await browser.$(sync).isExisting()).toBe(false)
+        for (const path of ['/privacy', '/imprint']) {
+            await browser.url(BASE_URL + path)
+            await browser.$('.language-switcher-trigger').waitForDisplayed()
+            expect(await browser.$(sync).isExisting()).toBe(false)
+        }
+        await browser.url(BASE_URL + '/list/new')
+        await browser.$('input[placeholder="e.g., Weekend Trip"]').waitForDisplayed()
+        expect(await browser.$(sync).isExisting()).toBe(false)
+        await browser.url(BASE_URL + '/list/' + crypto.randomUUID())
+        await browser.$('[role="alert"]').waitForDisplayed()
+        expect(await browser.$(sync).isExisting()).toBe(false)
+    } finally {
+        await closeBrowser(browser)
+    }
+})
+
 describe('Language Support Core Features', () => {
 
     it('falls back to English when an unsupported browser language is used', async () => {
@@ -118,7 +176,7 @@ describe('Browser Language Detection (all supported languages)', () => {
                     privacy: { title: string; statement: string; imprint: string; imprintLink: string }
                 }
                 expect(await browser.getTitle()).toBe(translation.landing.pageTitle)
-                expect(await browser.$('[data-testid="sync-status"]').getAttribute('title')).toBe(translation.offline.status.synced)
+                expect(await browser.$('[data-testid="sync-status"]').isExisting()).toBe(false)
                 expect(await select.getAttribute('aria-label')).toBe(translation.language.select)
                 await browser.waitUntil(async () => (await browser.$('#hero h1 + p').getText()) === translation.landing.subtitle,
                     { timeoutMsg: `The ${lang} landing subtitle did not become visible` })
@@ -133,6 +191,8 @@ describe('Browser Language Detection (all supported languages)', () => {
                 expect(await browser.$('h1').getText()).toBe(translation.privacy.title)
                 expect(await browser.$('main').getText()).toContain(translation.privacy.statement)
                 expect(await browser.$('main div[lang]').getAttribute('lang')).toBe(lang === 'de' ? 'de' : 'en')
+                await join(browser, await seed())
+                expect(await browser.$('[data-testid="sync-status"]').getAttribute('title')).toBe(translation.offline.status.synced)
             } finally {
                 await closeBrowser(browser)
             }

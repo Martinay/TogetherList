@@ -5,7 +5,7 @@ type: Functional
 priority: P1
 source: User offline-mode implementation request
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-31
 links:
   adr: ["../adr/0026_durable-offline-sync.md"]
   requirements: []
@@ -28,6 +28,7 @@ Make interruptions recoverable while keeping saved changes reviewable and preser
 
 ## Acceptance Criteria
 
+- The sync button appears only while a list is open, including a cached list offline. Background replay continues across pages.
 - A fixed-size header button reports synced, syncing, offline, failed, unavailable or unsupported status without shifting list controls, changing focus, scrolling or opening automatically.
 - Activating the button opens anchored details with pending counts and applicable recovery controls. Long localized labels fit alongside existing controls and remain available in full in the panel.
 - Stable keys survive retries and duplicate item/list creation requests create one event.

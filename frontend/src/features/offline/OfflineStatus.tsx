@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { FiAlertCircle, FiCheck, FiRefreshCw, FiWifiOff, FiX } from 'react-icons/fi'
 import { discardFailed, supportsOfflineEdits, retryFailed } from './store'
 import { SyncContext } from './sync-context'
-import './sync-status.css'
 
 function rejectionReason(detail?: string) {
     switch (detail?.trim()) {

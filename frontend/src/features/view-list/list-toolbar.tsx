@@ -82,7 +82,7 @@ export default function ListToolbar({ id, name, selectedName, clearName, theme, 
                 <FiMenu aria-hidden="true" />
             </button>
             <span className="list-wordmark">TogetherList</span>
-            <OfflineStatus />
+            {name !== undefined && <OfflineStatus />}
             <button type="button" className="list-icon list-profile" aria-haspopup="dialog" data-testid="profile-trigger"
                 aria-label={selectedName ? t('compact.profileWithName', { name: selectedName }) : t('compact.profile')}
                 onClick={() => setPanel('profile')}>
