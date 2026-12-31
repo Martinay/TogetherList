@@ -38,3 +38,13 @@ it.each([undefined, '', '  '])('omits empty contact details for email %s', email
     expect(document.querySelector('address')).toBeNull()
     expect(screen.queryByText('Provider and data controller')).toBeNull()
 })
+
+it('keeps the usage terms in the legal notice with a single footer link', () => {
+    render(<><PrivacyControls /><ImprintPage /></>)
+    const link = screen.getByRole('link', { name: 'Legal notice & usage guidelines' })
+    expect(link).toHaveAttribute('href', '/imprint')
+    expect(link).toHaveAttribute('referrerpolicy', 'no-referrer')
+    expect(document.querySelectorAll('footer a')).toHaveLength(2)
+    expect(document.querySelector('#usage')).toHaveTextContent('at least seven days')
+    expect(document.querySelector('#usage')).toHaveTextContent('statutory rights')
+})

@@ -213,6 +213,11 @@
     "discardConfirm": "Elveti ezt a módosítást? Az ezzel létrehozott elem szerkesztései is elvesznek. A későbbi független módosítások megmaradnak."
   },
   "privacy": {
+    "imprintLink": "Impresszum és használati tudnivalók",
+    "availability": "A TogetherList regisztráció nélküli magánjellegű hobbiprojekt. Nem garantáljuk a folyamatos elérést vagy a tartós tárolást.",
+    "advanceNotice": "A szolgáltatás megszüntetését az egész alkalmazásban, egy lista törlését az érintett listán legalább hét nappal előre jelezzük. Ok lehet a tartós inaktivitás, a túlzott erőforrás-használat vagy a szükséges karbantartás. Mentsd az adataidat a jelzett dátum előtt.",
+    "exceptions": "Ha jogszerű és szükséges, azonnal felléphetünk jogi kötelezettség, visszaélés vagy sürgős biztonsági kockázat miatt. A kezelési link birtokában bárki azonnal törölheti a listát. Törvényes jogaid változatlanok.",
+    "creationNotice": "A lista létrehozásával elfogadod a felhasználási feltételeket. Olvasd el adatvédelmi tájékoztatónkat.",
     "imprint": "Impresszum",
     "controller": "Szolgáltató és adatkezelő",
     "usage": "Használati tudnivalók",

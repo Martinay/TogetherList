@@ -213,6 +213,11 @@
     "discardConfirm": "Odrzucić zmianę? Edycje elementu utworzonego przez tę operację też zostaną odrzucone. Późniejsze niezależne zmiany zostaną zachowane."
   },
   "privacy": {
+    "imprintLink": "Informacje prawne i zasady korzystania",
+    "availability": "TogetherList to prywatny projekt hobbystyczny bez rejestracji. Nie gwarantujemy ciągłej dostępności ani stałego przechowywania.",
+    "advanceNotice": "Co najmniej siedem dni wcześniej ogłosimy zakończenie działania usługi w całej aplikacji lub usunięcie listy na danej liście. Powodem może być długa nieaktywność, nadmierne zużycie zasobów lub konieczna konserwacja. Zapisz dane przed podanym terminem.",
+    "exceptions": "Jeśli jest to zgodne z prawem i konieczne, możemy działać natychmiast ze względu na obowiązki prawne, nadużycia lub pilne zagrożenia bezpieczeństwa. Każdy z linkiem do zarządzania może natychmiast usunąć listę. Twoje ustawowe prawa pozostają bez zmian.",
+    "creationNotice": "Tworząc listę, akceptujesz warunki korzystania. Przeczytaj naszą informację o prywatności.",
     "imprint": "Informacje prawne",
     "controller": "Usługodawca i administrator danych",
     "usage": "Zasady korzystania",

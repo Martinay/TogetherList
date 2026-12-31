@@ -213,6 +213,11 @@
     "discardConfirm": "Diese Änderung verwerfen? Änderungen an einem damit erstellten Eintrag werden ebenfalls verworfen. Spätere unabhängige Änderungen bleiben erhalten."
   },
   "privacy": {
+    "imprintLink": "Impressum & Nutzungshinweise",
+    "availability": "TogetherList ist ein privates Hobbyprojekt ohne Registrierung. Wir können keine ununterbrochene Verfügbarkeit oder dauerhafte Speicherung garantieren.",
+    "advanceNotice": "Eine geplante Einstellung des Dienstes kündigen wir mindestens sieben Tage im Voraus in der gesamten App an. Für die Löschung einzelner Listen gilt dieselbe Frist. Den Hinweis findest du auf der betroffenen Liste. Gründe sind etwa längere Inaktivität, übermäßiger Ressourcenverbrauch oder notwendige Wartung. Sichere deine Daten vor dem angekündigten Termin.",
+    "exceptions": "Soweit rechtlich zulässig und erforderlich, können wir bei gesetzlichen Pflichten, Missbrauch oder akuten Sicherheitsrisiken sofort handeln. Wer den Verwaltungslink hat, kann die Liste jederzeit sofort löschen. Deine gesetzlichen Rechte bleiben unberührt.",
+    "creationNotice": "Wenn du eine Liste erstellst, stimmst du den Nutzungshinweisen zu. Bitte lies unsere Datenschutzhinweise.",
     "imprint": "Impressum",
     "controller": "Anbieter und Datenschutzverantwortlicher",
     "usage": "Nutzungshinweise",

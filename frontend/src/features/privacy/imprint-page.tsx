@@ -4,9 +4,14 @@ import Notice from './notice'
 export default function ImprintPage() {
     const { t } = useTranslation()
     return <Notice title={t('privacy.imprint')}>
-        <h2>{t('privacy.usage')}</h2>
-        <p>{t('privacy.rules')}</p>
-        <p>{t('landing.mcp.privacy')}</p>
-        {import.meta.env.VITE_IMPRINT_EMAIL?.trim() && <p>{t('privacy.report')}</p>}
+        <section id="usage" aria-labelledby="usage-heading">
+            <h2 id="usage-heading">{t('privacy.usage')}</h2>
+            <p>{t('privacy.rules')}</p>
+            {import.meta.env.VITE_IMPRINT_EMAIL?.trim() && <p>{t('privacy.report')}</p>}
+            <p>{t('landing.mcp.privacy')}</p>
+            <p>{t('privacy.availability')}</p>
+            <p>{t('privacy.advanceNotice')}</p>
+            <p>{t('privacy.exceptions')}</p>
+        </section>
     </Notice>
 }

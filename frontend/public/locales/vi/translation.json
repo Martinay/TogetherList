@@ -213,6 +213,11 @@
     "discardConfirm": "Bỏ thay đổi này? Các chỉnh sửa mục được tạo bởi thao tác này cũng sẽ bị bỏ. Các thay đổi độc lập sau đó sẽ được giữ lại."
   },
   "privacy": {
+    "imprintLink": "Thông tin pháp lý và hướng dẫn sử dụng",
+    "availability": "TogetherList là dự án sở thích cá nhân không cần đăng ký. Chúng tôi không đảm bảo truy cập liên tục hoặc lưu trữ vĩnh viễn.",
+    "advanceNotice": "Chúng tôi thông báo trước ít nhất bảy ngày trên toàn ứng dụng khi đóng dịch vụ hoặc ngay trên danh sách liên quan khi xóa danh sách đó. Lý do có thể là lâu không hoạt động, dùng quá nhiều tài nguyên hoặc cần bảo trì. Hãy lưu dữ liệu trước ngày đã thông báo.",
+    "exceptions": "Khi hợp pháp và cần thiết, chúng tôi có thể hành động ngay để thực hiện nghĩa vụ pháp lý, ngăn lạm dụng hoặc xử lý rủi ro bảo mật khẩn cấp. Bất kỳ ai có liên kết quản lý đều có thể xóa danh sách ngay. Các quyền theo luật của bạn vẫn được bảo đảm.",
+    "creationNotice": "Khi tạo danh sách, bạn đồng ý với điều khoản sử dụng. Vui lòng đọc thông báo về quyền riêng tư.",
     "imprint": "Thông tin pháp lý",
     "controller": "Nhà cung cấp và bên kiểm soát dữ liệu",
     "usage": "Hướng dẫn sử dụng",

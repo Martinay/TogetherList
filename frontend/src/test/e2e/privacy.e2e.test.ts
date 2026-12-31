@@ -55,6 +55,14 @@ it('keeps private list edits and offline privacy navigation free of tracking', a
     await browser.$('h1=Privacy').waitForDisplayed()
     expect(await browser.$('main').getText()).toContain('Application Insights')
     await noAnalytics()
+    await browser.$('footer a[href="/imprint"]').click()
+    await browser.$('h1=Legal notice').waitForDisplayed()
+    await browser.refresh()
+    await browser.$('h1=Legal notice').waitForDisplayed()
+    expect(await browser.$('#usage').getText()).toContain('at least seven days')
+    expect(await browser.execute(() => document.referrer)).toBe('')
+    expect(await browser.$('main').getText()).not.toContain('Private item content')
+    expect(await state(id)).toMatchObject({ name: 'Private list name' })
 })
 
 it('opens the imprint from creation and reloads usage and controller details offline', async () => {
