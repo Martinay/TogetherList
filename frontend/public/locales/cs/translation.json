@@ -213,6 +213,12 @@
     "discardConfirm": "Zahodit tuto změnu? Úpravy položky vytvořené touto operací budou také zahozeny. Pozdější nezávislé změny zůstanou zachovány."
   },
   "privacy": {
+    "imprint": "Údaje o provozovateli",
+    "controller": "Provozovatel a správce údajů",
+    "usage": "Pokyny k používání",
+    "rules": "TogetherList je zdarma. Používejte přezdívky a důležité informace si zálohujte zvlášť. Nevkládejte nezákonný obsah.",
+    "report": "Nahlaste jej na výše uvedenou adresu bez odkazu pro správu.",
+    "storage": "Ukládání a přístup",
     "title": "Soukromí",
     "home": "Domů",
     "microsoft": "Prohlášení Microsoftu o ochraně soukromí",

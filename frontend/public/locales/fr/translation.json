@@ -213,6 +213,12 @@
     "discardConfirm": "Abandonner cette modification ? Les changements de l’élément créé par cette opération seront aussi abandonnés. Les changements indépendants ultérieurs seront conservés."
   },
   "privacy": {
+    "imprint": "Mentions légales",
+    "controller": "Éditeur et responsable du traitement",
+    "usage": "Conseils d’utilisation",
+    "rules": "TogetherList est gratuit. Utilisez des pseudonymes et conservez une copie séparée des informations importantes. Ne publiez aucun contenu illicite.",
+    "report": "Signalez-le à l’adresse ci-dessus sans envoyer le lien de gestion.",
+    "storage": "Stockage et accès",
     "title": "Confidentialité",
     "home": "Accueil",
     "microsoft": "Déclaration de confidentialité Microsoft",

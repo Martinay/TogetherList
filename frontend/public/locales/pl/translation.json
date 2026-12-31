@@ -213,6 +213,12 @@
     "discardConfirm": "Odrzucić zmianę? Edycje elementu utworzonego przez tę operację też zostaną odrzucone. Późniejsze niezależne zmiany zostaną zachowane."
   },
   "privacy": {
+    "imprint": "Informacje prawne",
+    "controller": "Usługodawca i administrator danych",
+    "usage": "Zasady korzystania",
+    "rules": "TogetherList jest bezpłatny. Używaj pseudonimów i przechowuj osobną kopię ważnych informacji. Nie publikuj nielegalnych treści.",
+    "report": "Zgłaszaj je na powyższy adres bez wysyłania linku do zarządzania.",
+    "storage": "Przechowywanie i dostęp",
     "title": "Prywatność",
     "home": "Strona główna",
     "microsoft": "Oświadczenie o prywatności Microsoft",

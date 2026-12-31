@@ -259,3 +259,11 @@ Remaining gaps: native touch devices, Safari/Firefox and assistive technology re
 
 
 Final verification: test-first regressions failed before the fix; **136/136 frontend unit tests** pass. Full `bun run test:e2e:run` passed **78/78 twice**, 14 files, zero skips/failures (**193.58s**, **188.52s**); both JUnit reports pass policy checks. Frontend lint/types/build pass. Backend ordinary and race tests each pass 147 tests/subtests across 12 packages; vet/staticcheck/gosec (zero issues) and real Collector pipeline pass. Policy self-tests: 5/5. Existing audit scanner parsing failure and 86 dependency advisories remain; see task 0036 for exact commands, initial failed attempts and tooling.
+
+## Public notices (2026-12-31)
+
+- `privacy.e2e.test.ts` “opens the imprint from creation and reloads usage and controller details offline” navigates from `/list/new` to `/imprint`, checks referrer suppression, offline reload and matching contact on `/privacy`, rights and list access. “keeps private list edits and offline privacy navigation free of tracking” checks both links from a real JSONL-backed list. Notices do not change sharing, identity or persistence.
+- `language-support.e2e.test.ts` “detects browser language: <language>” checks both footer labels, localized summaries and the policy language. German authored privacy.imprint, controller, usage, rules and storage. Full legal copy is maintained in policy.de.json and policy.en.json. Other locales use the English detail sections. Draft translations require human review.
+- `privacy-controls.test.tsx` covers blank and populated build configuration and escaped plain text. Remaining gaps include real mailbox delivery, deployed Docker variables, cache upgrades and legal review of operational claims.
+
+The offline imprint scenario in `privacy.e2e.test.ts` checks the exact address blocks and mail links against the production build inputs on both routes, including zero blocks and zero links on an unconfigured build. Unit tests cover unset, empty and whitespace-only email, postal-only and email-only configuration. The German-authored privacy.report text is now separate from privacy.rules so builds without email do not refer to a missing mailbox.

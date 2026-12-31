@@ -213,6 +213,12 @@
     "discardConfirm": "Bỏ thay đổi này? Các chỉnh sửa mục được tạo bởi thao tác này cũng sẽ bị bỏ. Các thay đổi độc lập sau đó sẽ được giữ lại."
   },
   "privacy": {
+    "imprint": "Thông tin pháp lý",
+    "controller": "Nhà cung cấp và bên kiểm soát dữ liệu",
+    "usage": "Hướng dẫn sử dụng",
+    "rules": "TogetherList miễn phí. Hãy dùng biệt danh và lưu riêng một bản sao thông tin quan trọng. Không đăng nội dung bất hợp pháp.",
+    "report": "Hãy báo cáo qua địa chỉ trên mà không gửi liên kết quản lý.",
+    "storage": "Lưu trữ và truy cập",
     "title": "Quyền riêng tư",
     "home": "Trang chủ",
     "microsoft": "Tuyên bố về Quyền riêng tư của Microsoft",

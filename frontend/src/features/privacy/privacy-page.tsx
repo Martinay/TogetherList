@@ -1,14 +1,22 @@
-import OfflineStatus from '../offline/OfflineStatus'
 import { useTranslation } from 'react-i18next'
-import { LanguageSwitcher } from '../../components/LanguageSwitcher'
+import Notice from './notice'
+import german from './policy.de.json'
+import english from './policy.en.json'
+
 export default function PrivacyPage() {
-    const { t } = useTranslation()
-    return <main className="relative mx-auto max-w-[900px] p-6 text-text-primary">
-        <header className="sync-header"><OfflineStatus /><LanguageSwitcher /></header>
-        <h1 className="text-3xl font-bold my-6">{t('privacy.title')}</h1>
-        <p className="mb-4 leading-relaxed">{t('privacy.statement')}</p>
-        <p className="mb-4 leading-relaxed">{t('privacy.localData')}</p>
-        <a className="underline text-text-primary decoration-accent-primary" href="https://privacy.microsoft.com/privacystatement" referrerPolicy="no-referrer">{t('privacy.microsoft')}</a>
-        <p className="mt-4"><a className="underline text-text-primary decoration-accent-primary" href="/" referrerPolicy="no-referrer">{t('privacy.home')}</a></p>
-    </main>
+    const { t, i18n } = useTranslation()
+    const language = (i18n.resolvedLanguage || i18n.language) === 'de' ? 'de' : 'en'
+    const sections = language === 'de' ? german : english
+    return <Notice title={t('privacy.title')}>
+        <h2>{t('privacy.storage')}</h2>
+        <p>{t('privacy.localData')}</p>
+        <p>{t('privacy.statement')}</p>
+        <a href="https://privacy.microsoft.com/privacystatement" referrerPolicy="no-referrer">{t('privacy.microsoft')}</a>
+        <div lang={language} dir="ltr">
+            {sections.map(([heading, ...paragraphs]) => <section key={heading}>
+                <h2>{heading}</h2>
+                {paragraphs.map(text => <p key={text}>{text}</p>)}
+            </section>)}
+        </div>
+    </Notice>
 }

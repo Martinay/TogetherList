@@ -213,6 +213,12 @@
     "discardConfirm": "Discard this edit? Edits to an item created by this operation will also be discarded. Later independent edits will be retained."
   },
   "privacy": {
+    "imprint": "Legal notice",
+    "controller": "Provider and data controller",
+    "usage": "Using TogetherList",
+    "rules": "TogetherList is free. Use nicknames and keep a separate copy of important information. Do not post illegal content.",
+    "report": "Report it to the address above without sending a management link.",
+    "storage": "Storage and access",
     "title": "Privacy",
     "home": "Home",
     "microsoft": "Microsoft Privacy Statement",

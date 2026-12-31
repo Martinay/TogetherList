@@ -213,6 +213,12 @@
     "discardConfirm": "Descartar esta alteração? As edições do item criado por esta operação também serão descartadas. Alterações independentes posteriores serão mantidas."
   },
   "privacy": {
+    "imprint": "Aviso legal",
+    "controller": "Prestador e responsável pelo tratamento",
+    "usage": "Instruções de utilização",
+    "rules": "O TogetherList é gratuito. Use apelidos e guarde uma cópia separada das informações importantes. Não publique conteúdo ilegal.",
+    "report": "Denuncie-o para o endereço acima sem enviar o link de gestão.",
+    "storage": "Armazenamento e acesso",
     "title": "Privacidade",
     "home": "Início",
     "microsoft": "Declaração de Privacidade da Microsoft",

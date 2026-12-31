@@ -6,6 +6,7 @@ import LandingPage from './features/create-list/LandingPage'
 import CreateListPage from './features/create-list/CreateListPage'
 
 import PrivacyControls from './features/privacy/privacy-controls'
+import ImprintPage from './features/privacy/imprint-page'
 import PrivacyPage from './features/privacy/privacy-page'
 
 const ListPage = lazy(() => import('./features/view-list/ListPage'))
@@ -27,6 +28,7 @@ function App() {
     return (
         <SyncProvider>
             <Routes>
+                <Route path="/imprint" element={<ImprintPage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/list/new" element={<CreateListPage />} />
