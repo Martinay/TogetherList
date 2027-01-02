@@ -8,10 +8,11 @@ import IdentityPicker from './IdentityPicker'
 import ListHeader from './ListHeader'
 import ListToolbar from './list-toolbar'
 import './compact-list.css'
+import { CompletedSection } from './completed-section'
 import { ListItem } from './ListItem'
 import { useUserIdentity } from './useUserIdentity'
 import { fetchListState } from './api'
-import { DEFAULT_SORT_MODE, getStoredSortMode, persistSortMode, sortActiveItems, type SortMode } from './sorting'
+import { itemSortOptions, DEFAULT_SORT_MODE, getStoredSortMode, persistSortMode, sortActiveItems, type SortMode } from './sorting'
 import type { ListState, Item } from './types'
 
 type Theme = 'light' | 'dark'
@@ -143,25 +144,17 @@ function ListContent({ id }: { id: string }) {
 
     // Split items: active items + session-toggled completed items stay in place
     // Completed items NOT toggled this session go to the "Completed" section
-    const activeItems: Item[] = []
-    const completedSectionItems: Item[] = []
-
-    for (const item of allItems) {
-        if (!item.completed || sessionToggledIds.has(item.id)) {
-            activeItems.push(item)
-        } else {
-            completedSectionItems.push(item)
-        }
-    }
-
+    const activeItems = allItems.filter(item => !item.completed || sessionToggledIds.has(item.id))
     const sortedActiveItems = sortActiveItems(activeItems, sortMode, i18n.language)
 
-    // Sort completed section by completed_at descending (latest first)
-    completedSectionItems.sort((a, b) => {
-        const aTime = a.completed_at ? new Date(a.completed_at).getTime() : 0
-        const bTime = b.completed_at ? new Date(b.completed_at).getTime() : 0
-        return bTime - aTime
-    })
+    const renderItem = (item: Item) => listState && selectedName && (
+        <ListItem key={item.id} item={item} listId={id} locale={i18n.language}
+            currentUser={selectedName} onItemUpdated={refreshAfterEdit}
+            onItemToggled={handleItemToggled} participants={listState.participants} />
+    )
+    const pinnedCount = activeItems.filter(item => item.completed).length
+    const historyCount = listState?.completed_count === undefined
+        ? allItems.length - activeItems.length : Math.max(0, listState.completed_count - pinnedCount)
 
     return (
         <PullToRefresh key={id} onRefresh={handleManualRefresh}>
@@ -193,61 +186,21 @@ function ListContent({ id }: { id: string }) {
                                 className="text-sm rounded-md border border-border-light bg-bg-card text-text-primary px-2 py-1"
                                 aria-label={t('list.sort.label')}
                             >
-                                <option value="created_desc">{t('list.sort.options.newestFirst')}</option>
-                                <option value="created_asc">{t('list.sort.options.oldestFirst')}</option>
-                                <option value="title_asc">{t('list.sort.options.aToZ')}</option>
-                                <option value="title_desc">{t('list.sort.options.zToA')}</option>
+                                {itemSortOptions.map(([value, key]) => <option key={value} value={value}>{t(key)}</option>)}
                             </select>
                         </div>
                     )}
 
-                    {activeItems.length === 0 && completedSectionItems.length === 0 ? (
+                    {activeItems.length === 0 && (
                         <div className="text-center py-12 text-text-secondary text-base">
-                            {t('list.emptyList')}
+                            {t(historyCount ? 'list.completed.caughtUp' : 'list.emptyList')}
                         </div>
-                    ) : (
-                        <>
-                            <div className="flex flex-col gap-2">
-                                {sortedActiveItems.map((item) => (
-                                    <ListItem
-                                        key={item.id}
-                                        item={item}
-                                        listId={id}
-                                        locale={i18n.language}
-                                        currentUser={selectedName}
-                                        onItemUpdated={refreshAfterEdit}
-                                        onItemToggled={handleItemToggled}
-                                        participants={listState.participants}
-                                    />
-                                ))}
-                            </div>
-
-                            {completedSectionItems.length > 0 && (
-                                <div className="mt-8">
-                                    <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wider mb-3 flex items-center gap-2">
-                                        {t('list.completed.section')}
-                                        <span className="text-xs font-normal">
-                                            {t('list.completed.count', { count: completedSectionItems.length })}
-                                        </span>
-                                    </h2>
-                                    <div className="flex flex-col gap-2">
-                                        {completedSectionItems.map((item) => (
-                                            <ListItem
-                                                key={item.id}
-                                                item={item}
-                                                listId={id}
-                                                locale={i18n.language}
-                                                currentUser={selectedName}
-                                                onItemUpdated={refreshAfterEdit}
-                                                onItemToggled={handleItemToggled}
-                                                participants={listState.participants}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </>
                     )}
+                    <div className="flex flex-col gap-2">
+                        {sortedActiveItems.map(renderItem)}
+                    </div>
+                    {historyCount > 0 && <CompletedSection id={id} state={listState} pinned={sessionToggledIds}
+                        count={historyCount} renderItem={renderItem} />}
                 </>}
             </main>
         </PullToRefresh>

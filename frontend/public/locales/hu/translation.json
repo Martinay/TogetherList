@@ -155,6 +155,13 @@
       "uncomplete": "Nincs kész"
     },
     "completed": {
+      "caughtUp": "Minden kész",
+      "recent": "Nemrég befejezve",
+      "earliest": "Legrégebben befejezettek elöl",
+      "loading": "Befejezett elemek betöltése…",
+      "error": "Egyes befejezett elemek nem érhetők el.",
+      "retry": "Újra",
+      "more": "Továbbiak betöltése",
       "section": "Kész",
       "count": "({{count}})"
     },

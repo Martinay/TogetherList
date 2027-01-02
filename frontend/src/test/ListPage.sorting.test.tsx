@@ -98,10 +98,10 @@ describe('ListPage sorting', () => {
         renderListPage()
 
         await waitFor(() => {
-            expect(screen.getByLabelText('Sort')).toBeInTheDocument()
+            expect(screen.getByRole('combobox', { name: 'Sort' })).toBeInTheDocument()
         })
 
-        fireEvent.change(screen.getByLabelText('Sort'), { target: { value: 'title_asc' } })
+        fireEvent.change(screen.getByRole('combobox', { name: 'Sort' }), { target: { value: 'title_asc' } })
 
         const activeTitles = screen.getAllByTestId('active-item').map(el => el.textContent)
         expect(activeTitles).toEqual(['Apple', 'banana'])
@@ -111,6 +111,7 @@ describe('ListPage sorting', () => {
     it('does not change completed section order when active sort mode changes', async () => {
         renderListPage()
 
+        fireEvent.click(await screen.findByRole('button', { name: /Completed/ }))
         await waitFor(() => {
             expect(screen.getAllByTestId('completed-item')).toHaveLength(2)
         })
@@ -118,7 +119,7 @@ describe('ListPage sorting', () => {
         const before = screen.getAllByTestId('completed-item').map(el => el.textContent)
         expect(before).toEqual(['Completed newer', 'Completed older'])
 
-        fireEvent.change(screen.getByLabelText('Sort'), { target: { value: 'title_desc' } })
+        fireEvent.change(screen.getByRole('combobox', { name: 'Sort' }), { target: { value: 'title_desc' } })
 
         const after = screen.getAllByTestId('completed-item').map(el => el.textContent)
         expect(after).toEqual(['Completed newer', 'Completed older'])

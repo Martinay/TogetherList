@@ -155,6 +155,13 @@
       "uncomplete": "Označit jako nedokončené"
     },
     "completed": {
+      "caughtUp": "Vše hotovo",
+      "recent": "Nedávno dokončené",
+      "earliest": "Nejdříve dokončené jako první",
+      "loading": "Načítání dokončených položek…",
+      "error": "Některé dokončené položky nejsou dostupné.",
+      "retry": "Zkusit znovu",
+      "more": "Načíst další",
       "section": "Hotovo",
       "count": "({{count}})"
     },

@@ -155,6 +155,13 @@
       "uncomplete": "Marcar como pendente"
     },
     "completed": {
+      "caughtUp": "Tudo em dia",
+      "recent": "Concluídos recentemente",
+      "earliest": "Concluídos há mais tempo primeiro",
+      "loading": "Carregando itens concluídos…",
+      "error": "Alguns itens concluídos estão indisponíveis.",
+      "retry": "Tentar novamente",
+      "more": "Carregar mais",
       "section": "Concluídos",
       "count": "({{count}})"
     },

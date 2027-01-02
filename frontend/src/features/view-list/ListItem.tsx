@@ -222,6 +222,11 @@ export function ListItem({ item, listId, locale, currentUser, participants, onIt
                         <span className={`block [overflow-wrap:anywhere] ${isCompleted ? 'line-through text-text-secondary' : 'text-text-primary'}`}>
                             {item.title}
                         </span>
+                        {isCompleted && item.completed_at && (
+                            <time className="block text-xs text-text-secondary mt-1" dateTime={item.completed_at}>
+                                {t('list.completed.section')} · {new Date(item.completed_at).toLocaleDateString(locale, { month: 'short', day: 'numeric' })}
+                            </time>
+                        )}
                         {!isExpanded && item.description && (
                             <span data-testid="item-description-preview" className="text-xs text-text-secondary mt-1 line-clamp-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
                                 {item.description}

@@ -57,6 +57,7 @@ it('reconstructs all list and item fields from JSONL after restarting the Go pro
         try {
             await fresh.url(`${url}/list/${listId}`)
             await fresh.$('button=Robin').waitForClickable(); await fresh.$('button=Robin').click()
+            await fresh.$('h2 button').click()
             await fresh.$('span=Restored title').waitForDisplayed()
             expect(await fresh.$('[data-testid="list-title"]').getText()).toBe('Restarted list')
             expect(await fresh.$('body').getText()).toContain('Durable description')

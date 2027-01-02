@@ -172,6 +172,7 @@ it('uses the refreshed unchecked state rather than the state at pull start', asy
         a: { id: 'a', title: 'Milk', completed: true },
     } })
     renderListPage()
+    fireEvent.click(await screen.findByRole('button', { name: /Completed/ }))
     await screen.findByText('Milk')
     await act(async () => {})
     fireEvent.click(screen.getByRole('button', { name: 'Toggle Milk' }))

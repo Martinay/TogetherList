@@ -155,6 +155,13 @@
       "uncomplete": "Avmarkera"
     },
     "completed": {
+      "caughtUp": "Allt klart",
+      "recent": "Nyligen slutförda",
+      "earliest": "Tidigast slutförda först",
+      "loading": "Hämtar slutförda uppgifter…",
+      "error": "Vissa slutförda uppgifter är inte tillgängliga.",
+      "retry": "Försök igen",
+      "more": "Visa fler",
       "section": "Klart",
       "count": "({{count}})"
     },

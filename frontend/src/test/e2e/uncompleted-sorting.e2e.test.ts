@@ -133,6 +133,8 @@ describe('Uncompleted item sorting', () => {
         await browser.refresh()
         await (await browser.$('input[placeholder="What needs to be done?"]')).waitForDisplayed({ timeout: 5_000 })
 
+        await browser.$('h2 button').click()
+        await browser.$('span=apple').waitForDisplayed()
         const completedBeforeSortChange = await completedItemOrder(['zebra', 'apple'])
         expect(completedBeforeSortChange).toEqual(['apple', 'zebra'])
 

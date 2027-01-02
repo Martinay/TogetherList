@@ -155,6 +155,13 @@
       "uncomplete": "Als unerledigt markieren"
     },
     "completed": {
+      "caughtUp": "Alles erledigt",
+      "recent": "Zuletzt erledigt",
+      "earliest": "Zuerst erledigte zuerst",
+      "loading": "Erledigte Einträge werden geladen…",
+      "error": "Einige erledigte Einträge sind nicht verfügbar.",
+      "retry": "Erneut versuchen",
+      "more": "Mehr laden",
       "section": "Erledigt",
       "count": "({{count}})"
     },

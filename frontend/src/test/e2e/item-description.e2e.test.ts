@@ -50,7 +50,7 @@ it('clamps overflowing collapsed descriptions to two lines with ellipsis on desk
         const id = await seed('Two line description E2E')
         await join(browser, id)
         await add(browser, 'Preview description')
-        const toggle = 'button[aria-expanded]:not([aria-haspopup])'
+        const toggle = 'button[aria-expanded]:not([aria-haspopup]):not([aria-controls="completed-items"])'
         const selector = 'textarea[aria-label="Item description"]'
         for (const description of ['Short text', 'First line\nSecond line', 'First line\nSecond line\nThird line\nFourth line', 'unbroken'.repeat(80)]) {
             await browser.$(toggle).click()
@@ -66,6 +66,7 @@ it('clamps overflowing collapsed descriptions to two lines with ellipsis on desk
                 for (const width of [1280, 360]) {
                     await browser.setWindowSize(width, 1000)
                     await browser.refresh()
+                    if (completed) await browser.$('h2 button').click()
                     await browser.$('[data-testid="item-description-preview"]').waitForDisplayed()
                     const layout = await browser.execute(() => {
                         const preview = document.querySelector<HTMLElement>('[data-testid="item-description-preview"]')!
@@ -117,7 +118,7 @@ it('autosizes expanded descriptions on opening, viewport resize, edits and compl
         const id = await seed('Editable full description E2E')
         await join(browser, id)
         await add(browser, 'Read and edit every line')
-        const toggle = 'button[aria-expanded]:not([aria-haspopup])'
+        const toggle = 'button[aria-expanded]:not([aria-haspopup]):not([aria-controls="completed-items"])'
         const selector = 'textarea[aria-label="Item description"]'
         const description = Array.from({ length: 35 }, (_, i) => `Line ${i + 1}: a long description that should wrap when the viewport becomes narrow.`).join('\n')
         const layout = () => browser.execute(() => {
@@ -179,6 +180,7 @@ it('autosizes expanded descriptions on opening, viewport resize, edits and compl
         await browser.setWindowSize(360, 1000)
         await expectFullHeight()
         await browser.refresh()
+        await browser.$('h2 button').click()
         await browser.$('[data-testid="item-description-preview"]').waitForDisplayed()
         await browser.$(toggle).click()
         expect(await browser.$(selector).isEnabled()).toBe(false)

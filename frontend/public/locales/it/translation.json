@@ -155,6 +155,13 @@
       "uncomplete": "Segna da completare"
     },
     "completed": {
+      "caughtUp": "Tutto fatto",
+      "recent": "Completati di recente",
+      "earliest": "Completati meno di recente",
+      "loading": "Caricamento degli elementi completati…",
+      "error": "Alcuni elementi completati non sono disponibili.",
+      "retry": "Riprova",
+      "more": "Carica altro",
       "section": "Completati",
       "count": "({{count}})"
     },

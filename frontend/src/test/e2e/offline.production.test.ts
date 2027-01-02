@@ -48,6 +48,8 @@ it('reloads the production shell and durable edits offline, then automatically r
     await browser.waitUntil(async () => (await browser.$('[role="status"]').getText()).includes('Pending edits: 6'))
     await browser.refresh()
     await browser.$('[data-testid="list-title"]').waitForDisplayed()
+    await browser.$('h2 button').click()
+    await browser.$('span=Oat milk offline').waitForDisplayed()
     expect(await browser.$('body').getText()).toContain('Oat milk offline')
     await browser.$('[data-testid="sync-status"]').click()
     expect(await browser.$('[role="status"]').getText()).toContain('Pending edits: 6')
@@ -58,6 +60,7 @@ it('reloads the production shell and durable edits offline, then automatically r
     }, { timeout: 15000 })
     await browser.waitUntil(async () => await browser.$('[data-state="synced"]').isDisplayed(), { timeout: 15000 })
     await browser.refresh()
+    await browser.$('h2 button').click()
     await browser.waitUntil(async () => (await browser.$('body').getText()).includes('Oat milk offline'))
     expect(await browser.$('body').getText()).toContain('Oat milk offline')
     const state = await (await fetch(`${url}/api/v1/list/${listId}`)).json() as { items: Record<string, unknown> }
