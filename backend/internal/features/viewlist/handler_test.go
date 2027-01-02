@@ -1,11 +1,12 @@
 package viewlist
 
 import (
-	"github.com/google/uuid"
 	"encoding/json"
+	"github.com/google/uuid"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -139,7 +140,7 @@ func TestHandler_NonexistentList(t *testing.T) {
 	defer os.Unsetenv("DATA_DIR")
 
 	listID := uuid.New().String()
-	req := httptest.NewRequest(http.MethodGet, "/api/v1/list/" + listID + "", nil)
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/list/"+listID+"", nil)
 	req.SetPathValue("id", listID)
 	rr := httptest.NewRecorder()
 	Handler(rr, req)
@@ -152,12 +153,31 @@ func TestHandler_NonexistentList(t *testing.T) {
 
 func TestHandler_MethodNotAllowed(t *testing.T) {
 	listID := uuid.New().String()
-	req := httptest.NewRequest(http.MethodPost, "/api/v1/list/" + listID + "", nil)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/list/"+listID+"", nil)
 	req.SetPathValue("id", listID)
 	rr := httptest.NewRecorder()
 	Handler(rr, req)
 
 	if rr.Code != http.StatusMethodNotAllowed {
 		t.Errorf("expected status %d, got %d", http.StatusMethodNotAllowed, rr.Code)
+	}
+}
+
+func TestInvalidHistoryRequests(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("DATA_DIR", dir)
+	id := uuid.NewString()
+	store := events.NewFileEventStoreWithDir(dir)
+	if err := store.Append(id, events.Event{ID: uuid.NewString(), Type: events.EventTypeListCreated, Timestamp: time.Now().UTC(), Payload: events.ListCreatedPayload{Name: "Empty"}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, query := range []string{"view=completed", "view=completed&key=description", "view=completed" + strings.Repeat("&item=x", 21)} {
+		req := httptest.NewRequest(http.MethodGet, "/api/v1/list/"+id+"?"+query, nil)
+		req.SetPathValue("id", id)
+		rr := httptest.NewRecorder()
+		Handler(rr, req)
+		if rr.Code != http.StatusBadRequest {
+			t.Errorf("%s returned %d", query, rr.Code)
+		}
 	}
 }

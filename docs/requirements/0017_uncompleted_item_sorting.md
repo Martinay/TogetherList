@@ -56,7 +56,7 @@ The system shall allow users to sort the uncompleted items section using predefi
 
 - Given a list contains completed items
 - When uncompleted sort mode is changed
-- Then completed items remain sorted by completion timestamp descending
+- Then completed items retain their independent history order (default completion timestamp descending, see [REQ-0035](0035_on-demand-completed.md))
 
 ## Verification
 

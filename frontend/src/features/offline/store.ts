@@ -22,6 +22,7 @@ export async function forgetList(id: string) {
             localStorage.removeItem(prefix + id)
             localStorage.removeItem('list:' + id + ':username')
             localStorage.removeItem('togetherlist:sort:' + id)
+            localStorage.removeItem('togetherlist:completed-sort:' + id)
             localStorage.setItem('togetherlist:deleted:' + id, '1')
         } catch { /* Deletion still takes precedence when storage is disabled. */ }
     })
@@ -63,6 +64,9 @@ function apply(base: ListState, op: Operation): ListState {
             case 'description': item.description = String(body.description); break
             case 'assigned-to': item.assigned_to = body.assignedTo as string[]; break
             case 'completed':
+                if (state.completed_count !== undefined && item.completed !== Boolean(body.isCompleted)) {
+                    state.completed_count += body.isCompleted ? 1 : -1
+                }
                 item.completed = Boolean(body.isCompleted)
                 item.completed_by = item.completed ? String(body.completedBy) : ''
                 item.completed_at = item.completed ? op.at : ''
@@ -122,12 +126,33 @@ export async function mutateList(endpoint: string, method: string, body: Body) {
     void replay().catch(notify)
     return { itemId: op.id }
 }
+// A partial read must retain downloaded history for offline edits. Active
+// rows always win, including items reopened by another participant.
+function retainHistory(base: ListState, previous?: ListState) {
+    if (base.completed_count && previous) {
+        for (const item of Object.values(previous.items)) {
+            if (item.completed && !base.items[item.id]) base.items[item.id] = item
+        }
+    }
+    return base
+}
+
+export async function cacheCompleted(id: string, page: ListState, signal: AbortSignal) {
+    if (!supportsOfflineEdits()) return
+    await locked(async () => {
+        const value = read(id)
+        if (!value || signal.aborted || isDeleted(id) || value.base.revision !== page.revision) return
+        Object.assign(value.base.items, page.items)
+        write(id, value)
+    })
+}
+
 export async function loadList(id: string): Promise<ListState> {
     if (isDeleted(id)) throw new ListDeleted()
     const initial = await locked(async () => read(id))
     if (!navigator.onLine && initial) return projected(initial)
     try {
-        const response = await fetch(`${API_V1}/list/${id}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+        const response = await fetch(`${API_V1}/list/${id}?view=active`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
         if (response.status === 410) { await forgetList(id); throw new ListDeleted() }
         if (!response.ok) throw new Error(`API ${response.status}`)
         const base = checkedState(await response.json())
@@ -137,7 +162,7 @@ export async function loadList(id: string): Promise<ListState> {
             const latest = read(id)
             // A response started before any intervening write must not regress acknowledged edits.
             if (latest && latest.version !== initial?.version) return projected(latest)
-            const next: Snapshot = { base, queue: latest?.queue || [], version: latest?.version }
+            const next: Snapshot = { base: retainHistory(base, latest?.base), queue: latest?.queue || [], version: latest?.version }
             if (supportsOfflineEdits()) write(id, next)
             return projected(next)
         })
@@ -161,7 +186,7 @@ async function markFailure(id: string, op: Operation, status?: number, remote?: 
         if (!value) return
         const head = value.queue[0]
         if (head?.id !== op.id) return
-        if (remote) value.base = remote
+        if (remote) value.base = retainHistory(remote, value.base)
         if (status && status >= 400 && status < 500 && ![408, 429].includes(status)) { head.error = status; head.detail = detail }
         else {
             head.attempts = (head.attempts || 0) + 1
@@ -179,7 +204,9 @@ async function replayWork() {
             const op = await locked(async () => read(id)?.queue[0])
             if (!op || op.error || (op.retryAt || 0) > Date.now()) break
             try {
-                const current = await fetch(`${API_V1}/list/${id}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+                const targetId = op.endpoint.split('/')[4]
+                const query = targetId ? '?view=active&target=' + encodeURIComponent(targetId) : '?view=active'
+                const current = await fetch(`${API_V1}/list/${id}${query}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
                 if (!current.ok) { await markFailure(id, op, current.status, undefined, await current.text()); break }
                 const remote = checkedState(await current.json())
                 if (op.method !== 'POST' && remote.revision !== op.id && JSON.stringify(target(remote, op.endpoint)) !== JSON.stringify(op.before)) {
@@ -195,7 +222,7 @@ async function replayWork() {
                     const value = read(id)
                     if (!value) return
                     if (value.queue[0]?.id !== op.id) return
-                    value.base = apply(remote, op)
+                    value.base = apply(retainHistory(remote, value.base), op)
                     value.base.revision = op.id
                     value.queue.shift()
                     write(id, value)
@@ -220,7 +247,12 @@ export async function retryFailed() {
             let remote: ListState | undefined
             if (navigator.onLine) {
                 try {
-                    const response = await fetch(`${API_V1}/list/${id}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+                    const targets = await locked(async () => read(id)?.queue.map(op => op.endpoint.split('/')[4]))
+                    const query = new URLSearchParams({ view: 'active' })
+                    for (const target of new Set(targets)) {
+                        if (target) query.append('target', target)
+                    }
+                    const response = await fetch(`${API_V1}/list/${id}?${query}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
                     if (response.status === 410) { await forgetList(id); continue }
                     if (response.ok) remote = checkedState(await response.json())
                 } catch { /* Keep the latest durable base when connectivity fails. */ }
@@ -228,7 +260,7 @@ export async function retryFailed() {
             await locked(async () => {
                 const value = read(id)
                 if (!value) return
-                if (remote) value.base = remote
+                if (remote) value.base = retainHistory(remote, value.base)
                 let projectedBase = value.base
                 value.queue.forEach(op => {
                     if (op.error && op.error !== 409) { projectedBase = apply(projectedBase, op); return }

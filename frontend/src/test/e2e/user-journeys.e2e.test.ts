@@ -91,6 +91,8 @@ it('copies the real shared URL and synchronizes independent participant sessions
         await add(peer, 'Coffee')
         await browser.$('span=Coffee').waitForDisplayed({ timeout: 12000 })
         await peer.$('button[aria-label="Mark complete"]').click()
+        await browser.$('h2 button').waitForDisplayed({ timeout: 12000 })
+        await browser.$('h2 button').click()
         await browser.$('button[aria-label="Mark incomplete"]').waitForDisplayed({ timeout: 12000 })
         await settled(peer)
         const items = Object.values((await state(id)).items)

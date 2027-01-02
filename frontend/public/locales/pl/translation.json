@@ -155,6 +155,13 @@
       "uncomplete": "Oznacz jako niewykonane"
     },
     "completed": {
+      "caughtUp": "Wszystko zrobione",
+      "recent": "Ostatnio ukończone",
+      "earliest": "Najwcześniej ukończone najpierw",
+      "loading": "Ładowanie ukończonych pozycji…",
+      "error": "Niektóre ukończone pozycje są niedostępne.",
+      "retry": "Spróbuj ponownie",
+      "more": "Wczytaj więcej",
       "section": "Wykonane",
       "count": "({{count}})"
     },

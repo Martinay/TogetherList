@@ -155,6 +155,13 @@
       "uncomplete": "Đánh dấu chưa hoàn thành"
     },
     "completed": {
+      "caughtUp": "Đã xong tất cả",
+      "recent": "Mới hoàn thành",
+      "earliest": "Hoàn thành sớm nhất trước",
+      "loading": "Đang tải các mục đã hoàn thành…",
+      "error": "Một số mục đã hoàn thành không khả dụng.",
+      "retry": "Thử lại",
+      "more": "Tải thêm",
       "section": "Đã hoàn thành",
       "count": "({{count}})"
     },

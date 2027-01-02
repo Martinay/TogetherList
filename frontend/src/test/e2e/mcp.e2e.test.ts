@@ -55,6 +55,7 @@ it('uses every MCP tool over HTTP with the same persisted state visible in the b
     const browser = await createBrowser()
     try {
         await join(browser, listId, 'Sam')
+        await browser.$('h2 button').click()
         await browser.$('span=Oat milk').waitForDisplayed()
         expect(await browser.$('[data-testid="list-title"]').getText()).toBe('MCP shopping')
         expect(await browser.$('button[aria-label="Mark incomplete"]').isDisplayed()).toBe(true)
@@ -64,6 +65,8 @@ it('uses every MCP tool over HTTP with the same persisted state visible in the b
         const refreshed = await tool('get_list', { list_id: listId })
         expect(refreshed.items[itemId]).toMatchObject({ completed: false, title: 'Oat milk', description: 'Two cartons' })
         await browser.refresh()
+        await browser.$('button[aria-label="Mark complete"]').waitForDisplayed()
+        expect(await browser.$('h2 button').isExisting()).toBe(false)
         await browser.$('span=Oat milk').waitForDisplayed()
         expect(await browser.$('button[aria-label="Mark complete"]').isDisplayed()).toBe(true)
     } finally { await closeBrowser(browser) }

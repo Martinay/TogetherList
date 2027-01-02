@@ -11,6 +11,7 @@ export interface Item {
 }
 
 export interface ListState {
+    completed_count?: number
     revision?: string
     name: string
     participants: string[]

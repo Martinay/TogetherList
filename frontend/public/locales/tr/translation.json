@@ -155,6 +155,13 @@
       "uncomplete": "Tamamlanmadı işaretle"
     },
     "completed": {
+      "caughtUp": "Her şey tamam",
+      "recent": "Son tamamlananlar",
+      "earliest": "İlk tamamlananlar önce",
+      "loading": "Tamamlanan öğeler yükleniyor…",
+      "error": "Bazı tamamlanan öğeler kullanılamıyor.",
+      "retry": "Tekrar dene",
+      "more": "Daha fazla yükle",
       "section": "Tamamlananlar",
       "count": "({{count}})"
     },
